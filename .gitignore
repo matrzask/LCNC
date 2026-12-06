@@ -24,3 +24,5 @@ Thumbs.db
 /stability_scores.json
 /stability.png
 /plots/*.png
+
+/results/runs

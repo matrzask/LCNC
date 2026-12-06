@@ -30,6 +30,14 @@ all coalitions. The first-semester implementation remains in
 [old/lcnc.py](old/lcnc.py), and scripts under `old/` explicitly import both
 `old.lcnc` and `old.visualize`.
 
+Each run saves a JSON record under `results/runs/` (or at the path passed with
+`--output`). The record is updated after each unique coalition and includes its
+fragment IDs, prompt, raw Ollama responses, parsed output, scores and errors,
+along with model settings and the final attribution. A null parsed output or
+score indicates a failed generation or evaluation, not a zero score. Existing
+output files are not overwritten. The raw response allows re-evaluation without
+another model call; a separate re-evaluation command is not yet provided.
+
 The three new evaluators use deterministic keyword checks over generated
 structured outputs. Treat their scores as pilot measures: they are easy to
 inspect, but do not replace human validation of semantic correctness. The

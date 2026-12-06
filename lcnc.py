@@ -4,6 +4,7 @@ import itertools
 import json
 import math
 import random
+from contextvars import ContextVar
 
 import requests
 
@@ -15,6 +16,7 @@ except ImportError:  # pragma: no cover
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "qwen3.5:4b"
 MAX_PREDICT_TOKENS = 2048
+_response_log = ContextVar("response_log", default=None)
 
 
 class PromptFragment(str):
@@ -62,7 +64,11 @@ def call_ollama(prompt, temperature=0.0, response_format=None, think=False) -> s
             response.raise_for_status()
         else:
             raise
-    return response.json()["response"].strip()
+    raw = response.json()["response"]
+    log = _response_log.get()
+    if log is not None:
+        log.append(raw)
+    return raw.strip()
 
 
 def parse_first_json(text: str):
@@ -120,6 +126,7 @@ def shap_attribution(
     progress: bool = True,
     progress_callback=None,
     seed: int | None = None,
+    coalition_callback=None,
 ) -> dict:
     """Compute exact Shapley values, or a sampled estimate for larger prompts.
 
@@ -140,6 +147,10 @@ def shap_attribution(
         key = frozenset(coalition)
         if key not in cache:
             prompt = " ".join(texts[item] for item in ids if item in key)
+            raw_responses = []
+            token = _response_log.set(raw_responses)
+            result = None
+            error = None
             try:
                 result = generate_fn(prompt)
                 value = None if result is None else evaluate_fn(result)
@@ -149,8 +160,20 @@ def shap_attribution(
                     if any(not isinstance(v, (int, float)) for v in value.values()):
                         raise TypeError("Outcome scores must be numeric")
                 cache[key] = value
-            except Exception:
+            except Exception as exc:
                 cache[key] = None
+                error = {"type": type(exc).__name__, "message": str(exc)}
+            finally:
+                _response_log.reset(token)
+            if coalition_callback:
+                coalition_callback({
+                    "fragment_ids": [item for item in ids if item in key],
+                    "prompt": prompt,
+                    "raw_responses": raw_responses,
+                    "parsed_output": result,
+                    "scores": cache[key],
+                    "error": error,
+                })
         return cache[key]
 
     contributions = {fragment_id: {} for fragment_id in ids}

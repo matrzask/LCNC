@@ -3,6 +3,9 @@
 import argparse
 import json
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import uuid4
 
 import architecture_design
 import prompt_to_feature
@@ -28,6 +31,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--model", help="Override the Ollama model name")
     parser.add_argument("--max-tokens", type=int, default=2048, help="Maximum generated tokens per coalition (default: 2048)")
+    parser.add_argument("--output", type=Path, help="Path for the experiment record (default: results/runs/<unique name>.json)")
     args = parser.parse_args()
 
     if args.model:
@@ -35,6 +39,37 @@ def main():
     lcnc.MAX_PREDICT_TOKENS = args.max_tokens
     domain = DOMAINS[args.domain]
     fragments = make_fragments(domain.FRAGMENTS)
+    started_at = datetime.now(timezone.utc)
+    output = args.output or Path("results/runs") / f"{args.domain}-{started_at:%Y%m%dT%H%M%SZ}-{uuid4().hex[:8]}.json"
+    if output.exists():
+        parser.error(f"Output already exists: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+
+    record = {
+        "format_version": 1,
+        "started_at": started_at.isoformat(),
+        "domain": args.domain,
+        "model": lcnc.MODEL,
+        "max_predict_tokens": args.max_tokens,
+        "temperature": 0.0,
+        "thinking_enabled": False,
+        "samples_per_fragment": args.samples,
+        "seed": args.seed,
+        "fragments": [{"id": fragment.id, "text": str(fragment)} for fragment in fragments],
+        "coalitions": [],
+        "completed": False,
+    }
+
+    def save_record():
+        temporary = output.with_name(output.name + ".tmp")
+        temporary.write_text(json.dumps(record, indent=2, ensure_ascii=False), encoding="utf-8")
+        temporary.replace(output)
+
+    def record_coalition(coalition):
+        record["coalitions"].append(coalition)
+        save_record()
+
+    save_record()
 
     execution = {
         "generator_calls": 0,
@@ -68,8 +103,9 @@ def main():
         tracked_evaluate,
         samples=args.samples,
         seed=args.seed,
+        coalition_callback=record_coalition,
     )
-    print(json.dumps({
+    summary = {
         "domain": args.domain,
         "model": lcnc.MODEL,
         "max_predict_tokens": args.max_tokens,
@@ -80,7 +116,14 @@ def main():
             {"id": fragment.id, "text": str(fragment), "attribution": scores[fragment.id]}
             for fragment in fragments
         ],
-    }, indent=2, ensure_ascii=False))
+    }
+    record["execution"] = execution
+    record["attribution"] = scores
+    record["completed"] = True
+    record["finished_at"] = datetime.now(timezone.utc).isoformat()
+    save_record()
+    print(json.dumps(summary, indent=2, ensure_ascii=False))
+    print(f"Experiment record: {output}", file=sys.stderr)
     return 0
 
 
