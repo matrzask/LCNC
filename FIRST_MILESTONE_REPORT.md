@@ -4,7 +4,7 @@
 
 Pierwszy etap projektu badał, jak fragmenty promptu wpływają na wynik generatora LC/NC. Ten pilot rozszerza podejście na cztery domeny: prompt-to-feature, inżynierię wymagań, projekt architektury i generowanie testów. System agentowy z TODO pozostaje poza zakresem; wymaga osobnego mechanizmu odtwarzania stanu repozytorium dla każdej koalicji.
 
-Wspólny silnik w [`lcnc.py`](./lcnc.py) oblicza dokładne wartości Shapleya albo, po podaniu `--samples N`, ich estymację próbkowaną. Domeny dostarczają własne generatory i ewaluatory. Runner [`run_domain_experiment.py`](./run_domain_experiment.py) uruchamia każdą domenę. W pilocie każdy prompt zawierał trzy zidentyfikowane fragmenty (`P1`–`P3`), czyli osiem koalicji w dokładnym trybie. Wyniki to wkłady do kryteriów ewaluatora, a nie ogólna ocena jakości ani dowód przyczynowości.
+Wspólny silnik w [`core/lcnc.py`](./core/lcnc.py) oblicza dokładne wartości Shapleya albo, po podaniu `--samples N`, ich estymację próbkowaną. Domeny dostarczają własne generatory i ewaluatory. Runner [`run_domain_experiment.py`](./run_domain_experiment.py) uruchamia każdą domenę. W pilocie każdy prompt zawierał trzy zidentyfikowane fragmenty (`P1`–`P3`), czyli osiem koalicji w dokładnym trybie. Wyniki to wkłady do kryteriów ewaluatora, a nie ogólna ocena jakości ani dowód przyczynowości.
 
 ## Wyniki w skrócie
 

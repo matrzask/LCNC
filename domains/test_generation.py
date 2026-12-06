@@ -2,7 +2,7 @@
 
 import re
 
-from lcnc import call_ollama, parse_first_json
+from core.lcnc import call_ollama, parse_first_json
 
 FRAGMENTS = [
     "Rezerwacja zapisuje wizytę.",

@@ -7,12 +7,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-import architecture_design
-import prompt_to_feature
-import requirements_engineering
-import test_generation
-import lcnc
-from lcnc import make_fragments, shap_attribution
+from domains import architecture_design, prompt_to_feature, requirements_engineering, test_generation
+from core import lcnc
+from core.lcnc import make_fragments, shap_attribution
 
 DOMAINS = {
     "prompt-to-feature": prompt_to_feature,

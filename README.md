@@ -10,11 +10,11 @@ eight subsets of three prompt fragments from the same initial repository state.
 | Path | Purpose |
 | --- | --- |
 | [TODO-Shapley-IO.md](TODO-Shapley-IO.md) | Professor's next steps, preserved unchanged. |
-| [lcnc.py](lcnc.py) | Shared Ollama/JSON utilities, fragment IDs and generic exact or sampled Shapley attribution. |
-| [prompt_to_feature.py](prompt_to_feature.py) | First-semester LC/NC generator and 18-feature evaluator, now isolated from the shared engine. |
-| [requirements_engineering.py](requirements_engineering.py) | Requirement generation and outcome evaluator. |
-| [architecture_design.py](architecture_design.py) | Component architecture generation and outcome evaluator. |
-| [test_generation.py](test_generation.py) | Test-case generation and outcome evaluator. |
+| [core/lcnc.py](core/lcnc.py) | Shared Ollama/JSON utilities, fragment IDs and generic exact or sampled Shapley attribution. |
+| [domains/prompt_to_feature.py](domains/prompt_to_feature.py) | First-semester LC/NC generator and 18-feature evaluator. |
+| [domains/requirements_engineering.py](domains/requirements_engineering.py) | Requirement generation and outcome evaluator. |
+| [domains/architecture_design.py](domains/architecture_design.py) | Component architecture generation and outcome evaluator. |
+| [domains/test_generation.py](domains/test_generation.py) | Test-case generation and outcome evaluator. |
 | [run_domain_experiment.py](run_domain_experiment.py) | CLI pilot runner for all four domains. |
 | [visualize.py](visualize.py) | Attribution heatmaps, dependency graphs, importance and stability plots. |
 | [projects/](projects/) | Professor-provided example projects, documentation, presentations and original submission archives. |
@@ -45,7 +45,7 @@ agent-system domain in the TODO is not part of this milestone; it needs a runner
 that restores the same repository state for every prompt coalition.
 
 The generators use Python, `requests`, and Ollama at
-`http://localhost:11434`; the default model is configured in [lcnc.py](lcnc.py).
+`http://localhost:11434`; the default model is configured in [core/lcnc.py](core/lcnc.py).
 Progress bars are optional (`tqdm`). Visualization uses `numpy`, `pandas`,
 `matplotlib` and `networkx`. The local virtual environment is ignored by Git.
 

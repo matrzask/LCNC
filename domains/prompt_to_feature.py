@@ -2,7 +2,7 @@
 
 import json
 
-from lcnc import call_ollama, parse_first_json
+from core.lcnc import call_ollama, parse_first_json
 
 FRAGMENTS = [
     "Users can create and manage tasks.",
