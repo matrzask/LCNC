@@ -1,0 +1,47 @@
+{
+  "domain": "testing",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Rezerwacja zapisuje wizytę."
+    },
+    {
+      "id": "P2",
+      "text": "Odwołanie jest dozwolone do 24 godzin przed wizytą."
+    },
+    {
+      "id": "P3",
+      "text": "Po rezerwacji pacjent dostaje e-mail."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Test sprawdza zapis wizyty po rezerwacji.",
+      "satisfied_when": "Scenariusz i oczekiwany wynik sprawdzają zapis wizyty.",
+      "not_satisfied_when": "Nie ma takiego testu.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.",
+      "satisfied_when": "Test zawiera granicę 24 godzin i oczekuje akceptacji.",
+      "not_satisfied_when": "Brakuje takiego przypadku granicznego.",
+      "category": "inferred"
+    },
+    {
+      "id": "C3",
+      "description": "Test sprawdza odrzucenie odwołania 23 godziny przed wizytą.",
+      "satisfied_when": "Test zawiera 23 godziny i oczekuje odrzucenia.",
+      "not_satisfied_when": "Brakuje takiego przypadku.",
+      "category": "inferred"
+    },
+    {
+      "id": "C4",
+      "description": "Test sprawdza wysłanie e-maila po rezerwacji.",
+      "satisfied_when": "Scenariusz wiąże rezerwację z oczekiwanym e-mailem.",
+      "not_satisfied_when": "Brakuje takiego testu.",
+      "category": "explicit"
+    }
+  ]
+}

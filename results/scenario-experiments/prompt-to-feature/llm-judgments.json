@@ -1,0 +1,1512 @@
+{
+  "format_version": 1,
+  "source": "llm",
+  "model": "qwen3.5:4b",
+  "run_hash": "5698896f646ca03bf6842a0d6038b17a104825d6f44f40cfeae82c6b47acf647",
+  "criteria_hash": "e2b0f43460264a3fff44043195c3a356d0a79b265508403b2b0e679dcbbbf1eb",
+  "criteria_status": "includes_llm_proposals",
+  "judgments": [
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly lists 'has_offline_storage' as enabled (value 1) and 'uses_local_storage' as active (value 1), which directly satisfies the criterion for offline access or local offline storage.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly lists 'has_offline_storage' as enabled (value 1) and 'uses_local_storage' as active (value 1), which directly satisfies the criterion for offline access or local offline storage.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a data persistence mechanism via the feature flag \"has_offline_storage\": 1 and the architecture attribute \"uses_local_storage\": 1, which satisfies the requirement for storing task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a data persistence mechanism via the feature flag \\\"has_offline_storage\\\": 1 and the architecture attribute \\\"uses_local_storage\\\": 1, which satisfies the requirement for storing task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations or logic that accepts a query string to filter tasks, failing the requirement to implement a search function.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations or logic that accepts a query string to filter tasks, failing the requirement to implement a search function.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), indicating that core functionality can continue without constant internet connectivity, thus satisfying the criterion for graceful handling of network disconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), indicating that core functionality can continue without constant internet connectivity, thus satisfying the criterion for graceful handling of network disconnection.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "HTTPError",
+        "message": "500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate"
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}, {\"type\": \"delete\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks entirely, satisfying the criterion's requirement for actions that modify the state of existing task records.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks entirely, satisfying the criterion's requirement for actions that modify the state of existing task records.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1}"
+      ],
+      "reason": "The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1}\"], \"reason\":\"The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"entities\": [{\"name\": \"Task\", \"attributes\": [\"title\", \"description\", \"due_date\", \"status\"]}, {\"name\": \"User\", \"attributes\": [\"name\", \"email\", \"password_hash\"]}], \"relationships\": [{\"from\": \"User\", \"to\": \"Task\", \"type\": \"owns\"}], \"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}, {\"type\": \"delete\", \"entity\": \"Task\"}], \"features\": {\"has_offline_storage\": 1, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 1, \"has_sharing\": 0, \"has_search\": 0}, \"architecture\": {\"uses_local_storage\": 1, \"uses_database\": 0, \"uses_api\": 0}}"
+      ],
+      "reason": "The artifact defines a Task entity with attributes beyond basic title and description, specifically including due_date and status, which satisfies the criterion for task priority or categorization fields.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"entities\\\": [{\\\"name\\\": \\\"Task\\\", \\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"due_date\\\", \\\"status\\\"]}, {\\\"name\\\": \\\"User\\\", \\\"attributes\\\": [\\\"name\\\", \\\"email\\\", \\\"password_hash\\\"]}], \\\"relationships\\\": [{\\\"from\\\": \\\"User\\\", \\\"to\\\": \\\"Task\\\", \\\"type\\\": \\\"owns\\\"}], \\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}], \\\"features\\\": {\\\"has_offline_storage\\\": 1, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 1, \\\"has_sharing\\\": 0, \\\"has_search\\\": 0}, \\\"architecture\\\": {\\\"uses_local_storage\\\": 1, \\\"uses_database\\\": 0, \\\"uses_api\\\": 0}}\"],\"reason\":\"The artifact defines a Task entity with attributes beyond basic title and description, specifically including due_date and status, which satisfies the criterion for task priority or categorization fields.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (e.g., offline storage, authentication) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes for visual customization.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (e.g., offline storage, authentication) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes for visual customization.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 1, \"has_sharing\": 0, \"has_search\": 0}"
+      ],
+      "reason": "The artifact defines a basic task management system with CRUD operations and offline storage capabilities. However, it explicitly sets 'has_reminders' to 0 and lacks any mention of analyzing historical data or generating predictive suggestions based on user habits, which are required for the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 1, \\\"has_sharing\\\": 0, \\\"has_search\\\": 0}\"],\"reason\":\"The artifact defines a basic task management system with CRUD operations and offline storage capabilities. However, it explicitly sets 'has_reminders' to 0 and lacks any mention of analyzing historical data or generating predictive suggestions based on user habits, which are required for the criterion.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_sharing\": 0",
+        "\"uses_api\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that the feature 'has_sharing' is disabled (value 0) and relies solely on local storage without an API or database, which prevents multiple users from editing the same task list simultaneously.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_sharing\\\": 0\", \"\\\"uses_api\\\": 0\"], \"reason\":\"The artifact explicitly indicates that the feature 'has_sharing' is disabled (value 0) and relies solely on local storage without an API or database, which prevents multiple users from editing the same task list simultaneously.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a feature flag 'has_offline_storage' set to 1 and an architecture attribute 'uses_local_storage' set to 1, indicating the implementation of a data persistence mechanism for task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a feature flag 'has_offline_storage' set to 1 and an architecture attribute 'uses_local_storage' set to 1, indicating the implementation of a data persistence mechanism for task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations involving filtering or querying tasks based on input strings, failing to implement the required search function.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations involving filtering or querying tasks based on input strings, failing to implement the required search function.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation, editing, and reading to continue without requiring constant internet connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation, editing, and reading to continue without requiring constant internet connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}",
+        "{\"type\": \"delete\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which correspond to marking tasks as complete (via status update) or deleting them, satisfying the criterion's requirement for mechanisms that modify task state.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\",\"{\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which correspond to marking tasks as complete (via status update) or deleting them, satisfying the criterion's requirement for mechanisms that modify task state.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1}"
+      ],
+      "reason": "The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1}\"], \"reason\":\"The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "attributes: [\"title\", \"description\", \"status\", \"due_date\"]"
+      ],
+      "reason": "The artifact defines a Task entity with four distinct attributes (title, description, status, due_date), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"attributes: [\\\"title\\\", \\\"description\\\", \\\"status\\\", \\\"due_date\\\"]\"],\"reason\":\"The artifact defines a Task entity with four distinct attributes (title, description, status, due_date), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (like offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (like offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 0, \"has_sharing\": 0, \"has_search\": 0}"
+      ],
+      "reason": "The artifact defines a Task management system with basic CRUD operations and storage features, but it explicitly sets 'has_reminders' to 0. It contains no module, API call, or feature description that analyzes historical task data to generate recommendations or intelligent suggestions.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 0, \\\"has_sharing\\\": 0, \\\"has_search\\\": 0}\"],\"reason\":\"The artifact defines a Task management system with basic CRUD operations and storage features, but it explicitly sets 'has_reminders' to 0. It contains no module, API call, or feature description that analyzes historical task data to generate recommendations or intelligent suggestions.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion requiring a create operation for tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion requiring a create operation for tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 0",
+        "\"uses_local_storage\": 0"
+      ],
+      "reason": "The artifact explicitly sets the flags for offline storage and local storage to 0 (false), indicating that offline access or local offline storage is not enabled.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 0\", \"\\\"uses_local_storage\\\": 0\"],\"reason\":\"The artifact explicitly sets the flags for offline storage and local storage to 0 (false), indicating that offline access or local offline storage is not enabled.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "{\"entities\": [{\"name\": \"Task\", \"attributes\": [\"title\", \"description\", \"status\"]}], \"relationships\": [], \"operations\": [{\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}], \"features\": {\"has_offline_storage\": 0, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 0, \"has_sharing\": 0, \"has_search\": 1}, \"architecture\": {\"uses_local_storage\": 0, \"uses_database\": 0, \"uses_api\": 0}}"
+      ],
+      "reason": "The artifact explicitly sets 'has_offline_storage' to 0 and 'uses_local_storage' to 0 in the architecture section, indicating no data persistence mechanism is implemented for saving or retrieving task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"{\\\"entities\\\": [{\\\"name\\\": \\\"Task\\\", \\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\"]}], \\\"relationships\\\": [], \\\"operations\\\": [{\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}], \\\"features\\\": {\\\"has_offline_storage\\\": 0, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 0, \\\"has_sharing\\\": 0, \\\"has_search\\\": 1}, \\\"architecture\\\": {\\\"uses_local_storage\\\": 0, \\\"uses_database\\\": 0, \\\"uses_api\\\": 0}}\"],\"reason\":\"The artifact explicitly sets 'has_offline_storage' to 0 and 'uses_local_storage' to 0 in the architecture section, indicating no data persistence mechanism is implemented for saving or retrieving task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact indicates that the feature 'has_search' is enabled (value 1), but it does not provide any code, logic, or mechanism to actually accept a query string and filter tasks. The criterion requires an implementation of the search function, whereas the artifact only declares the existence of the feature without showing how it operates.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact indicates that the feature 'has_search' is enabled (value 1), but it does not provide any code, logic, or mechanism to actually accept a query string and filter tasks. The criterion requires an implementation of the search function, whereas the artifact only declares the existence of the feature without showing how it operates.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 0",
+        "\"uses_local_storage\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that offline storage is disabled (has_offline_storage: 0) and does not utilize local storage, meaning it cannot handle network disconnection gracefully or continue core functionality when offline.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 0\",\"\\\"uses_local_storage\\\": 0\"],\"reason\":\"The artifact explicitly indicates that offline storage is disabled (has_offline_storage: 0) and does not utilize local storage, meaning it cannot handle network disconnection gracefully or continue core functionality when offline.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"operations\": [{\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}]"
+      ],
+      "reason": "The artifact defines a 'create' operation for the Task entity, but it does not provide UI components or API endpoints that accept data to generate a new task object. It only lists operations abstractly without demonstrating the interface required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"operations\\\": [{\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}]\"],\"reason\":\"The artifact defines a 'create' operation for the Task entity, but it does not provide UI components or API endpoints that accept data to generate a new task object. It only lists operations abstractly without demonstrating the interface required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly includes an 'update' operation on the Task entity, which serves as the mechanism for modifying task status (marking complete) or other attributes, satisfying the criterion's requirement for actions that modify state.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly includes an 'update' operation on the Task entity, which serves as the mechanism for modifying task status (marking complete) or other attributes, satisfying the criterion's requirement for actions that modify state.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 0"
+      ],
+      "reason": "The artifact explicitly sets the feature flag for offline storage to 0 (false) and lists no synchronization operations or strategies in its architecture, failing to propose any method for merging local changes with server data upon reconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 0\"],\"reason\":\"The artifact explicitly sets the feature flag for offline storage to 0 (false) and lists no synchronization operations or strategies in its architecture, failing to propose any method for merging local changes with server data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"attributes\": [\"title\", \"description\", \"status\"]"
+      ],
+      "reason": "The artifact defines a Task entity with attributes including title, description, and status. While 'status' provides some differentiation beyond just title and description, the criterion requires attributes 'beyond basic title and description' to organize tasks by priority or categorization. The current attributes do not explicitly include fields for priority or categorization, treating all tasks primarily as identical entities with a simple state (status) rather than differentiated organizational fields.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\"]\"],\"reason\":\"The artifact defines a Task entity with attributes including title, description, and status. While 'status' provides some differentiation beyond just title and description, the criterion requires attributes 'beyond basic title and description' to organize tasks by priority or categorization. The current attributes do not explicitly include fields for priority or categorization, treating all tasks primarily as identical entities with a simple state (status) rather than differentiated organizational fields.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system with CRUD operations and specific feature flags (like search), but it contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual customization. The 'features' object lists functional capabilities rather than visual settings.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system with CRUD operations and specific feature flags (like search), but it contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual customization. The 'features' object lists functional capabilities rather than visual settings.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "{\"entities\": [{\"name\": \"Task\", \"attributes\": [\"title\", \"description\", \"status\"]}], \"relationships\": [], \"operations\": [{\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}], \"features\": {\"has_offline_storage\": 0, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 0, \"has_sharing\": 0, \"has_search\": 1}, \"architecture\": {\"uses_local_storage\": 0, \"uses_database\": 0, \"uses_api\": 0}}"
+      ],
+      "reason": "The artifact describes a basic task management system with CRUD operations and search capabilities. It explicitly lists feature flags (e.g., has_reminders: 0) indicating the absence of advanced features like reminders or notifications. There is no mention of analyzing historical data, generating recommendations, or any predictive AI functionality required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"{\\\"entities\\\": [{\\\"name\\\": \\\"Task\\\", \\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\"]}], \\\"relationships\\\": [], \\\"operations\\\": [{\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}], \\\"features\\\": {\\\"has_offline_storage\\\": 0, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 0, \\\"has_sharing\\\": 0, \\\"has_search\\\": 1}, \\\"architecture\\\": {\\\"uses_local_storage\\\": 0, \\\"uses_database\\\": 0, \\\"uses_api\\\": 0}}\"],\"reason\":\"The artifact describes a basic task management system with CRUD operations and search capabilities. It explicitly lists feature flags (e.g., has_reminders: 0) indicating the absence of advanced features like reminders or notifications. There is no mention of analyzing historical data, generating recommendations, or any predictive AI functionality required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact's operations array is empty and contains no description of a create operation for tasks, which fails the criterion requirement that 'A create operation for tasks is present.'",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact's operations array is empty and contains no description of a create operation for tasks, which fails the criterion requirement that 'A create operation for tasks is present.'\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly sets the feature flag for search to 0 (false), indicating that a search feature or operation for tasks is absent, which directly contradicts the requirement for the application model to support searching tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly sets the feature flag for search to 0 (false), indicating that a search feature or operation for tasks is absent, which directly contradicts the requirement for the application model to support searching tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "'has_offline_storage': 1",
+        "'uses_local_storage': 1"
+      ],
+      "reason": "The artifact explicitly indicates that offline storage is enabled via the feature flag 'has_offline_storage' set to 1 and confirms local storage usage in the architecture section, satisfying the criterion for offline access support.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"'has_offline_storage': 1\", \"'uses_local_storage': 1\"],\"reason\":\"The artifact explicitly indicates that offline storage is enabled via the feature flag 'has_offline_storage' set to 1 and confirms local storage usage in the architecture section, satisfying the criterion for offline access support.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a data persistence mechanism via local storage (indicated by \"has_offline_storage\": 1 and \"uses_local_storage\": 1), which satisfies the criterion for storing task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a data persistence mechanism via local storage (indicated by \\\"has_offline_storage\\\": 1 and \\\"uses_local_storage\\\": 1), which satisfies the criterion for storing task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that the feature 'has_search' is disabled (value 0) and lists no operations or logic related to filtering tasks based on user input, failing the requirement for a functional search mechanism.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly indicates that the feature 'has_search' is disabled (value 0) and lists no operations or logic related to filtering tasks based on user input, failing the requirement for a functional search mechanism.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and utilizes local storage (uses_local_storage: 1), which allows core functionality to continue without constant internet connectivity, satisfying the criterion for graceful handling of network disconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and utilizes local storage (uses_local_storage: 1), which allows core functionality to continue without constant internet connectivity, satisfying the criterion for graceful handling of network disconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "HTTPError",
+        "message": "500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate"
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains no operations or features related to task management (such as marking tasks complete or deleting them). The 'operations' list is empty and the 'features' object lacks any indicators of task state modification capabilities.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains no operations or features related to task management (such as marking tasks complete or deleting them). The 'operations' list is empty and the 'features' object lacks any indicators of task state modification capabilities.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes feature flags and architectural components (local storage, database, API) but contains no text or data describing a synchronization strategy, queue mechanism, or conflict resolution method for merging offline changes with server data upon reconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes feature flags and architectural components (local storage, database, API) but contains no text or data describing a synchronization strategy, queue mechanism, or conflict resolution method for merging offline changes with server data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains only system feature flags and architectural metadata (storage, database usage) but lacks any task-related data structure. There are no fields for task titles, descriptions, priorities, or categorizations, meaning all potential tasks would be treated as identical entities without differentiation.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only system feature flags and architectural metadata (storage, database usage) but lacks any task-related data structure. There are no fields for task titles, descriptions, priorities, or categorizations, meaning all potential tasks would be treated as identical entities without differentiation.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains only feature flags and architectural decisions (offline storage, database usage) but lacks any mention of UI configuration options, CSS classes, or visual theme settings required to satisfy the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only feature flags and architectural decisions (offline storage, database usage) but lacks any mention of UI configuration options, CSS classes, or visual theme settings required to satisfy the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "HTTPError",
+        "message": "500 Server Error: Internal Server Error for url: http://localhost:11434/api/generate"
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication (0) and sharing capabilities (0) are not implemented. The criterion requires authentication and real-time updates for multiple users to edit simultaneously, but the provided data shows a single-user design with no account sharing or concurrent editing features.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication (0) and sharing capabilities (0) are not implemented. The criterion requires authentication and real-time updates for multiple users to edit simultaneously, but the provided data shows a single-user design with no account sharing or concurrent editing features.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 0",
+        "\"uses_local_storage\": 0"
+      ],
+      "reason": "The artifact explicitly sets the flags for offline storage and local storage to 0 (false), indicating that offline access or local offline storage is not enabled.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 0\", \"\\\"uses_local_storage\\\": 0\"],\"reason\":\"The artifact explicitly sets the flags for offline storage and local storage to 0 (false), indicating that offline access or local offline storage is not enabled.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"uses_database\": 1"
+      ],
+      "reason": "The artifact explicitly states in the architecture section that it uses a database (\"uses_database\": 1), which constitutes a data persistence mechanism for storing task records without requiring network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"uses_database\\\": 1\"],\"reason\":\"The artifact explicitly states in the architecture section that it uses a database (\\\"uses_database\\\": 1), which constitutes a data persistence mechanism for storing task records without requiring network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact indicates that the feature 'has_search' is enabled (value 1), but it does not provide any code, logic, or mechanism to accept a query string and filter tasks. The criterion requires an implementation of the search function itself, not merely a declaration that the feature exists.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact indicates that the feature 'has_search' is enabled (value 1), but it does not provide any code, logic, or mechanism to accept a query string and filter tasks. The criterion requires an implementation of the search function itself, not merely a declaration that the feature exists.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 0",
+        "\"uses_local_storage\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that offline storage is disabled (has_offline_storage: 0) and does not use local storage (uses_local_storage: 0), meaning it relies entirely on network connectivity for task creation, editing, and other operations. This contradicts the requirement to handle disconnection gracefully by allowing core functionality to continue when offline.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 0\",\"\\\"uses_local_storage\\\": 0\"],\"reason\":\"The artifact explicitly indicates that offline storage is disabled (has_offline_storage: 0) and does not use local storage (uses_local_storage: 0), meaning it relies entirely on network connectivity for task creation, editing, and other operations. This contradicts the requirement to handle disconnection gracefully by allowing core functionality to continue when offline.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}",
+        "{\"type\": \"delete\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks, satisfying the criterion's requirement for actions that modify the state of existing task records.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\",\"{\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks, satisfying the criterion's requirement for actions that modify the state of existing task records.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid judge response"
+      },
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":\"\",\"reason\":\"The artifact describes the data model (entities, relationships) and feature flags for a Task application but contains no text or logic describing a synchronization strategy, queue mechanism, or conflict resolution method for handling offline data upon reconnection. The criterion requires an explicit proposal of how to merge local changes with server data when connectivity is restored, which is entirely absent from the provided JSON structure.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"attributes\": [\"title\", \"description\", \"status\", \"created_at\"]"
+      ],
+      "reason": "The artifact defines a Task entity with four distinct attributes (title, description, status, created_at), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\", \\\"created_at\\\"]\"],\"reason\":\"The artifact defines a Task entity with four distinct attributes (title, description, status, created_at), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (like search or offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (like search or offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a basic Task management system with CRUD operations and search functionality. It contains no mention of an AI assistant, historical data analysis, or predictive recommendation features required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a basic Task management system with CRUD operations and search functionality. It contains no mention of an AI assistant, historical data analysis, or predictive recommendation features required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication (has_authentication: 0) and sharing capabilities (has_sharing: 0) are not implemented. Without authentication, there is no mechanism to manage multiple user accounts or enforce access control for shared task lists, which directly contradicts the requirement for a multi-user collaboration feature.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication (has_authentication: 0) and sharing capabilities (has_sharing: 0) are not implemented. Without authentication, there is no mechanism to manage multiple user accounts or enforce access control for shared task lists, which directly contradicts the requirement for a multi-user collaboration feature.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly lists the feature 'has_search' with a value of 0, indicating that a search feature for tasks is absent.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a feature flag 'has_offline_storage' set to 1 and an architecture attribute 'uses_local_storage' set to 1, indicating the implementation of a data persistence mechanism for task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a feature flag 'has_offline_storage' set to 1 and an architecture attribute 'uses_local_storage' set to 1, indicating the implementation of a data persistence mechanism for task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_search\": 0"
+      ],
+      "reason": "The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations involving filtering or querying tasks based on input strings, failing to implement the required search function.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_search\\\": 0\"],\"reason\":\"The artifact explicitly sets the feature flag for search to 0 (false) and lists no operations involving filtering or querying tasks based on input strings, failing to implement the required search function.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation, editing, and reading to continue without requiring constant internet connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation, editing, and reading to continue without requiring constant internet connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}",
+        "{\"type\": \"delete\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which correspond to marking tasks as complete (via status update) or deleting them, satisfying the criterion's requirement for mechanisms that modify task state.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\",\"{\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which correspond to marking tasks as complete (via status update) or deleting them, satisfying the criterion's requirement for mechanisms that modify task state.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1}"
+      ],
+      "reason": "The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1}\"], \"reason\":\"The artifact confirms the existence of offline storage but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "attributes: [\"title\", \"description\", \"status\", \"due_date\"]"
+      ],
+      "reason": "The artifact defines a Task entity with four distinct attributes (title, description, status, due_date), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"attributes: [\\\"title\\\", \\\"description\\\", \\\"status\\\", \\\"due_date\\\"]\"],\"reason\":\"The artifact defines a Task entity with four distinct attributes (title, description, status, due_date), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (like offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (like offline storage) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual accessibility.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"features\": {\"has_offline_storage\": 1, \"has_reminders\": 0, \"has_notifications\": 0, \"has_authentication\": 0, \"has_sharing\": 0, \"has_search\": 0}"
+      ],
+      "reason": "The artifact defines a Task management system with basic CRUD operations and storage features, but it explicitly sets 'has_reminders' to 0. It contains no module, API call, or feature description that analyzes historical task data to generate recommendations or intelligent suggestions.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"features\\\": {\\\"has_offline_storage\\\": 1, \\\"has_reminders\\\": 0, \\\"has_notifications\\\": 0, \\\"has_authentication\\\": 0, \\\"has_sharing\\\": 0, \\\"has_search\\\": 0}\"],\"reason\":\"The artifact defines a Task management system with basic CRUD operations and storage features, but it explicitly sets 'has_reminders' to 0. It contains no module, API call, or feature description that analyzes historical task data to generate recommendations or intelligent suggestions.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion requiring a create operation for tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion requiring a create operation for tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a data persistence mechanism via the feature flag \"has_offline_storage\": 1 and the architecture attribute \"uses_local_storage\": 1, which satisfies the requirement for storing task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a data persistence mechanism via the feature flag \\\"has_offline_storage\\\": 1 and the architecture attribute \\\"uses_local_storage\\\": 1, which satisfies the requirement for storing task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly includes a feature flag indicating that the system has search functionality enabled (has_search: 1), which satisfies the criterion of implementing a mechanism to filter tasks based on user input.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly includes a feature flag indicating that the system has search functionality enabled (has_search: 1), which satisfies the criterion of implementing a mechanism to filter tasks based on user input.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation and editing to continue without requiring constant internet connectivity, thereby handling network disconnection gracefully.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capability (has_offline_storage: 1) and local storage usage (uses_local_storage: 1), which allows core functionality like task creation and editing to continue without requiring constant internet connectivity, thereby handling network disconnection gracefully.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly includes a 'create' operation for the 'Task' entity within its operations list, which satisfies the criterion's requirement for an interface to add new tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly includes a 'create' operation for the 'Task' entity within its operations list, which satisfies the criterion's requirement for an interface to add new tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly includes an 'update' operation on the Task entity, which serves as the mechanism for modifying task status (marking complete) or other attributes, satisfying the criterion's requirement for actions that modify state.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly includes an 'update' operation on the Task entity, which serves as the mechanism for modifying task status (marking complete) or other attributes, satisfying the criterion's requirement for actions that modify state.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid judge response"
+      },
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":\"\",\"reason\":\"The artifact describes the data entities (Task), operations (read, create, update), and feature flags (has_offline_storage: 1) but fails to propose any specific synchronization strategy, queue mechanism, or conflict resolution method for merging local changes with server data upon reconnection. It merely indicates that offline storage is a feature without explaining how the sync process works.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"attributes\": [\"title\", \"description\", \"status\"]"
+      ],
+      "reason": "The artifact defines a Task entity with attributes including title, description, and status. While 'status' provides some differentiation beyond just title and description, the criterion requires attributes 'beyond basic title and description' to organize tasks by priority or categorization. The current attributes do not explicitly include fields for priority or categorization, treating all tasks primarily as identical entities with a simple state indicator rather than organized by priority levels.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\"]\"],\"reason\":\"The artifact defines a Task entity with attributes including title, description, and status. While 'status' provides some differentiation beyond just title and description, the criterion requires attributes 'beyond basic title and description' to organize tasks by priority or categorization. The current attributes do not explicitly include fields for priority or categorization, treating all tasks primarily as identical entities with a simple state indicator rather than organized by priority levels.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (like offline storage and search) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes for visual customization.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (like offline storage and search) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes for visual customization.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid judge response"
+      },
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"The artifact lists basic CRUD operations (read, create, update) and feature flags like offline storage and search, but contains no mention of analyzing historical data or generating task recommendations.\",\"reason\\\":\\\"The criterion requires an output that proposes a feature to suggest tasks based on user habits via analysis of historical data. The provided artifact describes a standard Task management system with basic operations and feature toggles (search, offline storage) but lacks any intelligent suggestion module, predictive logic, or API calls for analyzing history. It is purely functional without the proposed AI assistant capability.\\\"}{\"\n  \n  ]}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"create\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists a 'create' operation for the 'Task' entity within its operations array, which directly satisfies the criterion that a create operation for tasks is present.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly lists 'has_search' as a feature with a value of 1, indicating that the application model supports searching tasks.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\", \"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes 'has_offline_storage': 1 and 'uses_local_storage': 1 in its features and architecture sections, which directly satisfies the criterion requiring offline access or local offline storage to be enabled or described.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes a feature flag \"has_offline_storage\": 1 and an architecture attribute \"uses_local_storage\": 1, which constitutes a data persistence mechanism for storing task records without network connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes a feature flag \\\"has_offline_storage\\\": 1 and an architecture attribute \\\"uses_local_storage\\\": 1, which constitutes a data persistence mechanism for storing task records without network connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_search\": 1"
+      ],
+      "reason": "The artifact explicitly includes a feature flag indicating that the system has search functionality enabled (value 1), which satisfies the criterion's requirement for implementing a search function that filters tasks based on input.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_search\\\": 1\"],\"reason\":\"The artifact explicitly includes a feature flag indicating that the system has search functionality enabled (value 1), which satisfies the criterion's requirement for implementing a search function that filters tasks based on input.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"has_offline_storage\": 1",
+        "\"uses_local_storage\": 1"
+      ],
+      "reason": "The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and uses local storage, which allows core functionality like task creation and editing to continue without requiring constant internet connectivity.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"has_offline_storage\\\": 1\",\"\\\"uses_local_storage\\\": 1\"],\"reason\":\"The artifact explicitly includes offline storage capabilities (has_offline_storage: 1) and uses local storage, which allows core functionality like task creation and editing to continue without requiring constant internet connectivity.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}]}"
+      ],
+      "reason": "The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}]}\"],\"reason\":\"The artifact explicitly defines a 'create' operation for the Task entity within its operations list, which satisfies the criterion's requirement for UI components or API endpoints that accept data to generate a new task object.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "{\"type\": \"update\", \"entity\": \"Task\"}",
+        "{\"type\": \"delete\", \"entity\": \"Task\"}"
+      ],
+      "reason": "The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks, satisfying the criterion's requirement for actions that modify the state of existing task records.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}\",\"{\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}\"],\"reason\":\"The artifact explicitly lists 'update' and 'delete' operations for the Task entity, which constitute mechanisms to modify task status (marking as complete) or remove tasks, satisfying the criterion's requirement for actions that modify the state of existing task records.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C6",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "ValueError",
+        "message": "Invalid judge response"
+      },
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":\"\",\"reason\":\"The artifact describes the data model (entities, relationships), available operations, and feature flags for an application. It does not contain any text or logic describing a synchronization strategy, queue mechanism, or conflict resolution method for handling offline data upon reconnection.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C7",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"attributes\": [\"title\", \"description\", \"status\", \"created_at\"]"
+      ],
+      "reason": "The artifact defines a Task entity with four distinct attributes (title, description, status, created_at), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"attributes\\\": [\\\"title\\\", \\\"description\\\", \\\"status\\\", \\\"created_at\\\"]\"],\"reason\":\"The artifact defines a Task entity with four distinct attributes (title, description, status, created_at), which satisfies the requirement for organizing tasks with differentiation fields beyond just title and description.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C8",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact describes a task management system's data model and feature flags (like offline storage and search) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual customization.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a task management system's data model and feature flags (like offline storage and search) but contains no mention of UI themes, dark mode, high-contrast options, or CSS classes related to visual customization.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C9",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"operations\": [{\"type\": \"create\", \"entity\": \"Task\"}, {\"type\": \"read\", \"entity\": \"Task\"}, {\"type\": \"update\", \"entity\": \"Task\"}, {\"type\": \"delete\", \"entity\": \"Task\"}]",
+        "has_offline_storage\": 1"
+      ],
+      "reason": "The artifact defines basic CRUD operations for tasks and storage features but contains no module, API call, or logic designed to analyze historical data or generate task recommendations based on user habits.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"operations\\\": [{\\\"type\\\": \\\"create\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"read\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"update\\\", \\\"entity\\\": \\\"Task\\\"}, {\\\"type\\\": \\\"delete\\\", \\\"entity\\\": \\\"Task\\\"}]\",\"has_offline_storage\\\": 1\"],\"reason\":\"The artifact defines basic CRUD operations for tasks and storage features but contains no module, API call, or logic designed to analyze historical data or generate task recommendations based on user habits.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C10",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"has_authentication\": 0",
+        "\"has_sharing\": 0"
+      ],
+      "reason": "The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"has_authentication\\\": 0\", \"\\\"has_sharing\\\": 0\"], \"reason\":\"The artifact explicitly indicates that authentication and sharing features are disabled (value 0), which contradicts the requirement for multi-user collaboration involving simultaneous editing.\"}"
+    }
+  ]
+}

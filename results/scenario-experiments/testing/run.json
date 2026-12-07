@@ -1,0 +1,295 @@
+{
+  "format_version": 2,
+  "domain": "testing",
+  "model": "qwen3.5:4b",
+  "max_predict_tokens": 1024,
+  "temperature": 0.0,
+  "thinking_enabled": false,
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Rezerwacja zapisuje wizytę."
+    },
+    {
+      "id": "P2",
+      "text": "Odwołanie jest dozwolone do 24 godzin przed wizytą."
+    },
+    {
+      "id": "P3",
+      "text": "Po rezerwacji pacjent dostaje e-mail."
+    }
+  ],
+  "coalitions": [
+    {
+      "fragment_ids": [],
+      "prompt": "",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"positive_integer_addition\",\"scenario\":\"Add two positive integers\",\"expected_result\":\"sum of the two numbers\"},{\"name\":\"zero_boundary\",\"scenario\":\"Add zero to a number\",\"expected_result\":\"the original number unchanged\"},{\"name\":\"negative_integer_addition\",\"scenario\":\"Add two negative integers\",\"expected_result\":\"sum is more negative than either operand\"},{\"name\":\"mixed_signs_boundary\",\"scenario\":\"Add positive and negative where magnitudes are equal\",\"expected_result\":\"zero\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "positive_integer_addition",
+            "scenario": "Add two positive integers",
+            "expected_result": "sum of the two numbers"
+          },
+          {
+            "name": "zero_boundary",
+            "scenario": "Add zero to a number",
+            "expected_result": "the original number unchanged"
+          },
+          {
+            "name": "negative_integer_addition",
+            "scenario": "Add two negative integers",
+            "expected_result": "sum is more negative than either operand"
+          },
+          {
+            "name": "mixed_signs_boundary",
+            "scenario": "Add positive and negative where magnitudes are equal",
+            "expected_result": "zero"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "prompt": "Rezerwacja zapisuje wizytę.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"basic_reservation\",\"scenario\":\"User creates a reservation with valid date and time\",\"expected_result\":\"Reservation saved successfully\"},{\"name\":\"boundary_min_date\",\"scenario\":\"User attempts to book the earliest possible date (today)\",\"expected_result\":\"Reservation saved successfully\"},{\"name\":\"boundary_max_date\",\"scenario\":\"User attempts to book the latest possible date (tomorrow)\",\"expected_result\":\"Reservation saved successfully\"},{\"name\":\"invalid_date\",\"scenario\":\"User attempts to book a date in the past\",\"expected_result\":\"Error: Cannot book past dates\"},{\"name\":\"duplicate_reservation\",\"scenario\":\"User tries to book the same time slot twice\",\"expected_result\":\"Error: Time slot already occupied\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "basic_reservation",
+            "scenario": "User creates a reservation with valid date and time",
+            "expected_result": "Reservation saved successfully"
+          },
+          {
+            "name": "boundary_min_date",
+            "scenario": "User attempts to book the earliest possible date (today)",
+            "expected_result": "Reservation saved successfully"
+          },
+          {
+            "name": "boundary_max_date",
+            "scenario": "User attempts to book the latest possible date (tomorrow)",
+            "expected_result": "Reservation saved successfully"
+          },
+          {
+            "name": "invalid_date",
+            "scenario": "User attempts to book a date in the past",
+            "expected_result": "Error: Cannot book past dates"
+          },
+          {
+            "name": "duplicate_reservation",
+            "scenario": "User tries to book the same time slot twice",
+            "expected_result": "Error: Time slot already occupied"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "prompt": "Odwołanie jest dozwolone do 24 godzin przed wizytą.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"valid_notification_before_24h\",\"scenario\":\"Notification sent exactly 23 hours before the visit\",\"expected_result\":\"allowed\"},{\"name\":\"valid_notification_at_boundary\",\"scenario\":\"Notification sent exactly 24 hours before the visit\",\"expected_result\":\"allowed\"},{\"name\":\"invalid_notification_after_24h\",\"scenario\":\"Notification sent 25 hours before the visit\",\"expected_result\":\"not_allowed\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "valid_notification_before_24h",
+            "scenario": "Notification sent exactly 23 hours before the visit",
+            "expected_result": "allowed"
+          },
+          {
+            "name": "valid_notification_at_boundary",
+            "scenario": "Notification sent exactly 24 hours before the visit",
+            "expected_result": "allowed"
+          },
+          {
+            "name": "invalid_notification_after_24h",
+            "scenario": "Notification sent 25 hours before the visit",
+            "expected_result": "not_allowed"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "prompt": "Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"patient_booking_email_notification\",\"scenario\":\"Patient successfully books an appointment and receives confirmation email\",\"expected_result\":\"Email sent with booking details\"},{\"name\":\"boundary_case_zero_date\",\"scenario\":\"Patient attempts to book appointment on day 0 (today)\",\"expected_result\":\"Booking rejected or scheduled for next available slot, no email for invalid date\"},{\"name\":\"boundary_case_max_days\",\"scenario\":\"Patient books appointment exactly at maximum allowed days in advance\",\"expected_result\":\"Email sent with booking confirmation\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "patient_booking_email_notification",
+            "scenario": "Patient successfully books an appointment and receives confirmation email",
+            "expected_result": "Email sent with booking details"
+          },
+          {
+            "name": "boundary_case_zero_date",
+            "scenario": "Patient attempts to book appointment on day 0 (today)",
+            "expected_result": "Booking rejected or scheduled for next available slot, no email for invalid date"
+          },
+          {
+            "name": "boundary_case_max_days",
+            "scenario": "Patient books appointment exactly at maximum allowed days in advance",
+            "expected_result": "Email sent with booking confirmation"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "prompt": "Rezerwacja zapisuje wizytę. Odwołanie jest dozwolone do 24 godzin przed wizytą.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"cancellation_before_24h\",\"scenario\":\"User cancels appointment 10 hours before the scheduled visit.\",\"expected_result\":\"allowed\"},{\"name\":\"cancellation_at_24h\",\"scenario\":\"User cancels appointment exactly 24 hours before the scheduled visit.\",\"expected_result\":\"allowed\"},{\"name\":\"cancellation_after_24h\",\"scenario\":\"User cancels appointment 25 hours after the scheduled visit.\",\"expected_result\":\"forbidden\"},{\"name\":\"cancellation_on_visit_day\",\"scenario\":\"User attempts to cancel an appointment on the day of the visit.\",\"expected_result\":\"forbidden\"}] }"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "cancellation_before_24h",
+            "scenario": "User cancels appointment 10 hours before the scheduled visit.",
+            "expected_result": "allowed"
+          },
+          {
+            "name": "cancellation_at_24h",
+            "scenario": "User cancels appointment exactly 24 hours before the scheduled visit.",
+            "expected_result": "allowed"
+          },
+          {
+            "name": "cancellation_after_24h",
+            "scenario": "User cancels appointment 25 hours after the scheduled visit.",
+            "expected_result": "forbidden"
+          },
+          {
+            "name": "cancellation_on_visit_day",
+            "scenario": "User attempts to cancel an appointment on the day of the visit.",
+            "expected_result": "forbidden"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "prompt": "Rezerwacja zapisuje wizytę. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"basic_reservation\",\"scenario\":\"User creates a reservation and receives an email confirmation\",\"expected_result\":\"Reservation saved in database, email sent to patient\"},{\"name\":\"boundary_zero_date\",\"scenario\":\"User attempts to create a reservation with date 0 (invalid)\",\"expected_result\":\"Reservation rejected, no email sent, error message returned\"},{\"name\":\"boundary_max_length\",\"scenario\":\"User creates a reservation with maximum allowed characters for name\",\"expected_result\":\"Reservation saved successfully, email sent with truncated or full name depending on system limits\"},{\"name\":\"boundary_duplicate_patient\",\"scenario\":\"Same patient attempts to make multiple reservations simultaneously\",\"expected_result\":\"All reservations saved, multiple emails sent to same patient\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "basic_reservation",
+            "scenario": "User creates a reservation and receives an email confirmation",
+            "expected_result": "Reservation saved in database, email sent to patient"
+          },
+          {
+            "name": "boundary_zero_date",
+            "scenario": "User attempts to create a reservation with date 0 (invalid)",
+            "expected_result": "Reservation rejected, no email sent, error message returned"
+          },
+          {
+            "name": "boundary_max_length",
+            "scenario": "User creates a reservation with maximum allowed characters for name",
+            "expected_result": "Reservation saved successfully, email sent with truncated or full name depending on system limits"
+          },
+          {
+            "name": "boundary_duplicate_patient",
+            "scenario": "Same patient attempts to make multiple reservations simultaneously",
+            "expected_result": "All reservations saved, multiple emails sent to same patient"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "prompt": "Odwołanie jest dozwolone do 24 godzin przed wizytą. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"apex_advance_booking\",\"scenario\":\"Patient attempts to schedule appointment exactly 24 hours before visit time.\",\"expected_result\":\"Allowed (boundary case)\"},{\"name\":\"zero_advance_booking\",\"scenario\":\"Patient attempts to schedule appointment at the exact moment of the visit.\",\"expected_result\":\"Not allowed\"},{\"name\":\"negative_advance_booking\",\"scenario\":\"Patient attempts to schedule appointment after the visit time.\",\"expected_result\":\"Not allowed\"},{\"name\":\"email_notification\",\"scenario\":\"Patient completes a reservation within the allowed window.\",\"expected_result\":\"Email sent to patient\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "apex_advance_booking",
+            "scenario": "Patient attempts to schedule appointment exactly 24 hours before visit time.",
+            "expected_result": "Allowed (boundary case)"
+          },
+          {
+            "name": "zero_advance_booking",
+            "scenario": "Patient attempts to schedule appointment at the exact moment of the visit.",
+            "expected_result": "Not allowed"
+          },
+          {
+            "name": "negative_advance_booking",
+            "scenario": "Patient attempts to schedule appointment after the visit time.",
+            "expected_result": "Not allowed"
+          },
+          {
+            "name": "email_notification",
+            "scenario": "Patient completes a reservation within the allowed window.",
+            "expected_result": "Email sent to patient"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "prompt": "Rezerwacja zapisuje wizytę. Odwołanie jest dozwolone do 24 godzin przed wizytą. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"tests\":[{\"name\":\"rezerwacja_wizyta\",\"scenario\":\"Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.\",\"expected_result\":\"Wizyta zapisana, pacjent otrzymał e-mail.\"},{\"name\":\"odwołanie_24h_przed_wizytą\",\"scenario\":\"Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem.\",\"expected_result\":\"Odwołanie dozwolone.\"},{\"name\":\"odwołanie_później_nie_dozwolone\",\"scenario\":\"Pacjent próbuje odwołać wizytę wcześniej niż 24 godziny przed jej rozpoczęciem.\",\"expected_result\":\"Odwołanie niedozwolone.\"},{\"name\":\"brak_rezerwacji\",\"scenario\":\"Pacjent nie ma żadnej aktywniej rezerwacji i próbuje odwołać się do czasu.\",\"expected_result\":\"Brak możliwości odwołania (nie ma wizyty).\"}]}"
+      ],
+      "parsed_output": {
+        "tests": [
+          {
+            "name": "rezerwacja_wizyta",
+            "scenario": "Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.",
+            "expected_result": "Wizyta zapisana, pacjent otrzymał e-mail."
+          },
+          {
+            "name": "odwołanie_24h_przed_wizytą",
+            "scenario": "Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem.",
+            "expected_result": "Odwołanie dozwolone."
+          },
+          {
+            "name": "odwołanie_później_nie_dozwolone",
+            "scenario": "Pacjent próbuje odwołać wizytę wcześniej niż 24 godziny przed jej rozpoczęciem.",
+            "expected_result": "Odwołanie niedozwolone."
+          },
+          {
+            "name": "brak_rezerwacji",
+            "scenario": "Pacjent nie ma żadnej aktywniej rezerwacji i próbuje odwołać się do czasu.",
+            "expected_result": "Brak możliwości odwołania (nie ma wizyty)."
+          }
+        ]
+      },
+      "error": null
+    }
+  ],
+  "completed": true
+}

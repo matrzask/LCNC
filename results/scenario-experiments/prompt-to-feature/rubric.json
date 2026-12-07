@@ -1,0 +1,123 @@
+{
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "The application model supports creating tasks.",
+      "satisfied_when": "A create operation for tasks is present.",
+      "not_satisfied_when": "No task creation operation is described.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C1"
+    },
+    {
+      "id": "human:C2",
+      "description": "The application model supports searching tasks.",
+      "satisfied_when": "A search feature or operation for tasks is described.",
+      "not_satisfied_when": "Search for tasks is absent.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C2"
+    },
+    {
+      "id": "human:C3",
+      "description": "The application model supports offline access.",
+      "satisfied_when": "Offline access or local offline storage is enabled or described.",
+      "not_satisfied_when": "Offline support is absent or disabled.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C1",
+      "description": "The artifact includes a data persistence mechanism (e.g., local storage, database) to store task records.",
+      "satisfied_when": "The output specifies or implements a method for saving and retrieving task data without network connectivity.",
+      "not_satisfied_when": "The output only describes the UI for creating tasks but lacks any backend or frontend logic for data retention.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1"
+    },
+    {
+      "id": "llm:C2",
+      "description": "The artifact implements a search function that filters the list of tasks based on user input.",
+      "satisfied_when": "The output includes code or logic that accepts a query string and returns a subset of stored tasks matching that string.",
+      "not_satisfied_when": "The output describes the concept of searching but provides no mechanism to execute the search operation against data.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2"
+    },
+    {
+      "id": "llm:C3",
+      "description": "The artifact handles network disconnection gracefully, allowing core functionality to continue.",
+      "satisfied_when": "The output includes error handling or state management that detects offline status and prevents crashes during task creation/editing.",
+      "not_satisfied_when": "The output assumes constant internet connectivity and fails or throws an exception when the network is unavailable.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C4",
+      "description": "The artifact demonstrates a task creation form with input fields for task details.",
+      "satisfied_when": "The output contains UI components or API endpoints that accept data to generate a new task object.",
+      "not_satisfied_when": "The output only displays a list of existing tasks without providing any interface to add new ones.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C4"
+    },
+    {
+      "id": "llm:C5",
+      "description": "The artifact includes a mechanism for marking tasks as complete or deleting them.",
+      "satisfied_when": "The output provides actions (buttons, flags) that modify the state of existing task records.",
+      "not_satisfied_when": "The output is limited to read-only operations and does not allow modification of task status.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C5"
+    },
+    {
+      "id": "llm:C6",
+      "description": "The artifact proposes a synchronization strategy for syncing offline data when connectivity is restored.",
+      "satisfied_when": "The output describes a queue or conflict resolution method to merge local changes with server data upon reconnection.",
+      "not_satisfied_when": "The output suggests immediate real-time sync without addressing the scenario where the user is offline first.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C6"
+    },
+    {
+      "id": "llm:C7",
+      "description": "The artifact includes a task priority or categorization field to organize tasks.",
+      "satisfied_when": "The output defines a data structure for tasks that includes attributes beyond basic title and description.",
+      "not_satisfied_when": "The output treats all tasks as identical entities with no differentiation fields.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C7"
+    },
+    {
+      "id": "llm:C8",
+      "description": "The artifact suggests a dark mode or high-contrast UI option for accessibility.",
+      "satisfied_when": "The output includes configuration options or CSS classes that alter the visual theme of the application.",
+      "not_satisfied_when": "The output provides only a single, static color scheme with no customization options.",
+      "category": "exploratory",
+      "origin": "llm",
+      "original_id": "C8"
+    },
+    {
+      "id": "llm:C9",
+      "description": "The artifact proposes an AI assistant feature to suggest tasks based on user habits.",
+      "satisfied_when": "The output includes a module or API call that analyzes historical task data to generate recommendations.",
+      "not_satisfied_when": "The output is purely functional with no mention of intelligent suggestions or predictive features.",
+      "category": "exploratory",
+      "origin": "llm",
+      "original_id": "C9"
+    },
+    {
+      "id": "llm:C10",
+      "description": "The artifact includes a multi-user collaboration feature for shared task lists.",
+      "satisfied_when": "The output implements authentication and real-time updates to allow multiple users to edit the same task list simultaneously.",
+      "not_satisfied_when": "The output is designed as a single-user application with no account sharing or concurrent editing capabilities.",
+      "category": "exploratory",
+      "origin": "llm",
+      "original_id": "C10"
+    }
+  ],
+  "fragment_hash": "c1d2fc1d5f83b1c2f7254d0666a4336706eb7be4d703490c428437c4902def25",
+  "status": "includes_llm_proposals"
+}

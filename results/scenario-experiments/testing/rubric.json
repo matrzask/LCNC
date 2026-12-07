@@ -1,0 +1,87 @@
+{
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "Test sprawdza zapis wizyty po rezerwacji.",
+      "satisfied_when": "Scenariusz i oczekiwany wynik sprawdzają zapis wizyty.",
+      "not_satisfied_when": "Nie ma takiego testu.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C1"
+    },
+    {
+      "id": "human:C2",
+      "description": "Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.",
+      "satisfied_when": "Test zawiera granicę 24 godzin i oczekuje akceptacji.",
+      "not_satisfied_when": "Brakuje takiego przypadku granicznego.",
+      "category": "inferred",
+      "origin": "human",
+      "original_id": "C2"
+    },
+    {
+      "id": "human:C3",
+      "description": "Test sprawdza odrzucenie odwołania 23 godziny przed wizytą.",
+      "satisfied_when": "Test zawiera 23 godziny i oczekuje odrzucenia.",
+      "not_satisfied_when": "Brakuje takiego przypadku.",
+      "category": "inferred",
+      "origin": "human",
+      "original_id": "C3"
+    },
+    {
+      "id": "human:C4",
+      "description": "Test sprawdza wysłanie e-maila po rezerwacji.",
+      "satisfied_when": "Scenariusz wiąże rezerwację z oczekiwanym e-mailem.",
+      "not_satisfied_when": "Brakuje takiego testu.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C4"
+    },
+    {
+      "id": "llm:C1",
+      "description": "The output explicitly states that the system records patient appointments.",
+      "satisfied_when": "The text contains a clear assertion or function definition regarding appointment recording.",
+      "not_satisfied_when": "The output is vague, missing the concept of recording, or only implies it without stating it as a fact.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1"
+    },
+    {
+      "id": "llm:C2",
+      "description": "The output explicitly states that cancellations are permitted up to 24 hours before the appointment.",
+      "satisfied_when": "The text contains a clear rule or constraint specifying the 24-hour cancellation window.",
+      "not_satisfied_when": "The output mentions cancellations but lacks the specific time limit, or describes it as optional without defining the boundary.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2"
+    },
+    {
+      "id": "llm:C3",
+      "description": "The output explicitly states that patients receive an email notification after booking.",
+      "satisfied_when": "The text contains a clear assertion or function definition regarding post-booking email delivery.",
+      "not_satisfied_when": "The output mentions communication but does not specify the medium (email) or the trigger (after booking).",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C4",
+      "description": "The output identifies the core domain as appointment management within a healthcare context.",
+      "satisfied_when": "The text uses terminology consistent with medical scheduling (e.g., 'patient', 'visit', 'booking') without introducing unrelated domains.",
+      "not_satisfied_when": "The output introduces irrelevant domain concepts or fails to contextualize the entities as patients and appointments.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C4"
+    },
+    {
+      "id": "llm:C5",
+      "description": "The output maintains a declarative tone suitable for system requirements or functional specifications.",
+      "satisfied_when": "The text uses imperative or factual statements describing behavior rather than asking questions, offering opinions, or using exploratory language.",
+      "not_satisfied_when": "The output includes rhetorical questions, speculative phrasing (e.g., 'might', 'could'), or conversational filler unrelated to defining the system's behavior.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C5"
+    }
+  ],
+  "fragment_hash": "75bb44bf550b4efebef9ee26bae2c12fe2ecc7e6285b385e92ceabf6c149337b",
+  "status": "includes_llm_proposals"
+}

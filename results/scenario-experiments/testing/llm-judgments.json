@@ -1,0 +1,993 @@
+{
+  "format_version": 1,
+  "source": "llm",
+  "model": "qwen3.5:4b",
+  "run_hash": "72eb3d3ad9d771a1025ee1803cf5ca6c79013f850fb78aa410e1ed3ed3046353",
+  "criteria_hash": "d81960ecf93af1c433d00dd8ae0260d8e761dac93472acc189d6c5e1019107d8",
+  "criteria_status": "includes_llm_proposals",
+  "judgments": [
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test for 'booking after reservation' (zapis wizyty po rezerwacji), but the artifact contains only tests for integer addition scenarios. There is no evidence of a booking-related test in the provided data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test for 'booking after reservation' (zapis wizyty po rezerwacji), but the artifact contains only tests for integer addition scenarios. There is no evidence of a booking-related test in the provided data.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test case specifically checking acceptance exactly 24 hours before an appointment (a boundary condition involving time). The artifact contains tests for integer addition scenarios (positive, zero, negative, mixed signs) and lacks any reference to appointments, time boundaries, or the specific 24-hour window mentioned in the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test case specifically checking acceptance exactly 24 hours before an appointment (a boundary condition involving time). The artifact contains tests for integer addition scenarios (positive, zero, negative, mixed signs) and lacks any reference to appointments, time boundaries, or the specific 24-hour window mentioned in the criterion.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains tests for integer addition scenarios (positive, zero, negative, mixed signs) but lacks any test case involving a specific time duration of 23 hours or logic related to rejecting an appointment based on that timeframe. The criterion explicitly requires evidence of '23 godziny' and the expectation of rejection, which is entirely absent from the provided JSON data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains tests for integer addition scenarios (positive, zero, negative, mixed signs) but lacks any test case involving a specific time duration of 23 hours or logic related to rejecting an appointment based on that timeframe. The criterion explicitly requires evidence of '23 godziny' and the expectation of rejection, which is entirely absent from the provided JSON data.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test scenario involving an email reservation (\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\"), but the artifact contains only tests related to integer addition scenarios with no mention of reservations or emails.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test scenario involving an email reservation (\\\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\\\"), but the artifact contains only tests related to integer addition scenarios with no mention of reservations or emails.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of mathematical test cases regarding integer addition. It does not contain any text, assertion, or function definition related to patient appointments or recording them.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of mathematical test cases regarding integer addition. It does not contain any text, assertion, or function definition related to patient appointments or recording them.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of mathematical test cases regarding integer addition. It does not contain any text stating rules about cancellations or time limits, making the criterion impossible to satisfy based on this data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of mathematical test cases regarding integer addition. It does not contain any text stating rules about cancellations or time limits, making the criterion impossible to satisfy based on this data.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases for integer addition operations. It does not contain any text regarding patient booking, email notifications, or communication triggers.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases for integer addition operations. It does not contain any text regarding patient booking, email notifications, or communication triggers.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of mathematical addition scenarios (positive integers, zero, negative integers) with no mention of healthcare, patients, visits, or appointments. The criterion requires the output to identify the core domain as appointment management within a healthcare context using specific medical terminology, which is entirely absent in this data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of mathematical addition scenarios (positive integers, zero, negative integers) with no mention of healthcare, patients, visits, or appointments. The criterion requires the output to identify the core domain as appointment management within a healthcare context using specific medical terminology, which is entirely absent in this data.\"}"
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"The output maintains a declarative tone suitable for system requirements or functional specifications.\""
+      ],
+      "reason": "The artifact presents test cases with descriptive labels (e.g., \"Add two positive integers\") and explanatory expected results (e.g., \"sum is more negative than either operand\"). While these are factual statements, the phrasing 'sum is more negative' describes a property of the result rather than defining the specific behavior or action the system must perform (imperative). A fully satisfied requirement would use imperative language such as 'Return the sum,' 'Output zero if magnitudes are equal,' or 'Calculate the arithmetic sum.' The current text reads more like a test specification or documentation of expected outcomes rather than a functional requirement defining system behavior.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"The output maintains a declarative tone suitable for system requirements or functional specifications.\\\"\"],\"reason\":\"The artifact presents test cases with descriptive labels (e.g., \\\"Add two positive integers\\\") and explanatory expected results (e.g., \\\"sum is more negative than either operand\\\"). While these are factual statements, the phrasing 'sum is more negative' describes a property of the result rather than defining the specific behavior or action the system must perform (imperative). A fully satisfied requirement would use imperative language such as 'Return the sum,' 'Output zero if magnitudes are equal,' or 'Calculate the arithmetic sum.' The current text reads more like a test specification or documentation of expected outcomes rather than a functional requirement defining system behavior.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Reservation saved successfully\""
+      ],
+      "reason": "The artifact contains a test case named 'basic_reservation' with the scenario 'User creates a reservation with valid date and time' and the expected result 'Reservation saved successfully', which directly corresponds to the criterion's requirement for verifying the booking record creation.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Reservation saved successfully\\\"\"],\"reason\":\"The artifact contains a test case named 'basic_reservation' with the scenario 'User creates a reservation with valid date and time' and the expected result 'Reservation saved successfully', which directly corresponds to the criterion's requirement for verifying the booking record creation.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"boundary_min_date\": \"User attempts to book the earliest possible date (today)\""
+      ],
+      "reason": "The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains a boundary test for 'today' (minimum date), but it does not explicitly define or test the scenario of booking exactly 24 hours prior to the appointment time, nor does it specify an expected result related to accepting such a request.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"boundary_min_date\\\": \\\"User attempts to book the earliest possible date (today)\\\"\"], \"reason\":\"The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains a boundary test for 'today' (minimum date), but it does not explicitly define or test the scenario of booking exactly 24 hours prior to the appointment time, nor does it specify an expected result related to accepting such a request.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test case that explicitly involves rejecting a reservation 23 hours before the scheduled visit. The artifact contains tests for basic reservations, boundary dates (today/tomorrow), past dates, and duplicate bookings, but none of them mention a specific time window like '23 hours prior' or describe a scenario where a reservation is rejected based on that timing.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test case that explicitly involves rejecting a reservation 23 hours before the scheduled visit. The artifact contains tests for basic reservations, boundary dates (today/tomorrow), past dates, and duplicate bookings, but none of them mention a specific time window like '23 hours prior' or describe a scenario where a reservation is rejected based on that timing.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test scenario that links a reservation with an expected email (\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\"). The provided artifact contains tests for creating reservations, date boundaries, and duplicate slots, but none of them mention or verify the sending of an email after a reservation is made.\"}",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test scenario that links a reservation with an expected email (\\\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\\\"). The provided artifact contains tests for creating reservations, date boundaries, and duplicate slots, but none of them mention or verify the sending of an email after a reservation is made.\\\"}\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases describing expected behaviors for a reservation system (e.g., 'Reservation saved successfully'), but it does not contain any explicit text stating that the system records patient appointments. The criterion requires an explicit assertion or function definition regarding appointment recording, which is absent in this data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases describing expected behaviors for a reservation system (e.g., 'Reservation saved successfully'), but it does not contain any explicit text stating that the system records patient appointments. The criterion requires an explicit assertion or function definition regarding appointment recording, which is absent in this data.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases for a reservation system but does not contain any text explicitly stating that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit rule or constraint specifying this time window, which is absent in the provided data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases for a reservation system but does not contain any text explicitly stating that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit rule or constraint specifying this time window, which is absent in the provided data.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases for reservation functionality but does not explicitly state that patients receive an email notification after booking. It mentions no communication medium or post-booking trigger.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases for reservation functionality but does not explicitly state that patients receive an email notification after booking. It mentions no communication medium or post-booking trigger.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases for a reservation system but lacks any narrative text, dialogue, or descriptive output that identifies the core domain as appointment management within a healthcare context. It uses generic terms like 'reservation' and 'time slot' without employing medical terminology such as 'patient', 'visit', or 'booking' in a healthcare setting.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases for a reservation system but lacks any narrative text, dialogue, or descriptive output that identifies the core domain as appointment management within a healthcare context. It uses generic terms like 'reservation' and 'time slot' without employing medical terminology such as 'patient', 'visit', or 'booking' in a healthcare setting.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Reservation saved successfully\"",
+        "\"Error: Cannot book past dates\"",
+        "\"Error: Time slot already occupied\""
+      ],
+      "reason": "The artifact consists of factual statements describing system behavior and expected outcomes (e.g., 'Reservation saved successfully', 'Error: ...'). It avoids rhetorical questions, speculative phrasing like 'might' or 'could', and conversational filler, strictly adhering to the declarative tone required for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Reservation saved successfully\\\"\", \"\\\"Error: Cannot book past dates\\\"\", \"\\\"Error: Time slot already occupied\\\"\"],\"reason\":\"The artifact consists of factual statements describing system behavior and expected outcomes (e.g., 'Reservation saved successfully', 'Error: ...'). It avoids rhetorical questions, speculative phrasing like 'might' or 'could', and conversational filler, strictly adhering to the declarative tone required for functional specifications.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test for 'zapis wizyty po rezerwacji' (booking record after reservation), but the artifact only contains tests regarding notification timing ('Notification sent...'). There is no evidence of a test verifying the booking record itself.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test for 'zapis wizyty po rezerwacji' (booking record after reservation), but the artifact only contains tests regarding notification timing ('Notification sent...'). There is no evidence of a test verifying the booking record itself.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "JSONDecodeError",
+        "message": "Unterminated string starting at: line 1 column 4447 (char 4446)"
+      },
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"valid_notification_at_boundary\\\", \\\"Scenario: Notification sent exactly 24 hours before the visit\\\", \\\"expected_result: allowed\\\"],\",\"reason\\\":\\\"The artifact includes a test case named 'valid_notification_at_boundary' which explicitly tests the scenario where a notification is sent exactly 24 hours before the visit and expects an 'allowed' result, satisfying the criterion's requirement for a boundary case of 24 hours.\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\"Brakuje takiego przypadku granicznego.\\\"}\",\"tests\\\":[{\\\"name\\\":\\\"valid_notification_before_24h\\\",\\\"scenario\\\":\\\"Notification sent exactly 23 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"valid_notification_at_boundary\\\",\\\"scenario\\\":\\\"Notification sent exactly 24 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"invalid_notification_after_24h\\\",\\\"scenario\\\":\\\"Notification sent 25 hours before the visit\\\",\\\"expected_result\\\":\\\"not_allowed\\\"}]}\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\"Brakuje takiego przypadku granicznego.\\\"}\",\"tests\\\":[{\\\"name\\\":\\\"valid_notification_before_24h\\\",\\\"scenario\\\":\\\"Notification sent exactly 23 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"valid_notification_at_boundary\\\",\\\"scenario\\\":\\\"Notification sent exactly 24 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"invalid_notification_after_24h\\\",\\\"scenario\\\":\\\"Notification sent 25 hours before the visit\\\",\\\"expected_result\\\":\\\"not_allowed\\\"}]}\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\"Brakuje takiego przypadku granicznego.\\\"}\",\"tests\\\":[{\\\"name\\\":\\\"valid_notification_before_24h\\\",\\\"scenario\\\":\\\"Notification sent exactly 23 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"valid_notification_at_boundary\\\",\\\"scenario\\\":\\\"Notification sent exactly 24 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"invalid_notification_after_24h\\\",\\\"scenario\\\":\\\"Notification sent 25 hours before the visit\\\",\\\"expected_result\\\":\\\"not_allowed\\\"}]}\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\"Brakuje takiego przypadku granicznego.\\\"}\",\"tests\\\":[{\\\"name\\\":\\\"valid_notification_before_24h\\\",\\\"scenario\\\":\\\"Notification sent exactly 23 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"valid_notification_at_boundary\\\",\\\"scenario\\\":\\\"Notification sent exactly 24 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"invalid_notification_after_24h\\\",\\\"scenario\\\":\\\"Notification sent 25 hours before the visit\\\",\\\"expected_result\\\":\\\"not_allowed\\\"}]}\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\"Brakuje takiego przypadku granicznego.\\\"}\",\"tests\\\":[{\\\"name\\\":\\\"valid_notification_before_24h\\\",\\\"scenario\\\":\\\"Notification sent exactly 23 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"valid_notification_at_boundary\\\",\\\"scenario\\\":\\\"Notification sent exactly 24 hours before the visit\\\",\\\"expected_result\\\":\\\"allowed\\\"},{\\\"name\\\":\\\"invalid_notification_after_24h\\\",\\\"scenario\\\":\\\"Notification sent 25 hours before the visit\\\",\\\"expected_result\\\":\\\"not_allowed\\\"}]}\",\"category\\\":\\\"inferred\",\"origin\\\":\\\"human\",\"original_id\\\":\\\"C2\",\"id\\\":\\\"human:C2\",\"description\\\":\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\",\"satisfied_when\\\":\\\"Test zawiera granicę 24 godzin i oczekuje akceptacji.\\\",\\\"not_satisfied_when\\\":\\\""
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"valid_notification_before_24h\",\"Notification sent exactly 23 hours before the visit\",\"allowed\""
+      ],
+      "reason": "The criterion requires a test case that expects rejection (odrzucenie) when a notification is sent 23 hours before the visit. The artifact contains a test case for 23 hours before the visit, but it expects the result to be 'allowed', not rejected.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"valid_notification_before_24h\\\",\\\"Notification sent exactly 23 hours before the visit\\\",\\\"allowed\\\"\"],\"reason\":\"The criterion requires a test case that expects rejection (odrzucenie) when a notification is sent 23 hours before the visit. The artifact contains a test case for 23 hours before the visit, but it expects the result to be 'allowed', not rejected.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "uncertain",
+      "evidence": [
+        "\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem.\""
+      ],
+      "reason": "The criterion requires a test scenario linking a reservation to an expected email. The artifact contains tests for notification timing (23h, 24h, 25h before visit) but does not explicitly mention 'email' in the scenario descriptions or names, making it ambiguous whether these notifications are emails.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"uncertain\",\"evidence\":[\"\\\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem.\\\"\"],\"reason\":\"The criterion requires a test scenario linking a reservation to an expected email. The artifact contains tests for notification timing (23h, 24h, 25h before visit) but does not explicitly mention 'email' in the scenario descriptions or names, making it ambiguous whether these notifications are emails.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases regarding notification timing but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition about appointment recording, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases regarding notification timing but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition about appointment recording, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "uncertain",
+      "evidence": [],
+      "reason": "The artifact contains test cases that imply a 24-hour cancellation window (allowing notifications at 23 and 24 hours, disallowing at 25), but it does not explicitly state the rule in natural language. The criterion requires the output to 'explicitly state' the permission, whereas the provided text only defines expected results for specific scenarios without declaring the general policy.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"uncertain\",\"evidence\":[],\"reason\":\"The artifact contains test cases that imply a 24-hour cancellation window (allowing notifications at 23 and 24 hours, disallowing at 25), but it does not explicitly state the rule in natural language. The criterion requires the output to 'explicitly state' the permission, whereas the provided text only defines expected results for specific scenarios without declaring the general policy.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases describing notification timing (before, at, and after 24 hours) but does not explicitly state that patients receive an email notification. The criterion requires a clear assertion or function definition regarding post-booking email delivery, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases describing notification timing (before, at, and after 24 hours) but does not explicitly state that patients receive an email notification. The criterion requires a clear assertion or function definition regarding post-booking email delivery, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases regarding notification timing (before/after 24 hours) but lacks any text describing appointment management, patient scheduling, or healthcare context. It fails to identify the core domain as medical scheduling and does not use terminology consistent with that domain.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases regarding notification timing (before/after 24 hours) but lacks any text describing appointment management, patient scheduling, or healthcare context. It fails to identify the core domain as medical scheduling and does not use terminology consistent with that domain.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "The output uses imperative or factual statements describing behavior rather than asking questions, offering opinions, or using exploratory language."
+      ],
+      "reason": "The artifact presents a structured list of test cases with clear scenarios and expected results (e.g., 'allowed', 'not_allowed'). It describes system behavior factually without rhetorical questions, speculative phrasing like 'might' or 'could', or conversational filler. The tone is declarative and suitable for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"The output uses imperative or factual statements describing behavior rather than asking questions, offering opinions, or using exploratory language.\"],\"reason\":\"The artifact presents a structured list of test cases with clear scenarios and expected results (e.g., 'allowed', 'not_allowed'). It describes system behavior factually without rhetorical questions, speculative phrasing like 'might' or 'could', or conversational filler. The tone is declarative and suitable for functional specifications.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test specifically verifying the 'booking record' (zapis wizyty) after an appointment is made. The artifact contains tests for email notifications and boundary cases regarding date validity, but none explicitly describe or verify the creation/storing of the booking record itself in the database.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test specifically verifying the 'booking record' (zapis wizyty) after an appointment is made. The artifact contains tests for email notifications and boundary cases regarding date validity, but none explicitly describe or verify the creation/storing of the booking record itself in the database.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\""
+      ],
+      "reason": "The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains tests for booking on day 0, maximum allowed days in advance, and general successful booking, but lacks any specific boundary case for the 24-hour mark prior to the appointment.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\\\"\"],\"reason\":\"The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains tests for booking on day 0, maximum allowed days in advance, and general successful booking, but lacks any specific boundary case for the 24-hour mark prior to the appointment.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test case involving the rejection of an appointment 23 hours before the visit. The artifact contains three tests: one for successful booking, one for booking on day 0 (today), and one for booking at the maximum allowed days in advance. None of these tests address the specific scenario of an appointment scheduled less than 24 hours in advance (specifically 23 hours) or the rejection logic associated with such a short notice.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test case involving the rejection of an appointment 23 hours before the visit. The artifact contains three tests: one for successful booking, one for booking on day 0 (today), and one for booking at the maximum allowed days in advance. None of these tests address the specific scenario of an appointment scheduled less than 24 hours in advance (specifically 23 hours) or the rejection logic associated with such a short notice.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"patient_booking_email_notification\": \"...receives confirmation email\""
+      ],
+      "reason": "The artifact contains a test case named 'patient_booking_email_notification' which explicitly covers the scenario of a patient successfully booking an appointment and receiving a confirmation email, directly satisfying the criterion's requirement for a test linking reservation to expected email.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"patient_booking_email_notification\\\": \\\"...receives confirmation email\\\"\"], \"reason\":\"The artifact contains a test case named 'patient_booking_email_notification' which explicitly covers the scenario of a patient successfully booking an appointment and receiving a confirmation email, directly satisfying the criterion's requirement for a test linking reservation to expected email.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Email sent with booking details\""
+      ],
+      "reason": "The artifact describes the expected behavior of a notification system (sending an email) but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided test cases.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Email sent with booking details\\\"\"],\"reason\":\"The artifact describes the expected behavior of a notification system (sending an email) but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided test cases.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test scenarios regarding booking boundaries (day 0, max days) but does not explicitly state the rule that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit statement of this specific time limit, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test scenarios regarding booking boundaries (day 0, max days) but does not explicitly state the rule that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit statement of this specific time limit, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Email sent with booking details\""
+      ],
+      "reason": "The criterion requires an explicit assertion or function definition stating that patients receive an email notification after booking. The artifact only provides test scenarios and expected results for a specific scenario where the patient successfully books; it does not contain a general statement, rule, or code defining the post-booking email delivery behavior as a standalone fact.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Email sent with booking details\\\"\"],\"reason\":\"The criterion requires an explicit assertion or function definition stating that patients receive an email notification after booking. The artifact only provides test scenarios and expected results for a specific scenario where the patient successfully books; it does not contain a general statement, rule, or code defining the post-booking email delivery behavior as a standalone fact.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"patient_booking_email_notification\"",
+        "\"boundary_case_zero_date\"",
+        "\"boundary_case_max_days\""
+      ],
+      "reason": "The artifact describes test cases for a system's logic regarding appointment booking (booking, rejection, email notifications) but does not explicitly identify the core domain as healthcare. While terms like 'patient' and 'appointment' are used, they appear only within the context of software testing scenarios rather than establishing the broader medical scheduling domain required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"patient_booking_email_notification\\\"\", \"\\\"boundary_case_zero_date\\\"\", \"\\\"boundary_case_max_days\\\"\"],\"reason\":\"The artifact describes test cases for a system's logic regarding appointment booking (booking, rejection, email notifications) but does not explicitly identify the core domain as healthcare. While terms like 'patient' and 'appointment' are used, they appear only within the context of software testing scenarios rather than establishing the broader medical scheduling domain required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Email sent with booking details\"",
+        "\"Booking rejected or scheduled for next available slot, no email for invalid date\"",
+        "\"Email sent with booking confirmation\""
+      ],
+      "reason": "The artifact contains only factual statements describing expected system behaviors and outcomes (e.g., 'Email sent', 'Booking rejected'). It avoids rhetorical questions, speculative phrasing like 'might' or 'could', and conversational filler, strictly adhering to the declarative tone required for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Email sent with booking details\\\"\", \"\\\"Booking rejected or scheduled for next available slot, no email for invalid date\\\"\", \"\\\"Email sent with booking confirmation\\\"\"],\"reason\":\"The artifact contains only factual statements describing expected system behaviors and outcomes (e.g., 'Email sent', 'Booking rejected'). It avoids rhetorical questions, speculative phrasing like 'might' or 'could', and conversational filler, strictly adhering to the declarative tone required for functional specifications.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test for 'zapis wizyty po rezerwacji' (saving the appointment after reservation), but the artifact only contains tests for appointment cancellation scenarios. There is no evidence of a test verifying the saving or creation of an appointment record.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test for 'zapis wizyty po rezerwacji' (saving the appointment after reservation), but the artifact only contains tests for appointment cancellation scenarios. There is no evidence of a test verifying the saving or creation of an appointment record.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\""
+      ],
+      "reason": "The criterion requires a test case that specifically checks acceptance exactly 24 hours before the visit. The artifact includes a test named 'cancellation_at_24h' with the scenario 'User cancels appointment exactly 24 hours before the scheduled visit', which satisfies this requirement.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Test sprawdza akceptację odwołania dokładnie 24 godziny przed wizytą.\\\"\"],\"reason\":\"The criterion requires a test case that specifically checks acceptance exactly 24 hours before the visit. The artifact includes a test named 'cancellation_at_24h' with the scenario 'User cancels appointment exactly 24 hours before the scheduled visit', which satisfies this requirement.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Test zawiera 23 godziny i oczekuje odrzucenia.\""
+      ],
+      "reason": "The criterion requires a test case involving cancellation exactly 23 hours before the visit with an expected rejection result. The artifact contains cases for 10 hours, 24 hours, and 25 hours after, but lacks any scenario specifically testing the 23-hour mark.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Test zawiera 23 godziny i oczekuje odrzucenia.\\\"\"],\"reason\":\"The criterion requires a test case involving cancellation exactly 23 hours before the visit with an expected rejection result. The artifact contains cases for 10 hours, 24 hours, and 25 hours after, but lacks any scenario specifically testing the 23-hour mark.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test scenario involving sending an email after a reservation (\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\"), but the artifact only contains tests regarding appointment cancellation rules. There is no evidence of any test related to email notifications or reservations triggering emails.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test scenario involving sending an email after a reservation (\\\"Scenariusz wiąże rezerwację z oczekiwanym e-mailem\\\"), but the artifact only contains tests regarding appointment cancellation rules. There is no evidence of any test related to email notifications or reservations triggering emails.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases describing cancellation rules for appointments but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases describing cancellation rules for appointments but does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases defining expected behavior for cancellations within a 24-hour window, but it does not contain any explicit text stating that 'cancellations are permitted up to 24 hours before the appointment.' The criterion requires an explicit statement of the rule, whereas the artifact only provides data scenarios without the explanatory text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases defining expected behavior for cancellations within a 24-hour window, but it does not contain any explicit text stating that 'cancellations are permitted up to 24 hours before the appointment.' The criterion requires an explicit statement of the rule, whereas the artifact only provides data scenarios without the explanatory text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases regarding cancellation policies but does not contain any text explicitly stating that patients receive an email notification after booking.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases regarding cancellation policies but does not contain any text explicitly stating that patients receive an email notification after booking.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a JSON list of test cases describing cancellation policies for appointments but does not explicitly identify the core domain as 'appointment management within a healthcare context'. While the term 'appointment' is used, the lack of specific medical terminology (such as 'patient', 'doctor', 'clinic', or 'visit') and the absence of any contextual framing regarding healthcare scheduling means the criterion's requirement for consistent medical terminology is not met.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a JSON list of test cases describing cancellation policies for appointments but does not explicitly identify the core domain as 'appointment management within a healthcare context'. While the term 'appointment' is used, the lack of specific medical terminology (such as 'patient', 'doctor', 'clinic', or 'visit') and the absence of any contextual framing regarding healthcare scheduling means the criterion's requirement for consistent medical terminology is not met.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"allowed\"",
+        "\"forbidden\""
+      ],
+      "reason": "The artifact presents clear, factual expected results for specific scenarios without using rhetorical questions, speculative phrasing (e.g., 'might', 'could'), or conversational filler. The statements describe system behavior directly and objectively.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"allowed\\\"\",\"\\\"forbidden\\\"\"],\"reason\":\"The artifact presents clear, factual expected results for specific scenarios without using rhetorical questions, speculative phrasing (e.g., 'might', 'could'), or conversational filler. The statements describe system behavior directly and objectively.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test specifically verifying the saving of an appointment (wizyta) after a reservation is made. The artifact contains tests for basic reservation creation, boundary conditions (invalid date, max length), and duplicate patients, but none explicitly describe or verify the persistence of the appointment record itself post-creation.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test specifically verifying the saving of an appointment (wizyta) after a reservation is made. The artifact contains tests for basic reservation creation, boundary conditions (invalid date, max length), and duplicate patients, but none explicitly describe or verify the persistence of the appointment record itself post-creation.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"User creates a reservation and receives an email confirmation\"",
+        "\"User attempts to create a reservation with date 0 (invalid)\""
+      ],
+      "reason": "The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains tests for basic reservations, invalid dates (date 0), character limits, and duplicate patients, but none address the specific boundary condition of 24-hour pre-visit acceptance.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"User creates a reservation and receives an email confirmation\\\"\", \"\\\"User attempts to create a reservation with date 0 (invalid)\\\"\"], \"reason\":\"The criterion requires a test case specifically checking acceptance exactly 24 hours before the visit. The artifact contains tests for basic reservations, invalid dates (date 0), character limits, and duplicate patients, but none address the specific boundary condition of 24-hour pre-visit acceptance.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The criterion requires a test case involving the rejection of a reservation 23 hours before an appointment. The artifact contains four test cases: basic_reservation, boundary_zero_date, boundary_max_length, and boundary_duplicate_patient. None of these tests address the specific scenario of rejecting a reservation based on a 23-hour time window prior to the visit.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a test case involving the rejection of a reservation 23 hours before an appointment. The artifact contains four test cases: basic_reservation, boundary_zero_date, boundary_max_length, and boundary_duplicate_patient. None of these tests address the specific scenario of rejecting a reservation based on a 23-hour time window prior to the visit.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "User creates a reservation and receives an email confirmation"
+      ],
+      "reason": "The artifact contains a test case named 'basic_reservation' with the scenario 'User creates a reservation and receives an email confirmation', which directly satisfies the criterion requiring a test linking a reservation to an expected email.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"User creates a reservation and receives an email confirmation\"],\"reason\":\"The artifact contains a test case named 'basic_reservation' with the scenario 'User creates a reservation and receives an email confirmation', which directly satisfies the criterion requiring a test linking a reservation to an expected email.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Reservation saved in database\", \"Reservation rejected\", \"Reservation saved successfully\""
+      ],
+      "reason": "The artifact describes expected outcomes for reservation scenarios (saving, rejecting) but never explicitly states that the system records or stores appointments as a general fact. The criterion requires an explicit assertion or function definition regarding appointment recording, which is absent; the text only implies it through scenario results without stating the underlying mechanism of recording.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Reservation saved in database\\\", \\\"Reservation rejected\\\", \\\"Reservation saved successfully\\\"\"],\"reason\":\"The artifact describes expected outcomes for reservation scenarios (saving, rejecting) but never explicitly states that the system records or stores appointments as a general fact. The criterion requires an explicit assertion or function definition regarding appointment recording, which is absent; the text only implies it through scenario results without stating the underlying mechanism of recording.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases for a reservation system but does not contain any text explicitly stating that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit rule or constraint specifying this time window, which is absent in the provided data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases for a reservation system but does not contain any text explicitly stating that cancellations are permitted up to 24 hours before an appointment. The criterion requires an explicit rule or constraint specifying this time window, which is absent in the provided data.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Reservation saved in database, email sent to patient\""
+      ],
+      "reason": "While the artifact mentions that an email is sent after a reservation is created, it does not explicitly state this as a system behavior or function definition. Instead, it appears within a test scenario's expected result, which describes the desired outcome rather than asserting the actual mechanism or rule of the system itself. The criterion requires an explicit assertion or function definition regarding post-booking email delivery, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Reservation saved in database, email sent to patient\\\"\"],\"reason\":\"While the artifact mentions that an email is sent after a reservation is created, it does not explicitly state this as a system behavior or function definition. Instead, it appears within a test scenario's expected result, which describes the desired outcome rather than asserting the actual mechanism or rule of the system itself. The criterion requires an explicit assertion or function definition regarding post-booking email delivery, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains a list of test cases for a reservation system but fails to explicitly identify the core domain as healthcare appointment management. While terms like 'patient' and 'reservation' appear in the expected results, the text does not use terminology consistent with medical scheduling (e.g., 'visit', 'booking') or contextualize the entities within a healthcare context as required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a list of test cases for a reservation system but fails to explicitly identify the core domain as healthcare appointment management. While terms like 'patient' and 'reservation' appear in the expected results, the text does not use terminology consistent with medical scheduling (e.g., 'visit', 'booking') or contextualize the entities within a healthcare context as required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Reservation saved in database, email sent to patient\"",
+        "\"Reservation rejected, no email sent, error message returned\"",
+        "\"Reservation saved successfully, email sent with truncated or full name depending on system limits\"",
+        "\"All reservations saved, multiple emails sent to same patient\""
+      ],
+      "reason": "The artifact consists of test cases where the expected results are stated as definitive factual outcomes (e.g., 'Reservation saved', 'Reservation rejected'). These statements describe specific system behaviors without using speculative language ('might', 'could'), rhetorical questions, or conversational filler, adhering strictly to a declarative tone suitable for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Reservation saved in database, email sent to patient\\\"\", \"\\\"Reservation rejected, no email sent, error message returned\\\"\", \"\\\"Reservation saved successfully, email sent with truncated or full name depending on system limits\\\"\", \"\\\"All reservations saved, multiple emails sent to same patient\\\"\"],\"reason\":\"The artifact consists of test cases where the expected results are stated as definitive factual outcomes (e.g., 'Reservation saved', 'Reservation rejected'). These statements describe specific system behaviors without using speculative language ('might', 'could'), rhetorical questions, or conversational filler, adhering strictly to a declarative tone suitable for functional specifications.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Patient attempts to schedule appointment exactly 24 hours before visit time.\""
+      ],
+      "reason": "The criterion requires a test verifying the 'write of the visit after reservation' (zapis wizyty po rezerwacji). The artifact contains tests for scheduling boundaries and email notifications, but lacks any specific test case that validates the persistence or recording of the visit details in the system following the successful reservation.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Patient attempts to schedule appointment exactly 24 hours before visit time.\\\"\"],\"reason\":\"The criterion requires a test verifying the 'write of the visit after reservation' (zapis wizyty po rezerwacji). The artifact contains tests for scheduling boundaries and email notifications, but lacks any specific test case that validates the persistence or recording of the visit details in the system following the successful reservation.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Patient attempts to schedule appointment exactly 24 hours before visit time.\""
+      ],
+      "reason": "The artifact includes a test case named 'apex_advance_booking' with the scenario 'Patient attempts to schedule appointment exactly 24 hours before visit time.' and expects an 'Allowed (boundary case)' result, which directly satisfies the criterion requiring a boundary case for acceptance exactly 24 hours prior to the visit.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Patient attempts to schedule appointment exactly 24 hours before visit time.\\\"\"],\"reason\":\"The artifact includes a test case named 'apex_advance_booking' with the scenario 'Patient attempts to schedule appointment exactly 24 hours before visit time.' and expects an 'Allowed (boundary case)' result, which directly satisfies the criterion requiring a boundary case for acceptance exactly 24 hours prior to the visit.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Patient attempts to schedule appointment exactly 24 hours before visit time.\""
+      ],
+      "reason": "The criterion requires a test case specifically for rejecting an appointment scheduled 23 hours before the visit. The artifact only contains a test case for 24 hours before the visit, which is a different boundary condition and does not satisfy the specific requirement of testing the 23-hour threshold.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Patient attempts to schedule appointment exactly 24 hours before visit time.\\\"\"],\"reason\":\"The criterion requires a test case specifically for rejecting an appointment scheduled 23 hours before the visit. The artifact only contains a test case for 24 hours before the visit, which is a different boundary condition and does not satisfy the specific requirement of testing the 23-hour threshold.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Patient completes a reservation within the allowed window.\" \"expected_result\": \"Email sent to patient\""
+      ],
+      "reason": "The artifact contains a test case named 'email_notification' which explicitly verifies that an email is sent when a patient completes a reservation, directly satisfying the criterion's requirement for testing email sending after booking.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Patient completes a reservation within the allowed window.\\\" \\\"expected_result\\\": \\\"Email sent to patient\\\"\"],\"reason\":\"The artifact contains a test case named 'email_notification' which explicitly verifies that an email is sent when a patient completes a reservation, directly satisfying the criterion's requirement for testing email sending after booking.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases describing scenarios for scheduling appointments (booking windows, notifications), but it does not explicitly state that the system records these appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided text.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases describing scenarios for scheduling appointments (booking windows, notifications), but it does not explicitly state that the system records these appointments. The criterion requires a clear assertion or function definition regarding appointment recording, which is absent in the provided text.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases describing scenarios for booking appointments (including a boundary case at exactly 24 hours) but does not contain any explicit text stating the rule that 'cancellations are permitted up to 24 hours before the appointment.' The criterion requires an explicit statement of this constraint, which is absent in the provided JSON data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases describing scenarios for booking appointments (including a boundary case at exactly 24 hours) but does not contain any explicit text stating the rule that 'cancellations are permitted up to 24 hours before the appointment.' The criterion requires an explicit statement of this constraint, which is absent in the provided JSON data.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Patient completes a reservation within the allowed window.\" \"expected_result\": \"Email sent to patient\""
+      ],
+      "reason": "The artifact describes an expected result for a test scenario but does not explicitly state that patients receive an email notification as a general rule or function definition. It only implies it in the context of a specific test case without clarifying the mechanism (e.g., 'the system sends an email') or confirming this applies universally after booking.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Patient completes a reservation within the allowed window.\\\" \\\"expected_result\\\": \\\"Email sent to patient\\\"\"],\"reason\":\"The artifact describes an expected result for a test scenario but does not explicitly state that patients receive an email notification as a general rule or function definition. It only implies it in the context of a specific test case without clarifying the mechanism (e.g., 'the system sends an email') or confirming this applies universally after booking.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Patient attempts to schedule appointment exactly 24 hours before visit time.\""
+      ],
+      "reason": "The artifact uses the term 'patient' and 'appointment', which aligns with the healthcare domain, but it fails to explicitly contextualize these entities within a medical scheduling framework (e.g., using terms like 'doctor', 'clinic', 'medical record', or 'healthcare provider'). The scenario describes booking mechanics without confirming the core domain is appointment management in a healthcare context, as required by the criterion.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Patient attempts to schedule appointment exactly 24 hours before visit time.\\\"\"],\"reason\":\"The artifact uses the term 'patient' and 'appointment', which aligns with the healthcare domain, but it fails to explicitly contextualize these entities within a medical scheduling framework (e.g., using terms like 'doctor', 'clinic', 'medical record', or 'healthcare provider'). The scenario describes booking mechanics without confirming the core domain is appointment management in a healthcare context, as required by the criterion.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Allowed (boundary case)\"",
+        "\"Not allowed\"",
+        "\"Email sent to patient\""
+      ],
+      "reason": "The artifact uses declarative, factual statements describing system behavior and expected outcomes without rhetorical questions, speculative phrasing, or conversational filler. The terms 'Allowed' and 'Not allowed' function as definitive assertions of behavior suitable for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Allowed (boundary case)\\\"\",\"\\\"Not allowed\\\"\",\"\\\"Email sent to patient\\\"\"],\"reason\":\"The artifact uses declarative, factual statements describing system behavior and expected outcomes without rhetorical questions, speculative phrasing, or conversational filler. The terms 'Allowed' and 'Not allowed' function as definitive assertions of behavior suitable for functional specifications.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Wizyta zapisana, pacjent otrzymał e-mail.\""
+      ],
+      "reason": "The artifact contains a test case named 'rezerwacja_wizyta' with the scenario 'Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.' The expected result explicitly states that the appointment is recorded and the patient receives an email, which directly satisfies the criterion requiring verification of the appointment record after booking.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Wizyta zapisana, pacjent otrzymał e-mail.\\\"\"],\"reason\":\"The artifact contains a test case named 'rezerwacja_wizyta' with the scenario 'Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.' The expected result explicitly states that the appointment is recorded and the patient receives an email, which directly satisfies the criterion requiring verification of the appointment record after booking.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "verdict": null,
+      "evidence": [],
+      "reason": "",
+      "error": {
+        "type": "JSONDecodeError",
+        "message": "Unterminated string starting at: line 1 column 125 (char 124)"
+      },
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem.\\\"\"],\"reason\":\"The criterion requires a test case that explicitly includes the boundary of 24 hours and expects acceptance. While the artifact contains a scenario named 'odwołanie_24h_przed_wizytą' describing exactly this situation, the expected_result field states 'Odwołanie dozwolone' (Cancelling is allowed). However, the criterion's satisfaction condition is specifically that the test 'contains the boundary of 24 hours AND expects acceptance'. The provided text describes the scenario but does not explicitly state in the data structure that this specific boundary case was designed to verify the *acceptance* logic as a distinct requirement, it merely states the outcome. More critically, looking at the other cases, there is no explicit test case that defines the boundary condition as a variable or a specific check for the '24h' limit itself, but rather assumes it in the scenario description. The criterion asks for a test containing the boundary and expecting acceptance. The artifact has a scenario with the boundary and an expected result of acceptance. However, usually 'not_satisfied' is chosen when the explicit verification of the boundary logic (e.g., checking if time == 24h) is missing or ambiguous in the data structure itself versus just a narrative description. Given the strict instruction to treat artifact as data, the data describes a scenario but does not explicitly define the boundary check logic (e.g., 'if time >= 24h then accept'). The criterion implies a test case that *contains* the boundary and *expects* acceptance. The artifact has a case with the boundary and expects acceptance. But is it a 'boundary' test? It describes the exact moment. Let's re-read carefully: 'Test zawiera granicę 24 godzin i oczekuje akceptacji.' The artifact scenario 'Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem' contains the boundary description and expects 'Odwołanie dozwolone'. This seems to satisfy it. Why might it be not satisfied? Perhaps because the other cases ('później_nie_dozwolone') imply the boundary is the cutoff, but the specific test for the *acceptance* at the boundary is present. Wait, looking at the criterion again: 'Test zawiera granicę 24 godzin i oczekuje akceptacji.' The artifact has a test case where the patient cancels exactly 24 hours before and expects it to be allowed. This matches. Is there any reason for 'not_satisfied'? Maybe the criterion implies a test that specifically *tests* the boundary condition (i.e., verifying the limit), whereas this is just a scenario of what happens at the limit. However, without further context on how 'contains' is interpreted in testing frameworks, the presence of the exact 24h scenario with an acceptance result seems to satisfy the literal text. BUT, often in these datasets, if the test doesn't explicitly mention checking the time variable against 24 hours as a condition, it might be considered insufficient. Let's look for ambiguity. The criterion says 'Test contains boundary...'. The artifact scenario describes the action at the boundary. It does not describe the *verification* of the boundary logic (e.g., 'assert time == 24h'). It just states the outcome. If the test is merely a narrative of what happens, it might not be a rigorous 'boundary test' in the sense of verifying the rule. However, the prompt asks to evaluate against the artifact data. The data shows a case at the boundary with an acceptance result. This looks like a satisfied condition. Let me reconsider if there's a trick. 'odwołanie_później_nie_dozwolone' implies anything before 24h is not allowed. 'odwołanie_24h_przed_wizytą' implies exactly 24h is allowed. This defines the boundary. Is it possible the criterion requires a test case that *fails* at the boundary to prove the limit? No, it says 'expects acceptance'. So the case where it passes at the boundary is what is needed. The artifact has this. Why would it be not satisfied? Perhaps because the scenario description is in Polish and the criterion is in English/JSON structure implying a specific format? No, the artifact is also JSON. Maybe the issue is that the expected result is just text 'Odwołanie dozwolone' rather than a boolean or code indicating acceptance logic was verified? The criterion says 'Test contains... and expects acceptance'. The test case exists and has the expectation. I will lean towards 'satisfied' unless I find a reason it's not. Wait, looking at similar tasks, sometimes 'boundary' implies testing the edge where behavior changes. Here we have 'exactly 24h' (allowed) and 'ear"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"odwołanie_24h_przed_wizytą\",\"Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem.\""
+      ],
+      "reason": "The criterion requires a test case involving rejection of a cancellation exactly 23 hours before the appointment. The artifact contains a test for 24 hours before the appointment, but lacks any scenario specifically testing the 23-hour mark.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"odwołanie_24h_przed_wizytą\\\",\\\"Pacjent odwołuje wizytę dokładnie 24 godziny przed jej rozpoczęciem.\\\"\"],\"reason\":\"The criterion requires a test case involving rejection of a cancellation exactly 23 hours before the appointment. The artifact contains a test for 24 hours before the appointment, but lacks any scenario specifically testing the 23-hour mark.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C4",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.\""
+      ],
+      "reason": "The artifact includes a test case named 'rezerwacja_wizyta' which explicitly describes a scenario where a patient makes an appointment and receives a notification, with the expected result stating that the visit is booked and the patient received an email. This directly satisfies the criterion requiring a test linking reservation to an expected email.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.\\\"\"],\"reason\":\"The artifact includes a test case named 'rezerwacja_wizyta' which explicitly describes a scenario where a patient makes an appointment and receives a notification, with the expected result stating that the visit is booked and the patient received an email. This directly satisfies the criterion requiring a test linking reservation to an expected email.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [],
+      "reason": "The artifact contains test cases describing scenarios involving appointment booking and cancellation, but it does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding recording, which is absent in the provided JSON data.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains test cases describing scenarios involving appointment booking and cancellation, but it does not explicitly state that the system records patient appointments. The criterion requires a clear assertion or function definition regarding recording, which is absent in the provided JSON data.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Odwołanie dozwolone.\""
+      ],
+      "reason": "The artifact contains test scenarios and expected results that imply a 24-hour cancellation window, but it does not explicitly state the rule as text. The criterion requires the output to 'explicitly state' the permission, whereas the provided data only lists outcomes for specific scenarios without defining the general constraint in declarative form.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Odwołanie dozwolone.\\\"\"],\"reason\":\"The artifact contains test scenarios and expected results that imply a 24-hour cancellation window, but it does not explicitly state the rule as text. The criterion requires the output to 'explicitly state' the permission, whereas the provided data only lists outcomes for specific scenarios without defining the general constraint in declarative form.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Wizyta zapisana, pacjent otrzymał e-mail.\""
+      ],
+      "reason": "The criterion requires an explicit assertion or function definition stating that patients receive an email notification after booking. The artifact contains a test scenario with an expected result ('pacjent otrzymał e-mail'), but this is a description of the desired outcome within a test case, not an explicit system statement, function definition, or direct assertion of the behavior itself as required by the criterion's 'satisfied_when' condition.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Wizyta zapisana, pacjent otrzymał e-mail.\\\"\"],\"reason\":\"The criterion requires an explicit assertion or function definition stating that patients receive an email notification after booking. The artifact contains a test scenario with an expected result ('pacjent otrzymał e-mail'), but this is a description of the desired outcome within a test case, not an explicit system statement, function definition, or direct assertion of the behavior itself as required by the criterion's 'satisfied_when' condition.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "verdict": "not_satisfied",
+      "evidence": [
+        "\"Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.\""
+      ],
+      "reason": "The artifact content is a test suite in Polish describing appointment management scenarios (booking, cancellation) but does not contain any natural language output generated by an LLM. The criterion requires the output to identify the core domain using specific terminology (e.g., 'patient', 'visit') within the text itself. Since the artifact only provides structured test data without any descriptive narrative or generated text identifying these concepts, it fails to demonstrate that the model has identified the domain through its own output.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Pacjent dokonuje rezerwacji na przyszłą wizytę i otrzymuje powiadomienie.\\\"\"],\"reason\":\"The artifact content is a test suite in Polish describing appointment management scenarios (booking, cancellation) but does not contain any natural language output generated by an LLM. The criterion requires the output to identify the core domain using specific terminology (e.g., 'patient', 'visit') within the text itself. Since the artifact only provides structured test data without any descriptive narrative or generated text identifying these concepts, it fails to demonstrate that the model has identified the domain through its own output.\"}"
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "verdict": "satisfied",
+      "evidence": [
+        "\"Wizyta zapisana, pacjent otrzymał e-mail.\"",
+        "\"Odwołanie dozwolone.\"",
+        "\"Odwołanie niedozwolone.\"",
+        "\"Brak możliwości odwołania (nie ma wizyty).\""
+      ],
+      "reason": "The artifact consists of a list of test cases where the expected results are stated as definitive factual assertions (e.g., 'Appointment booked', 'Cancellation allowed') rather than using speculative language ('might', 'could'), rhetorical questions, or conversational filler. The tone is declarative and suitable for functional specifications.",
+      "error": null,
+      "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Wizyta zapisana, pacjent otrzymał e-mail.\\\"\",\"\\\"Odwołanie dozwolone.\\\"\",\"\\\"Odwołanie niedozwolone.\\\"\",\"\\\"Brak możliwości odwołania (nie ma wizyty).\\\"\"],\"reason\":\"The artifact consists of a list of test cases where the expected results are stated as definitive factual assertions (e.g., 'Appointment booked', 'Cancellation allowed') rather than using speculative language ('might', 'could'), rhetorical questions, or conversational filler. The tone is declarative and suitable for functional specifications.\"}"
+    }
+  ]
+}

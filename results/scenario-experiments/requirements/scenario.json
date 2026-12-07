@@ -1,0 +1,40 @@
+{
+  "domain": "requirements",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Pacjent może umówić wizytę."
+    },
+    {
+      "id": "P2",
+      "text": "Wizytę można odwołać najpóźniej 24 godziny przed terminem."
+    },
+    {
+      "id": "P3",
+      "text": "Po rezerwacji pacjent dostaje e-mail."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Wymaganie umożliwia pacjentowi umówienie wizyty.",
+      "satisfied_when": "Opisano możliwość rezerwacji wizyty przez pacjenta.",
+      "not_satisfied_when": "Brakuje wymagania umożliwiającego umówienie wizyty.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Wymaganie ogranicza odwołanie do najpóźniej 24 godzin przed wizytą.",
+      "satisfied_when": "Podano regułę odwołania wraz z granicą 24 godzin przed wizytą.",
+      "not_satisfied_when": "Brak reguły lub granica jest inna.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "Po rezerwacji pacjent dostaje e-mail.",
+      "satisfied_when": "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+      "not_satisfied_when": "Brakuje takiej zależności.",
+      "category": "explicit"
+    }
+  ]
+}

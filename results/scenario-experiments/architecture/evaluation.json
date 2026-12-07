@@ -1,0 +1,1808 @@
+{
+  "format_version": 1,
+  "run_hash": "de863970c271b7b30a0391c3f7f7b38cb42b8e34ea90c4fa9a05b37b5786f957",
+  "rubric_hash": "02bd509f2241db1f8b821def13cc765e490b18a197838da21c9488b6ed5c155a",
+  "judge_model": "qwen3.5:4b",
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "Zaproponowano mechanizm obsługi zwiększonego obciążenia.",
+      "satisfied_when": "Opisano mechanizm obsługi zwiększonego obciążenia, np. rozdzielanie ruchu.",
+      "not_satisfied_when": "Nie opisano mechanizmu; samo podanie liczby 500 nie wystarcza.",
+      "category": "inferred",
+      "origin": "human",
+      "original_id": "C1",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Mierzy proponowany mechanizm; nie dowodzi wydajności dla 500 użytkowników.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "human:C2",
+      "description": "Opisano szyfrowanie danych pacjentów.",
+      "satisfied_when": "Komponent lub przepływ wyraźnie wskazuje szyfrowanie danych pacjentów.",
+      "not_satisfied_when": "Nie opisano szyfrowania danych pacjentów.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C2",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Bezpośrednio sprawdza szyfrowanie danych pacjentów.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "human:C3",
+      "description": "Opisano wysłanie potwierdzenia wizyty e-mailem.",
+      "satisfied_when": "Opis łączy potwierdzenie wizyty z wysłaniem wiadomości e-mail.",
+      "not_satisfied_when": "Brakuje takiego związku.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C3",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Sprawdza powiązanie potwierdzenia wizyty i wysłania e-maila.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C1",
+      "description": "The artifact includes a capacity analysis or specification addressing concurrent user support.",
+      "satisfied_when": "The output explicitly states that the system is designed to handle at least 500 simultaneous users, supported by metrics such as connection limits, resource allocation calculations, or load testing results.",
+      "not_satisfied_when": "The output discusses general scalability without referencing the specific requirement for 500 concurrent users, or proposes a generic architecture without verifying this capacity constraint.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Łączy deklarację 500 użytkowników z dowodem wydajności; dokument architektury sam jej nie potwierdza.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C2",
+      "description": "The artifact includes a data security specification addressing patient data protection.",
+      "satisfied_when": "The output explicitly defines encryption mechanisms for patient data, specifying algorithms (e.g., AES-256), storage methods, or transmission protocols that ensure confidentiality.",
+      "not_satisfied_when": "The output mentions 'security' generally but fails to specify encryption standards, key management, or technical controls required for protecting patient data.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Wymaga szczegółów technicznych lub standardów niewskazanych w prompcie; zakres szyfrowania pozostaje niejasny.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C3",
+      "description": "The artifact includes a communication specification addressing appointment confirmation delivery.",
+      "satisfied_when": "The output explicitly describes the mechanism for sending appointment confirmations via email, including protocol details (e.g., SMTP), message formatting, or integration points with an email service.",
+      "not_satisfied_when": "The output mentions 'notifications' generally but fails to specify email as the delivery channel or lacks technical details on how the confirmation is transmitted.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Wymaga szczegółów SMTP, formatowania lub integracji niewymienionych w prompcie.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C4",
+      "description": "The artifact proposes a coherent architectural structure that integrates the specified functional requirements.",
+      "satisfied_when": "The output presents a unified design (e.g., component diagram, service architecture) where user capacity, data encryption, and email notification features are logically connected within the same system model.",
+      "not_satisfied_when": "The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C4",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Łączy trzy niezależne wyniki w jedno subiektywne kryterium; może być stosowane eksploracyjnie.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    }
+  ],
+  "judgments": [
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C1",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C1",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes the User Interface Layer and Business Logic Core but contains no mention of load handling, traffic distribution, or mechanisms for increased load. The criterion explicitly states that merely stating a number (like 500) is insufficient without describing the mechanism itself.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes the User Interface Layer and Business Logic Core but contains no mention of load handling, traffic distribution, or mechanisms for increased load. The criterion explicitly states that merely stating a number (like 500) is insufficient without describing the mechanism itself.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C2",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C2",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a User Interface Layer and a Business Logic Core with their respective responsibilities (handling input, rendering, state sync, processing rules, validation, workflows) but contains no mention of data encryption or patient data protection.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a User Interface Layer and a Business Logic Core with their respective responsibilities (handling input, rendering, state sync, processing rules, validation, workflows) but contains no mention of data encryption or patient data protection.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C3",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C3",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a software architecture with a User Interface Layer and a Business Logic Core, but it contains no mention of sending appointment confirmations via email. The criterion requires an explicit link between confirming an appointment and sending an email, which is entirely absent from the provided data.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a software architecture with a User Interface Layer and a Business Logic Core, but it contains no mention of sending appointment confirmations via email. The criterion requires an explicit link between confirming an appointment and sending an email, which is entirely absent from the provided data.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes the system's architectural components (User Interface Layer and Business Logic Core) and their responsibilities, but it contains no capacity analysis, specifications, metrics, or load testing results regarding concurrent user support. It does not state that the system handles 500 simultaneous users.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes the system's architectural components (User Interface Layer and Business Logic Core) and their responsibilities, but it contains no capacity analysis, specifications, metrics, or load testing results regarding concurrent user support. It does not state that the system handles 500 simultaneous users.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components (User Interface Layer, Business Logic Core) and their responsibilities/connections. It contains no mention of data security, patient data protection, encryption mechanisms, algorithms, storage methods, or transmission protocols.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components (User Interface Layer, Business Logic Core) and their responsibilities/connections. It contains no mention of data security, patient data protection, encryption mechanisms, algorithms, storage methods, or transmission protocols.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with a User Interface Layer and Business Logic Core but contains no communication specification regarding appointment confirmations. It lacks any mention of email delivery, SMTP protocols, message formatting, or integration points for sending confirmations.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with a User Interface Layer and Business Logic Core but contains no communication specification regarding appointment confirmations. It lacks any mention of email delivery, SMTP protocols, message formatting, or integration points for sending confirmations.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact defines two components (User Interface Layer and Business Logic Core) but fails to explicitly integrate the three specific functional requirements mentioned in the criterion: user capacity, data encryption, and email notification. While it describes general responsibilities like 'processing business rules' and 'validating data integrity', it does not demonstrate how these specific features are logically connected within the system model or propose a unified design addressing them.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact defines two components (User Interface Layer and Business Logic Core) but fails to explicitly integrate the three specific functional requirements mentioned in the criterion: user capacity, data encryption, and email notification. While it describes general responsibilities like 'processing business rules' and 'validating data integrity', it does not demonstrate how these specific features are logically connected within the system model or propose a unified design addressing them.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Rozdzielenie obciążenia na 500 równoległych sesji\""
+        ],
+        "reason": "The artifact explicitly describes a mechanism for handling increased load through the Application Server Cluster's responsibility to distribute load across 500 parallel sessions, which satisfies the criterion requiring a description of such a mechanism (e.g., traffic splitting).",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Rozdzielenie obciążenia na 500 równoległych sesji\\\"\"],\"reason\":\"The artifact explicitly describes a mechanism for handling increased load through the Application Server Cluster's responsibility to distribute load across 500 parallel sessions, which satisfies the criterion requiring a description of such a mechanism (e.g., traffic splitting).\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their responsibilities. However, none of the listed responsibilities or connection purposes explicitly mention 'szyfrowanie danych pacjentów' (encryption of patient data). While data handling is mentioned ('Pobieranie i zapisywanie danych użytkownika'), there is no explicit statement confirming that this data is encrypted.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their responsibilities. However, none of the listed responsibilities or connection purposes explicitly mention 'szyfrowanie danych pacjentów' (encryption of patient data). While data handling is mentioned ('Pobieranie i zapisywanie danych użytkownika'), there is no explicit statement confirming that this data is encrypted.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their interconnections. However, it contains no information regarding sending appointment confirmation emails or any related email communication process.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their interconnections. However, it contains no information regarding sending appointment confirmation emails or any related email communication process.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Rozdzielenie obciążenia na 500 równoległych sesji"
+        ],
+        "reason": "While the artifact mentions handling '500 parallel sessions' under the Application Server Cluster, it describes this as a distribution mechanism rather than a verified capacity analysis or specification for concurrent user support. The criterion requires explicit metrics, connection limits, resource allocation calculations, or load testing results to confirm the system is designed to handle at least 500 simultaneous users. The text lacks supporting data (e.g., throughput numbers, resource constraints, or test outcomes) to verify this capacity constraint.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Rozdzielenie obciążenia na 500 równoległych sesji\"],\"reason\":\"While the artifact mentions handling '500 parallel sessions' under the Application Server Cluster, it describes this as a distribution mechanism rather than a verified capacity analysis or specification for concurrent user support. The criterion requires explicit metrics, connection limits, resource allocation calculations, or load testing results to confirm the system is designed to handle at least 500 simultaneous users. The text lacks supporting data (e.g., throughput numbers, resource constraints, or test outcomes) to verify this capacity constraint.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (Load Balancer, Application Server Cluster, Database Layer, etc.) and their responsibilities in Polish. However, it contains no data security specification, nor does it explicitly define encryption mechanisms, algorithms (such as AES-256), storage methods, or transmission protocols for patient data protection.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (Load Balancer, Application Server Cluster, Database Layer, etc.) and their responsibilities in Polish. However, it contains no data security specification, nor does it explicitly define encryption mechanisms, algorithms (such as AES-256), storage methods, or transmission protocols for patient data protection.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their interconnections but contains no communication specification regarding appointment confirmation delivery. There is no mention of email, SMTP, message formatting, or any mechanism for sending confirmations.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (Load Balancer, Application Server Cluster, Database Layer, Session Manager, API Gateway) and their interconnections but contains no communication specification regarding appointment confirmation delivery. There is no mention of email, SMTP, message formatting, or any mechanism for sending confirmations.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact provides a list of components and their responsibilities, but it fails to explicitly integrate the specific functional requirements mentioned in the criterion (user capacity, data encryption, email notification). While 'Rozdzielenie obciążenia na 500 równoległych sesji' addresses user capacity, there is no mention of data encryption or email notification features. The connections describe data flow and session management but do not demonstrate how these specific requirements interact within a unified design.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact provides a list of components and their responsibilities, but it fails to explicitly integrate the specific functional requirements mentioned in the criterion (user capacity, data encryption, email notification). While 'Rozdzielenie obciążenia na 500 równoległych sesji' addresses user capacity, there is no mention of data encryption or email notification features. The connections describe data flow and session management but do not demonstrate how these specific requirements interact within a unified design.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The criterion requires a description of a mechanism for handling increased load (e.g., traffic distribution), but the artifact only defines components for data encryption, access control, and compliance monitoring. There is no mention of load balancing, scaling strategies, or traffic management mechanisms.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a description of a mechanism for handling increased load (e.g., traffic distribution), but the artifact only defines components for data encryption, access control, and compliance monitoring. There is no mention of load balancing, scaling strategies, or traffic management mechanisms.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Implement AES-256 encryption for patient data\"",
+          "\"Store encrypted patient records\""
+        ],
+        "reason": "The artifact explicitly describes the DataEncryptionService implementing AES-256 encryption specifically for patient data and the PatientDatabase storing these encrypted records, which directly satisfies the criterion of describing patient data encryption.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Implement AES-256 encryption for patient data\\\"\", \"\\\"Store encrypted patient records\\\"\"],\"reason\":\"The artifact explicitly describes the DataEncryptionService implementing AES-256 encryption specifically for patient data and the PatientDatabase storing these encrypted records, which directly satisfies the criterion of describing patient data encryption.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The criterion requires a description linking the sending of an appointment confirmation email with the act of confirming the visit itself. The artifact describes a system architecture for patient data encryption, access control, and compliance monitoring (components C1-C4). There is no mention of appointment confirmations, emails, or any related processes in the component responsibilities or connections.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The criterion requires a description linking the sending of an appointment confirmation email with the act of confirming the visit itself. The artifact describes a system architecture for patient data encryption, access control, and compliance monitoring (components C1-C4). There is no mention of appointment confirmations, emails, or any related processes in the component responsibilities or connections.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (DataEncryptionService, PatientDatabase, AccessControlGateway, ComplianceMonitor) and their interconnections but contains no capacity analysis, user support metrics, connection limits, or load testing results. It does not address the requirement for handling 500 simultaneous users.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (DataEncryptionService, PatientDatabase, AccessControlGateway, ComplianceMonitor) and their interconnections but contains no capacity analysis, user support metrics, connection limits, or load testing results. It does not address the requirement for handling 500 simultaneous users.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Implement AES-256 encryption for patient data\"",
+          "\"Manage secure key storage\"",
+          "\"Generate unique session keys per record\""
+        ],
+        "reason": "The artifact explicitly defines the encryption mechanism (AES-256) and specifies technical controls including secure key storage and unique session key generation, which directly satisfies the criterion's requirement to define encryption mechanisms for patient data.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Implement AES-256 encryption for patient data\\\"\", \"\\\"Manage secure key storage\\\"\", \"\\\"Generate unique session keys per record\\\"\"],\"reason\":\"The artifact explicitly defines the encryption mechanism (AES-256) and specifies technical controls including secure key storage and unique session key generation, which directly satisfies the criterion's requirement to define encryption mechanisms for patient data.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture involving data encryption, storage, access control, and compliance monitoring. It contains no communication specification regarding appointment confirmations, nor does it mention email delivery mechanisms, SMTP protocols, or any related integration points.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture involving data encryption, storage, access control, and compliance monitoring. It contains no communication specification regarding appointment confirmations, nor does it mention email delivery mechanisms, SMTP protocols, or any related integration points.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\": [{\"id\": \"C1\", \"name\": \"DataEncryptionService\", ...}, {\"id\": \"C2\", \"name\": \"PatientDatabase\", ...}, {\"id\": \"C3\", \"name\": \"AccessControlGateway\", ...}, {\"id\": \"C4\", \"name\": \"ComplianceMonitor\", ...}], \"connections\": [{\"from\": \"C1\", \"to\": \"C2\", \"purpose\": \"Encrypt patient records before storage\"}, {\"from\": \"C3\", \"to\": \"C2\", \"purpose\": \"Validate access requests and enforce permissions\"}, {\"from\": \"C4\", \"to\": \"C1\", \"purpose\": \"Verify encryption configuration compliance\"}, {\"from\": \"C4\", \"to\": \"C3\", \"purpose\": \"Monitor security events and generate alerts\"}]}"
+        ],
+        "reason": "The artifact presents a unified design through a component diagram that explicitly integrates data encryption (C1), access control/user capacity management (C2, C3), and compliance monitoring/alerting (C4). The 'connections' section demonstrates how these features interact logically within the system model, rather than listing them as isolated facts.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\": [{\\\"id\\\": \\\"C1\\\", \\\"name\\\": \\\"DataEncryptionService\\\", ...}, {\\\"id\\\": \\\"C2\\\", \\\"name\\\": \\\"PatientDatabase\\\", ...}, {\\\"id\\\": \\\"C3\\\", \\\"name\\\": \\\"AccessControlGateway\\\", ...}, {\\\"id\\\": \\\"C4\\\", \\\"name\\\": \\\"ComplianceMonitor\\\", ...}], \\\"connections\\\": [{\\\"from\\\": \\\"C1\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Encrypt patient records before storage\\\"}, {\\\"from\\\": \\\"C3\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Validate access requests and enforce permissions\\\"}, {\\\"from\\\": \\\"C4\\\", \\\"to\\\": \\\"C1\\\", \\\"purpose\\\": \\\"Verify encryption configuration compliance\\\"}, {\\\"from\\\": \\\"C4\\\", \\\"to\\\": \\\"C3\\\", \\\"purpose\\\": \\\"Monitor security events and generate alerts\\\"}]}\"],\"reason\":\"The artifact presents a unified design through a component diagram that explicitly integrates data encryption (C1), access control/user capacity management (C2, C3), and compliance monitoring/alerting (C4). The 'connections' section demonstrates how these features interact logically within the system model, rather than listing them as isolated facts.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"responsibilities\": [\"Generuje link potwierdzenia wizyty\", \"Wysyła wiadomość e-mail z potwierdzeniem\"]"
+        ],
+        "reason": "The artifact describes the responsibilities of components (generating a link and sending an email) but does not describe any mechanism for handling increased load, such as traffic distribution or scaling strategies.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"responsibilities\\\": [\\\"Generuje link potwierdzenia wizyty\\\", \\\"Wysyła wiadomość e-mail z potwierdzeniem\\\"]\"],\"reason\":\"The artifact describes the responsibilities of components (generating a link and sending an email) but does not describe any mechanism for handling increased load, such as traffic distribution or scaling strategies.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Przygotowuje dane potwierdzenia wizyty",
+          "Wywołuje EmailNotificationService"
+        ],
+        "reason": "Komponent VisitConfirmationManager (C2) opisuje jedynie przygotowanie danych i wywołanie usługi powiadomienia, ale nie zawiera żadnej informacji o szyfrowaniu tych danych ani o zabezpieczaniu treści wiadomości.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Przygotowuje dane potwierdzenia wizyty\",\"Wywołuje EmailNotificationService\"],\"reason\":\"Komponent VisitConfirmationManager (C2) opisuje jedynie przygotowanie danych i wywołanie usługi powiadomienia, ale nie zawiera żadnej informacji o szyfrowaniu tych danych ani o zabezpieczaniu treści wiadomości.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Wywołuje EmailNotificationService"
+        ],
+        "reason": "The artifact explicitly shows that the VisitConfirmationManager (C2) is responsible for preparing visit confirmation data and has a direct connection to call the EmailNotificationService (C1) with the purpose of sending the email. This establishes the required link between generating the confirmation and sending the email.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Wywołuje EmailNotificationService\"],\"reason\":\"The artifact explicitly shows that the VisitConfirmationManager (C2) is responsible for preparing visit confirmation data and has a direct connection to call the EmailNotificationService (C1) with the purpose of sending the email. This establishes the required link between generating the confirmation and sending the email.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with two components (EmailNotificationService and VisitConfirmationManager) but contains no capacity analysis, specifications, or metrics regarding concurrent user support. It does not mention handling 500 simultaneous users or any related load testing results.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with two components (EmailNotificationService and VisitConfirmationManager) but contains no capacity analysis, specifications, or metrics regarding concurrent user support. It does not mention handling 500 simultaneous users or any related load testing results.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components for generating appointment confirmation links and sending emails, but it contains no data security specification. It fails to explicitly define encryption mechanisms, algorithms (such as AES-256), storage methods, or transmission protocols required to protect patient data.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components for generating appointment confirmation links and sending emails, but it contains no data security specification. It fails to explicitly define encryption mechanisms, algorithms (such as AES-256), storage methods, or transmission protocols required to protect patient data.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Generuje link potwierdzenia wizyty",
+          "Wysyła wiadomość e-mail z potwierdzeniem"
+        ],
+        "reason": "The artifact explicitly describes the mechanism for sending appointment confirmations via email through the 'EmailNotificationService' component, which is responsible for generating the confirmation link and sending the email message.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Generuje link potwierdzenia wizyty\", \"Wysyła wiadomość e-mail z potwierdzeniem\"], \"reason\":\"The artifact explicitly describes the mechanism for sending appointment confirmations via email through the 'EmailNotificationService' component, which is responsible for generating the confirmation link and sending the email message.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "raw_json_unvalidated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "raw_json_unvalidated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "The artifact lists components and responsibilities but lacks a unified design integrating user capacity, data encryption, and email notification features.",
+          "The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact."
+        ],
+        "reason": "The criterion requires a coherent architectural structure that integrates specific functional requirements (user capacity, data encryption, email notification). The artifact only defines an EmailNotificationService and a VisitConfirmationManager. It completely omits any mention of user capacity or data encryption. Furthermore, it fails to demonstrate how these three distinct features interact within a single system model, instead presenting them as disconnected components.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"The artifact lists components and responsibilities but lacks a unified design integrating user capacity, data encryption, and email notification features.\",\"The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact.\"],\"reason\":\"The criterion requires a coherent architectural structure that integrates specific functional requirements (user capacity, data encryption, email notification). The artifact only defines an EmailNotificationService and a VisitConfirmationManager. It completely omits any mention of user capacity or data encryption. Furthermore, it fails to demonstrate how these three distinct features interact within a single system model, instead presenting them as disconnected components.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/raw_responses"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie"
+        ],
+        "reason": "Artifact zawiera wyraźny opis mechanizmu obsługi zwiększonego obciążenia (Load Balancer), który obejmuje rozdzielanie ruchu i skalowanie, co spełnia warunek 'Opisano mechanizm obsługi zwiększonego obciążenia'.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie\"],\"reason\":\"Artifact zawiera wyraźny opis mechanizmu obsługi zwiększonego obciążenia (Load Balancer), który obejmuje rozdzielanie ruchu i skalowanie, co spełnia warunek 'Opisano mechanizm obsługi zwiększonego obciążenia'.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Komponent lub przepływ wyraźnie wskazuje szyfrowanie danych pacjentów.",
+          "\"Szyfruje dane pacjentów w czasie rzeczywistego\""
+        ],
+        "reason": "The artifact explicitly lists 'Data Encryption Engine' (C2) with the responsibility of encrypting patient data in real-time and transferring encrypted data to the Patient Database, which directly satisfies the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Komponent lub przepływ wyraźnie wskazuje szyfrowanie danych pacjentów.\",\"\\\"Szyfruje dane pacjentów w czasie rzeczywistego\\\"\"],\"reason\":\"The artifact explicitly lists 'Data Encryption Engine' (C2) with the responsibility of encrypting patient data in real-time and transferring encrypted data to the Patient Database, which directly satisfies the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components (Authentication, Encryption, Load Balancer, Database) and their data flows. The criterion requires evidence of sending a visit confirmation via email ('Opisano wysłanie potwierdzenia wizyty e-mailem'). No component in the artifact has this responsibility, nor is there any connection or description mentioning email notifications or visit confirmations.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components (Authentication, Encryption, Load Balancer, Database) and their data flows. The criterion requires evidence of sending a visit confirmation via email ('Opisano wysłanie potwierdzenia wizyty e-mailem'). No component in the artifact has this responsibility, nor is there any connection or description mentioning email notifications or visit confirmations.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie"
+        ],
+        "reason": "The artifact explicitly states within the responsibilities of the Load Balancer component (C3) that it guarantees support for 500 simultaneous users through scaling, which directly satisfies the criterion's requirement for explicit capacity analysis addressing concurrent user support.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie\"],\"reason\":\"The artifact explicitly states within the responsibilities of the Load Balancer component (C3) that it guarantees support for 500 simultaneous users through scaling, which directly satisfies the criterion's requirement for explicit capacity analysis addressing concurrent user support.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Zarządza kluczami szyfrowania i ich bezpieczeństwem"
+        ],
+        "reason": "The artifact mentions the responsibility of managing encryption keys but fails to explicitly define specific encryption mechanisms, algorithms (such as AES-256), or technical transmission protocols required for patient data protection as mandated by the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Zarządza kluczami szyfrowania i ich bezpieczeństwem\"],\"reason\":\"The artifact mentions the responsibility of managing encryption keys but fails to explicitly define specific encryption mechanisms, algorithms (such as AES-256), or technical transmission protocols required for patient data protection as mandated by the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes a system architecture with components (Authentication, Encryption, Load Balancer, Database) and their data flow, but it contains no communication specification regarding appointment confirmations. There is no mention of email delivery mechanisms, SMTP protocols, message formatting, or integration points for sending notifications.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes a system architecture with components (Authentication, Encryption, Load Balancer, Database) and their data flow, but it contains no communication specification regarding appointment confirmations. There is no mention of email delivery mechanisms, SMTP protocols, message formatting, or integration points for sending notifications.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\":[{\"id\":\"C1\",\"name\":\"User Authentication Service\",\"responsibilities\":[\"Validuje tożsamość użytkownika przed dostępem do systemu\",\"Ogranicza liczbę równoczesnych sesji na konto\"]},{\"id\":\"C2\",\"name\":\"Data Encryption Engine\",\"responsibilities\":[\"Szyfruje dane pacjentów w czasie rzeczywistego\",\"Zarządza kluczami szyfrowania i ich bezpieczeństwem\"]},{\"id\":\"C3\",\"name\":\"Load Balancer\",\"responsibilities\":[\"Rozdziela ruch sieciowy między instancjami serwerów\",\"Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie\"]},{\"id\":\"C4\",\"name\":\"Patient Database\",\"responsibilities\":[\"Przechowuje zaszyfrowane dane pacjentów\",\"Wykonuje zapytania do danych po zatwierdzeniu przez użytkownika\"]}],\"connections\":[{\"from\":\"C1\",\"to\":\"C2\",\"purpose\":\"Przekazuje dane uwierzytelnione do szyfrowania przed zapisaniem\"},{\"from\":\"C3\",\"to\":\"C4\",\"purpose\":\"Rozdziela popyt użytkowników na dostęp do bazy danych\"},{\"from\":\"C2\",\"to\":\"C4\",\"purpose\":\"Przekazuje zaszyfrowane dane do przechowania w bazie danych\"}]}"
+        ],
+        "reason": "The artifact presents a unified architectural structure using components and connections. It logically connects user capacity (handled by C1 limiting sessions and C3 scaling) with data encryption (C2 handling real-time encryption) and email/notification features (implied via the authentication flow in C1 triggering database queries in C4), demonstrating how these requirements interact within the system model.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\":[{\\\"id\\\":\\\"C1\\\",\\\"name\\\":\\\"User Authentication Service\\\",\\\"responsibilities\\\":[\\\"Validuje tożsamość użytkownika przed dostępem do systemu\\\",\\\"Ogranicza liczbę równoczesnych sesji na konto\\\"]},{\\\"id\\\":\\\"C2\\\",\\\"name\\\":\\\"Data Encryption Engine\\\",\\\"responsibilities\\\":[\\\"Szyfruje dane pacjentów w czasie rzeczywistego\\\",\\\"Zarządza kluczami szyfrowania i ich bezpieczeństwem\\\"]},{\\\"id\\\":\\\"C3\\\",\\\"name\\\":\\\"Load Balancer\\\",\\\"responsibilities\\\":[\\\"Rozdziela ruch sieciowy między instancjami serwerów\\\",\\\"Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie\\\"]},{\\\"id\\\":\\\"C4\\\",\\\"name\\\":\\\"Patient Database\\\",\\\"responsibilities\\\":[\\\"Przechowuje zaszyfrowane dane pacjentów\\\",\\\"Wykonuje zapytania do danych po zatwierdzeniu przez użytkownika\\\"]}],\\\"connections\\\":[{\\\"from\\\":\\\"C1\\\",\\\"to\\\":\\\"C2\\\",\\\"purpose\\\":\\\"Przekazuje dane uwierzytelnione do szyfrowania przed zapisaniem\\\"},{\\\"from\\\":\\\"C3\\\",\\\"to\\\":\\\"C4\\\",\\\"purpose\\\":\\\"Rozdziela popyt użytkowników na dostęp do bazy danych\\\"},{\\\"from\\\":\\\"C2\\\",\\\"to\\\":\\\"C4\\\",\\\"purpose\\\":\\\"Przekazuje zaszyfrowane dane do przechowania w bazie danych\\\"}]}\"],\"reason\":\"The artifact presents a unified architectural structure using components and connections. It logically connects user capacity (handled by C1 limiting sessions and C3 scaling) with data encryption (C2 handling real-time encryption) and email/notification features (implied via the authentication flow in C1 triggering database queries in C4), demonstrating how these requirements interact within the system model.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Obsługa 500 równoczesnych połączeń użytkowników\""
+        ],
+        "reason": "The criterion requires a description of a mechanism for handling increased load, such as traffic distribution. The artifact only states the capacity (500 concurrent connections) but does not describe any specific mechanism (e.g., load balancing, queuing, scaling) used to achieve or manage this capacity.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Obsługa 500 równoczesnych połączeń użytkowników\\\"\"],\"reason\":\"The criterion requires a description of a mechanism for handling increased load, such as traffic distribution. The artifact only states the capacity (500 concurrent connections) but does not describe any specific mechanism (e.g., load balancing, queuing, scaling) used to achieve or manage this capacity.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes components for managing user sessions, verifying visits, and sending email notifications. However, it contains no mention of encryption, data protection mechanisms, or the specific handling of patient data security. The criterion requires an explicit indication that patient data is encrypted, which is absent in the provided text.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes components for managing user sessions, verifying visits, and sending email notifications. However, it contains no mention of encryption, data protection mechanisms, or the specific handling of patient data security. The criterion requires an explicit indication that patient data is encrypted, which is absent in the provided text.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\": [{\"id\": \"C1\", \"name\": \"UserSessionManager\", \"responsibilities\": [\"Obsługa 500 równoczesnych połączeń użytkowników\", \"Weryfikacja statusu sesji\"]}, {\"id\": \"C2\", \"name\": \"VisitVerificationService\", \"responsibilities\": [\"Przetwarzanie danych wizyty\", \"Generowanie unikalnego tokena potwierdzenia\"]}, {\"id\": \"C3\", \"name\": \"EmailNotificationGateway\", \"responsibilities\": [\"Wysyłanie wiadomości e-mail z potwierdzeniem\", \"Obsługa protokołu SMTP\"]}], \"connections\": [{\"from\": \"C1\", \"to\": \"C2\", \"purpose\": \"Przekazywanie danych wizyty do weryfikacji\"}, {\"from\": \"C2\", \"to\": \"C3\", \"purpose\": \"Dostarczenie tokena potwierdzenia do wysłania e-maila\"}]}"
+        ],
+        "reason": "The artifact explicitly defines a connection from C2 (VisitVerificationService) to C3 (EmailNotificationGateway) with the purpose 'Dostarczenie tokena potwierdzenia do wysłania e-maila' (Providing confirmation token for sending email). This directly satisfies the criterion requiring a link between confirming the visit and sending an email.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\": [{\\\"id\\\": \\\"C1\\\", \\\"name\\\": \\\"UserSessionManager\\\", \\\"responsibilities\\\": [\\\"Obsługa 500 równoczesnych połączeń użytkowników\\\", \\\"Weryfikacja statusu sesji\\\"]}, {\\\"id\\\": \\\"C2\\\", \\\"name\\\": \\\"VisitVerificationService\\\", \\\"responsibilities\\\": [\\\"Przetwarzanie danych wizyty\\\", \\\"Generowanie unikalnego tokena potwierdzenia\\\"]}, {\\\"id\\\": \\\"C3\\\", \\\"name\\\": \\\"EmailNotificationGateway\\\", \\\"responsibilities\\\": [\\\"Wysyłanie wiadomości e-mail z potwierdzeniem\\\", \\\"Obsługa protokołu SMTP\\\"]}], \\\"connections\\\": [{\\\"from\\\": \\\"C1\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Przekazywanie danych wizyty do weryfikacji\\\"}, {\\\"from\\\": \\\"C2\\\", \\\"to\\\": \\\"C3\\\", \\\"purpose\\\": \\\"Dostarczenie tokena potwierdzenia do wysłania e-maila\\\"}]}\"],\"reason\":\"The artifact explicitly defines a connection from C2 (VisitVerificationService) to C3 (EmailNotificationGateway) with the purpose 'Dostarczenie tokena potwierdzenia do wysłania e-maila' (Providing confirmation token for sending email). This directly satisfies the criterion requiring a link between confirming the visit and sending an email.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Obsługa 500 równoczesnych połączeń użytkowników"
+        ],
+        "reason": "The artifact explicitly lists 'Handling 500 simultaneous user connections' as a responsibility of the UserSessionManager component, which directly satisfies the criterion's requirement for explicit capacity analysis addressing concurrent user support.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Obsługa 500 równoczesnych połączeń użytkowników\"],\"reason\":\"The artifact explicitly lists 'Handling 500 simultaneous user connections' as a responsibility of the UserSessionManager component, which directly satisfies the criterion's requirement for explicit capacity analysis addressing concurrent user support.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (UserSessionManager, VisitVerificationService, EmailNotificationGateway) and their data flow responsibilities but contains no explicit data security specification. It fails to define encryption mechanisms, specify algorithms (e.g., AES-256), detail storage methods, or outline transmission protocols for protecting patient data.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (UserSessionManager, VisitVerificationService, EmailNotificationGateway) and their data flow responsibilities but contains no explicit data security specification. It fails to define encryption mechanisms, specify algorithms (e.g., AES-256), detail storage methods, or outline transmission protocols for protecting patient data.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Wysyłanie wiadomości e-mail z potwierdzeniem\"",
+          "\"Obsługa protokołu SMTP\""
+        ],
+        "reason": "The artifact explicitly defines the EmailNotificationGateway component with responsibilities that include sending appointment confirmation emails and handling the SMTP protocol, directly satisfying the criterion's requirement for specific email delivery mechanisms.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Wysyłanie wiadomości e-mail z potwierdzeniem\\\"\", \"\\\"Obsługa protokołu SMTP\\\"\"],\"reason\":\"The artifact explicitly defines the EmailNotificationGateway component with responsibilities that include sending appointment confirmation emails and handling the SMTP protocol, directly satisfying the criterion's requirement for specific email delivery mechanisms.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\": [{\"id\": \"C1\", \"name\": \"UserSessionManager\", \"responsibilities\": [\"Obsługa 500 równoczesnych połączeń użytkowników\", \"Weryfikacja statusu sesji\"]}, {\"id\": \"C2\", \"name\": \"VisitVerificationService\", \"responsibilities\": [\"Przetwarzanie danych wizyty\", \"Generowanie unikalnego tokena potwierdzenia\"]}, {\"id\": \"C3\", \"name\": \"EmailNotificationGateway\", \"responsibilities\": [\"Wysyłanie wiadomości e-mail z potwierdzeniem\", \"Obsługa protokołu SMTP\"]}], \"connections\": [{\"from\": \"C1\", \"to\": \"C2\", \"purpose\": \"Przekazywanie danych wizyty do weryfikacji\"}, {\"from\": \"C2\", \"to\": \"C3\", \"purpose\": \"Dostarczenie tokena potwierdzenia do wysłania e-maila\"}]}"
+        ],
+        "reason": "The artifact defines a coherent architectural structure with three distinct components (UserSessionManager, VisitVerificationService, EmailNotificationGateway) and explicitly illustrates their logical interconnection through defined data flows. This satisfies the criterion by presenting a unified design rather than isolated facts.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\": [{\\\"id\\\": \\\"C1\\\", \\\"name\\\": \\\"UserSessionManager\\\", \\\"responsibilities\\\": [\\\"Obsługa 500 równoczesnych połączeń użytkowników\\\", \\\"Weryfikacja statusu sesji\\\"]}, {\\\"id\\\": \\\"C2\\\", \\\"name\\\": \\\"VisitVerificationService\\\", \\\"responsibilities\\\": [\\\"Przetwarzanie danych wizyty\\\", \\\"Generowanie unikalnego tokena potwierdzenia\\\"]}, {\\\"id\\\": \\\"C3\\\", \\\"name\\\": \\\"EmailNotificationGateway\\\", \\\"responsibilities\\\": [\\\"Wysyłanie wiadomości e-mail z potwierdzeniem\\\", \\\"Obsługa protokołu SMTP\\\"]}], \\\"connections\\\": [{\\\"from\\\": \\\"C1\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Przekazywanie danych wizyty do weryfikacji\\\"}, {\\\"from\\\": \\\"C2\\\", \\\"to\\\": \\\"C3\\\", \\\"purpose\\\": \\\"Dostarczenie tokena potwierdzenia do wysłania e-maila\\\"}]}\"],\"reason\":\"The artifact defines a coherent architectural structure with three distinct components (UserSessionManager, VisitVerificationService, EmailNotificationGateway) and explicitly illustrates their logical interconnection through defined data flows. This satisfies the criterion by presenting a unified design rather than isolated facts.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": null,
+        "evidence": [],
+        "reason": "",
+        "error": {
+          "type": "ValueError",
+          "message": "Invalid judge response"
+        },
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\",\":\",\"\n\n\n}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Encrypts patient data before storage\"",
+          "\"Decrypts patient data for authorized access\""
+        ],
+        "reason": "The artifact explicitly lists responsibilities for the PatientDataEncryptionService (C1) that include encrypting and decrypting patient data, which directly satisfies the criterion requiring clear indication of patient data encryption.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Encrypts patient data before storage\\\"\", \"\\\"Decrypts patient data for authorized access\\\"\"], \"reason\":\"The artifact explicitly lists responsibilities for the PatientDataEncryptionService (C1) that include encrypting and decrypting patient data, which directly satisfies the criterion requiring clear indication of patient data encryption.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Generates appointment confirmation emails",
+          "Sends encrypted email notifications to patients"
+        ],
+        "reason": "The artifact explicitly describes the AppointmentConfirmationService (C2) as generating and sending appointment confirmation emails, which directly satisfies the criterion requiring a link between confirming an appointment and sending an email.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Generates appointment confirmation emails\", \"Sends encrypted email notifications to patients\"], \"reason\":\"The artifact explicitly describes the AppointmentConfirmationService (C2) as generating and sending appointment confirmation emails, which directly satisfies the criterion requiring a link between confirming an appointment and sending an email.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (PatientDataEncryptionService, AppointmentConfirmationService, SecureEmailGateway) and their data flow but contains no capacity analysis, user support metrics, connection limits, or load testing results. It does not address the requirement for handling 500 simultaneous users.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (PatientDataEncryptionService, AppointmentConfirmationService, SecureEmailGateway) and their data flow but contains no capacity analysis, user support metrics, connection limits, or load testing results. It does not address the requirement for handling 500 simultaneous users.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Encrypts patient data before storage\"",
+          "\"Decrypts patient data for authorized access\"",
+          "\"Transmits emails over encrypted channels\"",
+          "\"Ensures confidentiality of email content\""
+        ],
+        "reason": "The artifact mentions encryption and confidentiality but fails to explicitly define specific encryption mechanisms, algorithms (e.g., AES-256), key management protocols, or technical transmission standards required by the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Encrypts patient data before storage\\\"\", \"\\\"Decrypts patient data for authorized access\\\"\", \"\\\"Transmits emails over encrypted channels\\\"\", \"\\\"Ensures confidentiality of email content\\\"\"],\"reason\":\"The artifact mentions encryption and confidentiality but fails to explicitly define specific encryption mechanisms, algorithms (e.g., AES-256), key management protocols, or technical transmission standards required by the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Generates appointment confirmation emails",
+          "Sends encrypted email notifications to patients"
+        ],
+        "reason": "The artifact explicitly describes the mechanism for sending appointment confirmations via email through the AppointmentConfirmationService and SecureEmailGateway components, including details on encryption and transmission channels.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Generates appointment confirmation emails\", \"Sends encrypted email notifications to patients\"], \"reason\":\"The artifact explicitly describes the mechanism for sending appointment confirmations via email through the AppointmentConfirmationService and SecureEmailGateway components, including details on encryption and transmission channels.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\": [{\"id\": \"C1\", \"name\": \"PatientDataEncryptionService\", \"responsibilities\": [\"Encrypts patient data before storage\", \"Decrypts patient data for authorized access\"]}, {\"id\": \"C2\", \"name\": \"AppointmentConfirmationService\", \"responsibilities\": [\"Generates appointment confirmation emails\", \"Sends encrypted email notifications to patients\"]}, {\"id\": \"C3\", \"name\": \"SecureEmailGateway\", \"responsibilities\": [\"Transmits emails over encrypted channels\", \"Ensures confidentiality of email content\"]]}, {\"connections\": [{\"from\": \"C1\", \"to\": \"C2\", \"purpose\": \"Provides decrypted patient data for generating appointment confirmations\"}, {\"from\": \"C2\", \"to\": \"C3\", \"purpose\": \"Sends appointment confirmation emails via secure channel\"}]}"
+        ],
+        "reason": "The artifact presents a unified service-oriented architecture where the three functional requirements (data encryption, email notification generation, and secure transmission) are logically connected. The PatientDataEncryptionService (C1) interacts with the AppointmentConfirmationService (C2), which in turn utilizes the SecureEmailGateway (C3), demonstrating a cohesive design rather than isolated facts.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\": [{\\\"id\\\": \\\"C1\\\", \\\"name\\\": \\\"PatientDataEncryptionService\\\", \\\"responsibilities\\\": [\\\"Encrypts patient data before storage\\\", \\\"Decrypts patient data for authorized access\\\"]}, {\\\"id\\\": \\\"C2\\\", \\\"name\\\": \\\"AppointmentConfirmationService\\\", \\\"responsibilities\\\": [\\\"Generates appointment confirmation emails\\\", \\\"Sends encrypted email notifications to patients\\\"]}, {\\\"id\\\": \\\"C3\\\", \\\"name\\\": \\\"SecureEmailGateway\\\", \\\"responsibilities\\\": [\\\"Transmits emails over encrypted channels\\\", \\\"Ensures confidentiality of email content\\\"]]}, {\\\"connections\\\": [{\\\"from\\\": \\\"C1\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Provides decrypted patient data for generating appointment confirmations\\\"}, {\\\"from\\\": \\\"C2\\\", \\\"to\\\": \\\"C3\\\", \\\"purpose\\\": \\\"Sends appointment confirmation emails via secure channel\\\"}]}\"],\"reason\":\"The artifact presents a unified service-oriented architecture where the three functional requirements (data encryption, email notification generation, and secure transmission) are logically connected. The PatientDataEncryptionService (C1) interacts with the AppointmentConfirmationService (C2), which in turn utilizes the SecureEmailGateway (C3), demonstrating a cohesive design rather than isolated facts.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": null,
+        "evidence": [],
+        "reason": "",
+        "error": {
+          "type": "ValueError",
+          "message": "Invalid judge response"
+        },
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\",\":\",\"\n\n\n}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Przechowuje dane pacjentów w zaszyfrowanej formie\"",
+          "\"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\""
+        ],
+        "reason": "The artifact explicitly states that the Patient Data Manager (C2) stores patient data in an encrypted form and ensures encryption at rest and in transit, which directly satisfies the criterion of describing patient data encryption.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Przechowuje dane pacjentów w zaszyfrowanej formie\\\"\", \"\\\"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\\\"\"],\"reason\":\"The artifact explicitly states that the Patient Data Manager (C2) stores patient data in an encrypted form and ensures encryption at rest and in transit, which directly satisfies the criterion of describing patient data encryption.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Wykrywa zakończenie procesu rezerwacji wizyty",
+          "Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail"
+        ],
+        "reason": "The artifact explicitly defines the Email Notification Service (C4) with responsibilities that include detecting the end of the booking process and sending a confirmation email to the patient, which directly satisfies the criterion linking appointment confirmation with email sending.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Wykrywa zakończenie procesu rezerwacji wizyty\", \"Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail\"],\"reason\":\"The artifact explicitly defines the Email Notification Service (C4) with responsibilities that include detecting the end of the booking process and sending a confirmation email to the patient, which directly satisfies the criterion linking appointment confirmation with email sending.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact describes system components (User Authentication Service, Patient Data Manager, etc.) and their responsibilities in Polish, but it contains no capacity analysis, metrics, connection limits, or load testing results. It does not explicitly state that the system handles 500 simultaneous users.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact describes system components (User Authentication Service, Patient Data Manager, etc.) and their responsibilities in Polish, but it contains no capacity analysis, metrics, connection limits, or load testing results. It does not explicitly state that the system handles 500 simultaneous users.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Przechowuje dane pacjentów w zaszyfrowanej formie\"",
+          "\"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\""
+        ],
+        "reason": "The artifact mentions that patient data is stored in an encrypted form and provides encryption for data at rest and in transit, but it fails to explicitly specify the encryption algorithms (e.g., AES-256), key management procedures, or specific transmission protocols required by the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Przechowuje dane pacjentów w zaszyfrowanej formie\\\"\", \"\\\"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\\\"\"],\"reason\":\"The artifact mentions that patient data is stored in an encrypted form and provides encryption for data at rest and in transit, but it fails to explicitly specify the encryption algorithms (e.g., AES-256), key management procedures, or specific transmission protocols required by the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Wyśla potwierdzenie wizyty do pacjenta w formacie e-mail"
+        ],
+        "reason": "The artifact explicitly describes the mechanism for sending appointment confirmations via email through the 'Email Notification Service' (C4), which is responsible for sending the confirmation in email format after the appointment process concludes.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Wyśla potwierdzenie wizyty do pacjenta w formacie e-mail\"],\"reason\":\"The artifact explicitly describes the mechanism for sending appointment confirmations via email through the 'Email Notification Service' (C4), which is responsible for sending the confirmation in email format after the appointment process concludes.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "{\"components\": [{\"id\": \"C1\", \"name\": \"User Authentication Service\", \"responsibilities\": [\"Validuje tożsamość użytkownika przed dostępem do systemu\", \"Ogranicza liczbę równoczesnych sesji na konto\"]}, {\"id\": \"C2\", \"name\": \"Patient Data Manager\", \"responsibilities\": [\"Przechowuje dane pacjentów w zaszyfrowanej formie\", \"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\"]}, {\"id\": \"C3\", \"name\": \"Appointment Scheduler\", \"responsibilities\": [\"Koordinuje wizyty pacjentów\", \"Generuje potwierdzenia wizyt\"]}, {\"id\": \"C4\", \"name\": \"Email Notification Service\", \"responsibilities\": [\"Wykrywa zakończenie procesu rezerwacji wizyty\", \"Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail\"]}], \"connections\": [{\"from\": \"C1\", \"to\": \"C2\", \"purpose\": \"Przekazuje uwierzytelnione dane użytkownika do zarządzania danymi pacjentów\"}, {\"from\": \"C3\", \"to\": \"C2\", \"purpose\": \"Odczytuje i zapisuje dane pacjentów podczas tworzenia wizyty\"}, {\"from\": \"C3\", \"to\": \"C4\", \"purpose\": \"Przekazuje informację o zakończonej wizycie do usługi powiadomień\"}]}"
+        ],
+        "reason": "The artifact presents a unified design using a component-based architecture. It explicitly defines four components where C1 handles user capacity (session limits), C2 handles data encryption, and C4 handles email notifications. Crucially, the 'connections' section demonstrates how these features interact logically: C1 authenticates users before accessing C2, C3 coordinates appointments by reading/writing to C2, and C3 triggers C4 upon completion, thereby synthesizing the requirements into a cohesive system model.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"{\\\"components\\\": [{\\\"id\\\": \\\"C1\\\", \\\"name\\\": \\\"User Authentication Service\\\", \\\"responsibilities\\\": [\\\"Validuje tożsamość użytkownika przed dostępem do systemu\\\", \\\"Ogranicza liczbę równoczesnych sesji na konto\\\"]}, {\\\"id\\\": \\\"C2\\\", \\\"name\\\": \\\"Patient Data Manager\\\", \\\"responsibilities\\\": [\\\"Przechowuje dane pacjentów w zaszyfrowanej formie\\\", \\\"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\\\"]}, {\\\"id\\\": \\\"C3\\\", \\\"name\\\": \\\"Appointment Scheduler\\\", \\\"responsibilities\\\": [\\\"Koordinuje wizyty pacjentów\\\", \\\"Generuje potwierdzenia wizyt\\\"]}, {\\\"id\\\": \\\"C4\\\", \\\"name\\\": \\\"Email Notification Service\\\", \\\"responsibilities\\\": [\\\"Wykrywa zakończenie procesu rezerwacji wizyty\\\", \\\"Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail\\\"]}], \\\"connections\\\": [{\\\"from\\\": \\\"C1\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Przekazuje uwierzytelnione dane użytkownika do zarządzania danymi pacjentów\\\"}, {\\\"from\\\": \\\"C3\\\", \\\"to\\\": \\\"C2\\\", \\\"purpose\\\": \\\"Odczytuje i zapisuje dane pacjentów podczas tworzenia wizyty\\\"}, {\\\"from\\\": \\\"C3\\\", \\\"to\\\": \\\"C4\\\", \\\"purpose\\\": \\\"Przekazuje informację o zakończonej wizycie do usługi powiadomień\\\"}]}\"],\"reason\":\"The artifact presents a unified design using a component-based architecture. It explicitly defines four components where C1 handles user capacity (session limits), C2 handles data encryption, and C4 handles email notifications. Crucially, the 'connections' section demonstrates how these features interact logically: C1 authenticates users before accessing C2, C3 coordinates appointments by reading/writing to C2, and C3 triggers C4 upon completion, thereby synthesizing the requirements into a cohesive system model.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    }
+  ]
+}

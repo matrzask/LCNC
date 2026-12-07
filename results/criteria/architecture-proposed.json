@@ -1,0 +1,38 @@
+{
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "The artifact includes a capacity analysis or specification addressing concurrent user support.",
+      "satisfied_when": "The output explicitly states that the system is designed to handle at least 500 simultaneous users, supported by metrics such as connection limits, resource allocation calculations, or load testing results.",
+      "not_satisfied_when": "The output discusses general scalability without referencing the specific requirement for 500 concurrent users, or proposes a generic architecture without verifying this capacity constraint.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "The artifact includes a data security specification addressing patient data protection.",
+      "satisfied_when": "The output explicitly defines encryption mechanisms for patient data, specifying algorithms (e.g., AES-256), storage methods, or transmission protocols that ensure confidentiality.",
+      "not_satisfied_when": "The output mentions 'security' generally but fails to specify encryption standards, key management, or technical controls required for protecting patient data.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "The artifact includes a communication specification addressing appointment confirmation delivery.",
+      "satisfied_when": "The output explicitly describes the mechanism for sending appointment confirmations via email, including protocol details (e.g., SMTP), message formatting, or integration points with an email service.",
+      "not_satisfied_when": "The output mentions 'notifications' generally but fails to specify email as the delivery channel or lacks technical details on how the confirmation is transmitted.",
+      "category": "explicit"
+    },
+    {
+      "id": "C4",
+      "description": "The artifact proposes a coherent architectural structure that integrates the specified functional requirements.",
+      "satisfied_when": "The output presents a unified design (e.g., component diagram, service architecture) where user capacity, data encryption, and email notification features are logically connected within the same system model.",
+      "not_satisfied_when": "The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact.",
+      "category": "inferred"
+    }
+  ],
+  "format_version": 1,
+  "source": "llm",
+  "model": "qwen3.5:4b",
+  "status": "proposed",
+  "fragment_hash": "91af3a7034fe9d44ecf6dba1779ac005c517573cb6b268d09ccc9e2863bcb2f4",
+  "raw_response": "{\n  \"criteria\": [\n    {\n      \"id\": \"C1\",\n      \"description\": \"The artifact includes a capacity analysis or specification addressing concurrent user support.\",\n      \"satisfied_when\": \"The output explicitly states that the system is designed to handle at least 500 simultaneous users, supported by metrics such as connection limits, resource allocation calculations, or load testing results.\",\n      \"not_satisfied_when\": \"The output discusses general scalability without referencing the specific requirement for 500 concurrent users, or proposes a generic architecture without verifying this capacity constraint.\",\n      \"category\": \"explicit\"\n    },\n    {\n      \"id\": \"C2\",\n      \"description\": \"The artifact includes a data security specification addressing patient data protection.\",\n      \"satisfied_when\": \"The output explicitly defines encryption mechanisms for patient data, specifying algorithms (e.g., AES-256), storage methods, or transmission protocols that ensure confidentiality.\",\n      \"not_satisfied_when\": \"The output mentions 'security' generally but fails to specify encryption standards, key management, or technical controls required for protecting patient data.\",\n      \"category\": \"explicit\"\n    },\n    {\n      \"id\": \"C3\",\n      \"description\": \"The artifact includes a communication specification addressing appointment confirmation delivery.\",\n      \"satisfied_when\": \"The output explicitly describes the mechanism for sending appointment confirmations via email, including protocol details (e.g., SMTP), message formatting, or integration points with an email service.\",\n      \"not_satisfied_when\": \"The output mentions 'notifications' generally but fails to specify email as the delivery channel or lacks technical details on how the confirmation is transmitted.\",\n      \"category\": \"explicit\"\n    },\n    {\n      \"id\": \"C4\",\n      \"description\": \"The artifact proposes a coherent architectural structure that integrates the specified functional requirements.\",\n      \"satisfied_when\": \"The output presents a unified design (e.g., component diagram, service architecture) where user capacity, data encryption, and email notification features are logically connected within the same system model.\",\n      \"not_satisfied_when\": \"The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact.\",\n      \"category\": \"inferred\"\n    }\n  ]\n}"
+}

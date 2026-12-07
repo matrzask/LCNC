@@ -1,0 +1,78 @@
+{
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "Wymaganie umożliwia pacjentowi umówienie wizyty.",
+      "satisfied_when": "Opisano możliwość rezerwacji wizyty przez pacjenta.",
+      "not_satisfied_when": "Brakuje wymagania umożliwiającego umówienie wizyty.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C1"
+    },
+    {
+      "id": "human:C2",
+      "description": "Wymaganie ogranicza odwołanie do najpóźniej 24 godzin przed wizytą.",
+      "satisfied_when": "Podano regułę odwołania wraz z granicą 24 godzin przed wizytą.",
+      "not_satisfied_when": "Brak reguły lub granica jest inna.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C2"
+    },
+    {
+      "id": "human:C3",
+      "description": "Po rezerwacji pacjent dostaje e-mail.",
+      "satisfied_when": "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+      "not_satisfied_when": "Brakuje takiej zależności.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C1",
+      "description": "The artifact explicitly states the maximum notice period required to cancel an appointment.",
+      "satisfied_when": "The output contains a clear statement indicating that cancellation is permitted up to a specific time before the scheduled visit (e.g., '24 hours prior').",
+      "not_satisfied_when": "The output omits any mention of the 24-hour notice rule or implies different conditions for cancellation.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1"
+    },
+    {
+      "id": "llm:C2",
+      "description": "The artifact explicitly states that an email is sent to the patient upon booking.",
+      "satisfied_when": "The output contains a clear statement confirming the delivery of an electronic mail notification after a reservation is made.",
+      "not_satisfied_when": "The output omits any mention of post-booking communication via email or suggests alternative notification methods without mentioning email.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2"
+    },
+    {
+      "id": "llm:C3",
+      "description": "The artifact explicitly states that patients can schedule an appointment.",
+      "satisfied_when": "The output contains a clear statement confirming the ability of patients to book visits.",
+      "not_satisfied_when": "The output omits any mention of the booking capability or implies restrictions on scheduling.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C4",
+      "description": "The artifact identifies the specific entity responsible for initiating the cancellation process.",
+      "satisfied_when": "The output explicitly names 'the patient' as the actor capable of cancelling the appointment.",
+      "not_satisfied_when": "The output attributes the right to cancel to a third party (e.g., clinic staff) or does not specify who initiates the action.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C4"
+    },
+    {
+      "id": "llm:C5",
+      "description": "The artifact identifies the specific entity responsible for sending the post-booking email.",
+      "satisfied_when": "The output explicitly names 'the patient' as the recipient of the email, implying they are the primary stakeholder in this communication flow.",
+      "not_satisfied_when": "The output attributes the email to a generic system or third party without linking it to the patient's booking status.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C5"
+    }
+  ],
+  "fragment_hash": "a6b866b32862be3900608bceb8aff557a150fecde25d36a753033f32a38b4a21",
+  "status": "includes_llm_proposals"
+}

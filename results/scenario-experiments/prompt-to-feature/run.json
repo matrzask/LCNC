@@ -1,0 +1,445 @@
+{
+  "format_version": 2,
+  "domain": "prompt-to-feature",
+  "model": "qwen3.5:4b",
+  "max_predict_tokens": 1024,
+  "temperature": 0.0,
+  "thinking_enabled": false,
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Users can create and manage tasks."
+    },
+    {
+      "id": "P2",
+      "text": "Users can search for tasks."
+    },
+    {
+      "id": "P3",
+      "text": "The application supports offline access."
+    }
+  ],
+  "coalitions": [
+    {
+      "fragment_ids": [],
+      "prompt": "",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"due_date\", \"status\"]\n    },\n    {\n      \"name\": \"User\",\n      \"attributes\": [\"name\", \"email\", \"password_hash\"]\n    }\n  ],\n  \"relationships\": [\n    {\n      \"from\": \"User\",\n      \"to\": \"Task\",\n      \"type\": \"owns\"\n    }\n  ],\n  \"operations\": [\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"delete\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 1,\n    \"has_sharing\": 0,\n    \"has_search\": 0\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "due_date",
+              "status"
+            ]
+          },
+          {
+            "name": "User",
+            "attributes": [
+              "name",
+              "email",
+              "password_hash"
+            ]
+          }
+        ],
+        "relationships": [
+          {
+            "from": "User",
+            "to": "Task",
+            "type": "owns"
+          }
+        ],
+        "operations": [
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          },
+          {
+            "type": "delete",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 1,
+          "has_sharing": 0,
+          "has_search": 0
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "prompt": "Users can create and manage tasks.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\", \"due_date\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"delete\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 0\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status",
+              "due_date"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          },
+          {
+            "type": "delete",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 0
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "prompt": "Users can search for tasks.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 0,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 1\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 0,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 0,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 1
+        },
+        "architecture": {
+          "uses_local_storage": 0,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "prompt": "The application supports offline access.",
+      "raw_responses": [
+        "{\n  \"entities\": [],\n  \"relationships\": [],\n  \"operations\": [],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 0\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [],
+        "relationships": [],
+        "operations": [],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 0
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "prompt": "Users can create and manage tasks. Users can search for tasks.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\", \"created_at\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"delete\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 0,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 1\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 0,\n    \"uses_database\": 1,\n    \"uses_api\": 1\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status",
+              "created_at"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          },
+          {
+            "type": "delete",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 0,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 1
+        },
+        "architecture": {
+          "uses_local_storage": 0,
+          "uses_database": 1,
+          "uses_api": 1
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "prompt": "Users can create and manage tasks. The application supports offline access.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\", \"due_date\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"delete\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 0\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status",
+              "due_date"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          },
+          {
+            "type": "delete",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 0
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "prompt": "Users can search for tasks. The application supports offline access.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 1\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 1
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "prompt": "Users can create and manage tasks. Users can search for tasks. The application supports offline access.",
+      "raw_responses": [
+        "{\n  \"entities\": [\n    {\n      \"name\": \"Task\",\n      \"attributes\": [\"title\", \"description\", \"status\", \"created_at\"]\n    }\n  ],\n  \"relationships\": [],\n  \"operations\": [\n    {\n      \"type\": \"create\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"read\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"update\",\n      \"entity\": \"Task\"\n    },\n    {\n      \"type\": \"delete\",\n      \"entity\": \"Task\"\n    }\n  ],\n  \"features\": {\n    \"has_offline_storage\": 1,\n    \"has_reminders\": 0,\n    \"has_notifications\": 0,\n    \"has_authentication\": 0,\n    \"has_sharing\": 0,\n    \"has_search\": 1\n  },\n  \"architecture\": {\n    \"uses_local_storage\": 1,\n    \"uses_database\": 0,\n    \"uses_api\": 0\n  }\n}"
+      ],
+      "parsed_output": {
+        "entities": [
+          {
+            "name": "Task",
+            "attributes": [
+              "title",
+              "description",
+              "status",
+              "created_at"
+            ]
+          }
+        ],
+        "relationships": [],
+        "operations": [
+          {
+            "type": "create",
+            "entity": "Task"
+          },
+          {
+            "type": "read",
+            "entity": "Task"
+          },
+          {
+            "type": "update",
+            "entity": "Task"
+          },
+          {
+            "type": "delete",
+            "entity": "Task"
+          }
+        ],
+        "features": {
+          "has_offline_storage": 1,
+          "has_reminders": 0,
+          "has_notifications": 0,
+          "has_authentication": 0,
+          "has_sharing": 0,
+          "has_search": 1
+        },
+        "architecture": {
+          "uses_local_storage": 1,
+          "uses_database": 0,
+          "uses_api": 0
+        }
+      },
+      "error": null
+    }
+  ],
+  "completed": true
+}

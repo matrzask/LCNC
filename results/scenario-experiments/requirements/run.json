@@ -1,0 +1,187 @@
+{
+  "format_version": 2,
+  "domain": "requirements",
+  "model": "qwen3.5:4b",
+  "max_predict_tokens": 1024,
+  "temperature": 0.0,
+  "thinking_enabled": false,
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Pacjent może umówić wizytę."
+    },
+    {
+      "id": "P2",
+      "text": "Wizytę można odwołać najpóźniej 24 godziny przed terminem."
+    },
+    {
+      "id": "P3",
+      "text": "Po rezerwacji pacjent dostaje e-mail."
+    }
+  ],
+  "coalitions": [
+    {
+      "fragment_ids": [],
+      "prompt": "",
+      "raw_responses": [
+        "{\"requirements\":[]}"
+      ],
+      "parsed_output": {
+        "requirements": []
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "prompt": "Pacjent może umówić wizytę.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "System musi umożliwić pacjentowi utworzenie zapisu na wizytę."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "prompt": "Wizytę można odwołać najpóźniej 24 godziny przed terminem.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"Użytkownik może odwołać wizytę tylko w przypadku, gdy termin jest wyznaczony co najmniej 24 godziny wcześniej.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Użytkownik może odwołać wizytę tylko w przypadku, gdy termin jest wyznaczony co najmniej 24 godziny wcześniej."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "prompt": "Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "prompt": "Pacjent może umówić wizytę. Wizytę można odwołać najpóźniej 24 godziny przed terminem.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"Użytkownik (pacjent) ma możliwość zapisania wizyty.\"},{\"id\":\"R2\",\"statement\":\"Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Użytkownik (pacjent) ma możliwość zapisania wizyty."
+          },
+          {
+            "id": "R2",
+            "statement": "Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "prompt": "Pacjent może umówić wizytę. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"System musi umożliwić pacjentowi wykonanie czynności rezerwacji wizyty.\"},{\"id\":\"R2\",\"statement\":\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "System musi umożliwić pacjentowi wykonanie czynności rezerwacji wizyty."
+          },
+          {
+            "id": "R2",
+            "statement": "Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "prompt": "Wizytę można odwołać najpóźniej 24 godziny przed terminem. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\"},{\"id\":\"R2\",\"statement\":\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny."
+          },
+          {
+            "id": "R2",
+            "statement": "Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem."
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "prompt": "Pacjent może umówić wizytę. Wizytę można odwołać najpóźniej 24 godziny przed terminem. Po rezerwacji pacjent dostaje e-mail.",
+      "raw_responses": [
+        "{\"requirements\":[{\"id\":\"R1\",\"statement\":\"Pacjent ma możliwość zarezerwowania wizyty.\"},{\"id\":\"R2\",\"statement\":\"Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem.\"},{\"id\":\"R3\",\"statement\":\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\"}]}"
+      ],
+      "parsed_output": {
+        "requirements": [
+          {
+            "id": "R1",
+            "statement": "Pacjent ma możliwość zarezerwowania wizyty."
+          },
+          {
+            "id": "R2",
+            "statement": "Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem."
+          },
+          {
+            "id": "R3",
+            "statement": "Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail."
+          }
+        ]
+      },
+      "error": null
+    }
+  ],
+  "completed": true
+}

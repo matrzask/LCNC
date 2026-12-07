@@ -1,0 +1,40 @@
+{
+  "domain": "prompt-to-feature",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Users can create and manage tasks."
+    },
+    {
+      "id": "P2",
+      "text": "Users can search for tasks."
+    },
+    {
+      "id": "P3",
+      "text": "The application supports offline access."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "The application model supports creating tasks.",
+      "satisfied_when": "A create operation for tasks is present.",
+      "not_satisfied_when": "No task creation operation is described.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "The application model supports searching tasks.",
+      "satisfied_when": "A search feature or operation for tasks is described.",
+      "not_satisfied_when": "Search for tasks is absent.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "The application model supports offline access.",
+      "satisfied_when": "Offline access or local offline storage is enabled or described.",
+      "not_satisfied_when": "Offline support is absent or disabled.",
+      "category": "explicit"
+    }
+  ]
+}

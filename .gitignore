@@ -25,4 +25,13 @@ Thumbs.db
 /stability.png
 /plots/*.png
 
-/results/runs
+# Local runs are scratch by default; keep the referenced architecture pilot.
+/results/runs/*
+!/results/runs/architecture-20261206T203034Z-5f12b2fc.json
+
+# Intermediate templates and comparisons from the earlier workflow.
+/results/evaluations/architecture-human-template.json
+/results/comparisons/architecture-criteria.json
+
+# Interrupted atomic JSON writes.
+*.json.tmp

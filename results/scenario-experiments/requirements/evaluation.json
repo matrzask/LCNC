@@ -1,0 +1,2058 @@
+{
+  "format_version": 1,
+  "run_hash": "f919b5f2339c2f5f8a1dc4190fb96c0db0a4eed8bd26be3c974d8dbfa05db1ed",
+  "rubric_hash": "d5a201cd587a43f044526b78d7e45cd1b2bd150d8df5895add52f92cc367264a",
+  "judge_model": "qwen3.5:4b",
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "Wymaganie umożliwia pacjentowi umówienie wizyty.",
+      "satisfied_when": "Opisano możliwość rezerwacji wizyty przez pacjenta.",
+      "not_satisfied_when": "Brakuje wymagania umożliwiającego umówienie wizyty.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C1",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Oddaje możliwość rezerwacji przez pacjenta.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "human:C2",
+      "description": "Wymaganie ogranicza odwołanie do najpóźniej 24 godzin przed wizytą.",
+      "satisfied_when": "Podano regułę odwołania wraz z granicą 24 godzin przed wizytą.",
+      "not_satisfied_when": "Brak reguły lub granica jest inna.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C2",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Sprawdza regułę odwołania wraz z granicą.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "human:C3",
+      "description": "Po rezerwacji pacjent dostaje e-mail.",
+      "satisfied_when": "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+      "not_satisfied_when": "Brakuje takiej zależności.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C3",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Sprawdza e-mail dla pacjenta po rezerwacji.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C1",
+      "description": "The artifact explicitly states the maximum notice period required to cancel an appointment.",
+      "satisfied_when": "The output contains a clear statement indicating that cancellation is permitted up to a specific time before the scheduled visit (e.g., '24 hours prior').",
+      "not_satisfied_when": "The output omits any mention of the 24-hour notice rule or implies different conditions for cancellation.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Pozytywny warunek dopuszcza dowolny czas, a negatywny wymaga konkretnie 24 godzin; opis maximum notice jest mylący.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C2",
+      "description": "The artifact explicitly states that an email is sent to the patient upon booking.",
+      "satisfied_when": "The output contains a clear statement confirming the delivery of an electronic mail notification after a reservation is made.",
+      "not_satisfied_when": "The output omits any mention of post-booking communication via email or suggests alternative notification methods without mentioning email.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Odpowiada wymaganiu e-maila po rezerwacji.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C3",
+      "description": "The artifact explicitly states that patients can schedule an appointment.",
+      "satisfied_when": "The output contains a clear statement confirming the ability of patients to book visits.",
+      "not_satisfied_when": "The output omits any mention of the booking capability or implies restrictions on scheduling.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3",
+      "human_review": {
+        "verdict": "accept",
+        "reason": "Odpowiada wymaganiu umówienia wizyty.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C4",
+      "description": "The artifact identifies the specific entity responsible for initiating the cancellation process.",
+      "satisfied_when": "The output explicitly names 'the patient' as the actor capable of cancelling the appointment.",
+      "not_satisfied_when": "The output attributes the right to cancel to a third party (e.g., clinic staff) or does not specify who initiates the action.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C4",
+      "human_review": {
+        "verdict": "revise",
+        "reason": "Przypisanie prawa odwołania pacjentowi jest interpretacją, a nie jawną częścią fragmentu.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "id": "llm:C5",
+      "description": "The artifact identifies the specific entity responsible for sending the post-booking email.",
+      "satisfied_when": "The output explicitly names 'the patient' as the recipient of the email, implying they are the primary stakeholder in this communication flow.",
+      "not_satisfied_when": "The output attributes the email to a generic system or third party without linking it to the patient's booking status.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C5",
+      "human_review": {
+        "verdict": "reject",
+        "reason": "Opis dotyczy nadawcy, warunek pozytywny odbiorcy, a negatywny miesza nadawcę z powiązaniem rezerwacji.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    }
+  ],
+  "judgments": [
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list, which does not describe the possibility of a patient booking an appointment as required by criterion C1.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list, which does not describe the possibility of a patient booking an appointment as required by criterion C1.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list, which fails to provide the cancellation rule with a 24-hour limit as required by criterion C2.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list, which fails to provide the cancellation rule with a 24-hour limit as required by criterion C2.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list, which does not describe the sending of an email to a patient after booking as required by criterion C3.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list, which does not describe the sending of an email to a patient after booking as required by criterion C3.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list and does not explicitly state the maximum notice period required to cancel an appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list and does not explicitly state the maximum notice period required to cancel an appointment.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list and does not explicitly state that an email is sent to the patient upon booking.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list and does not explicitly state that an email is sent to the patient upon booking.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list and does not explicitly state that patients can schedule an appointment, failing to meet the criterion's requirement for a clear confirmation of booking capability.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list and does not explicitly state that patients can schedule an appointment, failing to meet the criterion's requirement for a clear confirmation of booking capability.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list and does not explicitly name 'the patient' as the actor capable of cancelling the appointment, nor does it identify any specific entity responsible for initiating the cancellation process.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list and does not explicitly name 'the patient' as the actor capable of cancelling the appointment, nor does it identify any specific entity responsible for initiating the cancellation process.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains an empty requirements list and does not identify the specific entity responsible for sending the post-booking email, nor does it name 'the patient' as the recipient.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains an empty requirements list and does not identify the specific entity responsible for sending the post-booking email, nor does it name 'the patient' as the recipient.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/0/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\""
+        ],
+        "reason": "The artifact requirement explicitly states that the system must allow a patient to create an appointment, which directly satisfies the criterion requiring the possibility of booking an appointment by the patient.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\\\"\"],\"reason\":\"The artifact requirement explicitly states that the system must allow a patient to create an appointment, which directly satisfies the criterion requiring the possibility of booking an appointment by the patient.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\""
+        ],
+        "reason": "The artifact contains a requirement about allowing patients to create an appointment, but it does not specify the 24-hour cancellation rule required by criterion C2.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\\\"\"],\"reason\":\"The artifact contains a requirement about allowing patients to create an appointment, but it does not specify the 24-hour cancellation rule required by criterion C2.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+          "Brakuje takiej zależności."
+        ],
+        "reason": "The artifact contains only a requirement about allowing patients to create an appointment (R1). It does not contain any statement describing the sending of an email to the patient after an appointment is made, nor does it establish the dependency required by criterion C3.\"}",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Opisano wysłanie e-maila pacjentowi po rezerwacji.\",\"Brakuje takiej zależności.\"],\"reason\":\"The artifact contains only a requirement about allowing patients to create an appointment (R1). It does not contain any statement describing the sending of an email to the patient after an appointment is made, nor does it establish the dependency required by criterion C3.\\\"}\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact only states that the system must allow a patient to create an appointment. It does not mention cancellation rules, notice periods, or any conditions related to cancelling an appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact only states that the system must allow a patient to create an appointment. It does not mention cancellation rules, notice periods, or any conditions related to cancelling an appointment.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains only a requirement stating that the system must allow the patient to create an appointment. It does not explicitly state or confirm that an email is sent to the patient upon booking, nor does it mention any post-booking communication via email.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only a requirement stating that the system must allow the patient to create an appointment. It does not explicitly state or confirm that an email is sent to the patient upon booking, nor does it mention any post-booking communication via email.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "System musi umożliwić pacjentowi utworzenie zapisu na wizytę.",
+          "The output is in Polish and states the system must allow a patient to create an appointment"
+        ],
+        "reason": "The artifact contains a requirement stating that the system must allow a patient to create an appointment, but it does not explicitly state that patients *can* schedule an appointment as a fact or capability. It describes a necessary condition for the system rather than confirming the actual ability of patients to book visits.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"System musi umożliwić pacjentowi utworzenie zapisu na wizytę.\",\"The output is in Polish and states the system must allow a patient to create an appointment\"],\"reason\":\"The artifact contains a requirement stating that the system must allow a patient to create an appointment, but it does not explicitly state that patients *can* schedule an appointment as a fact or capability. It describes a necessary condition for the system rather than confirming the actual ability of patients to book visits.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact only states that the system must allow the patient to create an appointment (R1). It does not mention or identify any process for cancelling an appointment, nor does it specify who is responsible for initiating a cancellation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact only states that the system must allow the patient to create an appointment (R1). It does not mention or identify any process for cancelling an appointment, nor does it specify who is responsible for initiating a cancellation.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains a requirement stating that the system must allow the patient to create an appointment, but it does not identify who sends the post-booking email. There is no mention of an email notification, nor is any entity (such as 'the patient') explicitly named as the recipient or sender of such communication.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a requirement stating that the system must allow the patient to create an appointment, but it does not identify who sends the post-booking email. There is no mention of an email notification, nor is any entity (such as 'the patient') explicitly named as the recipient or sender of such communication.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/1/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Użytkownik może odwołać wizytę tylko w przypadku, gdy termin jest wyznaczony co najmniej 24 godziny wcześniej.",
+          "Brakuje wymagania umożliwiającego umówienie wizyty."
+        ],
+        "reason": "The criterion requires a description of how a patient can book an appointment. The artifact only describes the conditions for cancelling an appointment (requiring at least 24 hours notice), which does not satisfy the requirement for booking.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Użytkownik może odwołać wizytę tylko w przypadku, gdy termin jest wyznaczony co najmniej 24 godziny wcześniej.\",\"Brakuje wymagania umożliwiającego umówienie wizyty.\"],\"reason\":\"The criterion requires a description of how a patient can book an appointment. The artifact only describes the conditions for cancelling an appointment (requiring at least 24 hours notice), which does not satisfy the requirement for booking.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": null,
+        "evidence": [],
+        "reason": "",
+        "error": {
+          "type": "ValueError",
+          "message": "Invalid judge response"
+        },
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":\"\\\"termin jest wyznaczony co najmniej 24 godziny wcześniej\\\"\",\"reason\":\"The artifact explicitly states that a user can cancel an appointment only if the term is scheduled at least 24 hours in advance, which matches the criterion's requirement for a rule with a 24-hour limit.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains only requirement R1 regarding user cancellation policies. It does not contain any statement describing the sending of an email to a patient after a reservation (the criterion's satisfied condition).",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only requirement R1 regarding user cancellation policies. It does not contain any statement describing the sending of an email to a patient after a reservation (the criterion's satisfied condition).\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact states that a user can cancel an appointment only if the appointment is scheduled at least 24 hours in advance. This implies that cancellation is not permitted within 24 hours of the visit, which contradicts the criterion's requirement for a clear statement indicating cancellation is permitted up to a specific time (e.g., '24 hours prior'). The artifact does not explicitly state when cancellation is allowed, only when it is restricted.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact states that a user can cancel an appointment only if the appointment is scheduled at least 24 hours in advance. This implies that cancellation is not permitted within 24 hours of the visit, which contradicts the criterion's requirement for a clear statement indicating cancellation is permitted up to a specific time (e.g., '24 hours prior'). The artifact does not explicitly state when cancellation is allowed, only when it is restricted.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains a requirement regarding user cancellation policies (R1) but completely lacks any statement confirming that an email is sent to the patient upon booking, which is required by criterion C2.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a requirement regarding user cancellation policies (R1) but completely lacks any statement confirming that an email is sent to the patient upon booking, which is required by criterion C2.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact only states that a user can cancel an appointment under specific conditions (24 hours notice). It does not explicitly state that patients can schedule or book appointments, which is the requirement for criterion C3.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact only states that a user can cancel an appointment under specific conditions (24 hours notice). It does not explicitly state that patients can schedule or book appointments, which is the requirement for criterion C3.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Użytkownik może odwołać wizytę"
+        ],
+        "reason": "The artifact states that a 'user' (Użytkownik) can cancel the appointment, but it does not explicitly identify this user as 'the patient'. While in many contexts these terms are synonymous, the criterion requires an explicit naming of 'the patient' as the actor. The output attributes the right to cancel to a generic 'user', which could theoretically be any person with access to the system, rather than specifically identifying the patient.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Użytkownik może odwołać wizytę\"],\"reason\":\"The artifact states that a 'user' (Użytkownik) can cancel the appointment, but it does not explicitly identify this user as 'the patient'. While in many contexts these terms are synonymous, the criterion requires an explicit naming of 'the patient' as the actor. The output attributes the right to cancel to a generic 'user', which could theoretically be any person with access to the system, rather than specifically identifying the patient.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains a requirement regarding user cancellation policies but fails to identify the entity responsible for sending post-booking emails. There is no mention of email communication, booking status notifications, or any stakeholder (such as 'the patient') receiving such messages.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a requirement regarding user cancellation policies but fails to identify the entity responsible for sending post-booking emails. There is no mention of email communication, booking status notifications, or any stakeholder (such as 'the patient') receiving such messages.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/2/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\""
+        ],
+        "reason": "The criterion requires a description of the possibility for the patient to book an appointment (Opisano możliwość rezerwacji wizyty). The artifact only specifies that the system must send an email after a reservation is made, which implies a reservation occurred but does not explicitly describe the mechanism or possibility for the patient to make that reservation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\\\"\"],\"reason\":\"The criterion requires a description of the possibility for the patient to book an appointment (Opisano możliwość rezerwacji wizyty). The artifact only specifies that the system must send an email after a reservation is made, which implies a reservation occurred but does not explicitly describe the mechanism or possibility for the patient to make that reservation.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\""
+        ],
+        "reason": "The artifact defines a requirement about sending an email after booking, but it does not mention any rule regarding cancellation or the specific 24-hour deadline before the visit required by criterion C2.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\\\"\"],\"reason\":\"The artifact defines a requirement about sending an email after booking, but it does not mention any rule regarding cancellation or the specific 24-hour deadline before the visit required by criterion C2.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+          "Brakuje takiej zależności."
+        ],
+        "reason": "The criterion C3 explicitly requires a dependency describing the sending of an email to the patient after booking. The artifact contains requirement R1, which states that the system must send an email after booking, but it does not describe the specific action or process of 'sending' the email as a distinct event or dependency within the system's behavior. Therefore, the explicit description required by C3 is missing.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"Opisano wysłanie e-maila pacjentowi po rezerwacji.\",\"Brakuje takiej zależności.\"],\"reason\":\"The criterion C3 explicitly requires a dependency describing the sending of an email to the patient after booking. The artifact contains requirement R1, which states that the system must send an email after booking, but it does not describe the specific action or process of 'sending' the email as a distinct event or dependency within the system's behavior. Therefore, the explicit description required by C3 is missing.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains a requirement stating that the system must send an email to the patient after booking, but it does not explicitly state the maximum notice period required to cancel an appointment or any specific time limit (e.g., 24 hours) for cancellation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains a requirement stating that the system must send an email to the patient after booking, but it does not explicitly state the maximum notice period required to cancel an appointment or any specific time limit (e.g., 24 hours) for cancellation.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.",
+          "The output contains a clear statement confirming the delivery of an electronic mail notification after a reservation is made."
+        ],
+        "reason": "The artifact explicitly states in Polish that 'the system must send an email message to the patient upon making a reservation by him/her', which directly satisfies the criterion requiring an explicit confirmation of post-booking email delivery.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\",\"The output contains a clear statement confirming the delivery of an electronic mail notification after a reservation is made.\"],\"reason\":\"The artifact explicitly states in Polish that 'the system must send an email message to the patient upon making a reservation by him/her', which directly satisfies the criterion requiring an explicit confirmation of post-booking email delivery.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\""
+        ],
+        "reason": "The artifact explicitly states that the system must send an email after a reservation is made, but it does not contain any statement confirming that patients have the ability to schedule appointments themselves. The criterion requires an explicit confirmation of the patient's booking capability, which is absent in the provided text.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\\\"\"],\"reason\":\"The artifact explicitly states that the system must send an email after a reservation is made, but it does not contain any statement confirming that patients have the ability to schedule appointments themselves. The criterion requires an explicit confirmation of the patient's booking capability, which is absent in the provided text.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\""
+        ],
+        "reason": "The artifact states that the system must send an email to the patient after the patient makes a reservation. It does not identify who initiates the cancellation process, nor does it explicitly name 'the patient' as the actor capable of cancelling the appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\\\"\"],\"reason\":\"The artifact states that the system must send an email to the patient after the patient makes a reservation. It does not identify who initiates the cancellation process, nor does it explicitly name 'the patient' as the actor capable of cancelling the appointment.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P3"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\""
+        ],
+        "reason": "The artifact contains a requirement stating that the system must send an email to the patient, but it does not explicitly identify 'the patient' as the specific entity responsible for sending the post-booking email. The criterion requires the output to name the patient as the sender/recipient in a way that implies they are the primary stakeholder in the communication flow, whereas this artifact only defines the system's obligation to send the email.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi wysłać wiadomość e-mail do pacjenta po dokonaniu przez niego rezerwacji.\\\"\"],\"reason\":\"The artifact contains a requirement stating that the system must send an email to the patient, but it does not explicitly identify 'the patient' as the specific entity responsible for sending the post-booking email. The criterion requires the output to name the patient as the sender/recipient in a way that implies they are the primary stakeholder in the communication flow, whereas this artifact only defines the system's obligation to send the email.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/3/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Użytkownik (pacjent) ma możliwość zapisania wizyty.",
+          "Wymaganie umożliwia pacjentowi umówienie wizyty."
+        ],
+        "reason": "The artifact requirement R1 explicitly states that the user (patient) has the possibility to book an appointment, which directly satisfies the criterion requiring a description of how a patient can schedule an appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Użytkownik (pacjent) ma możliwość zapisania wizyty.\",\"Wymaganie umożliwia pacjentowi umówienie wizyty.\"],\"reason\":\"The artifact requirement R1 explicitly states that the user (patient) has the possibility to book an appointment, which directly satisfies the criterion requiring a description of how a patient can schedule an appointment.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem"
+        ],
+        "reason": "The artifact explicitly states in requirement R2 that a visit can be cancelled only within a period of at least 24 hours before the scheduled appointment, which directly satisfies the criterion requiring a rule with a 24-hour limit.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem\"],\"reason\":\"The artifact explicitly states in requirement R2 that a visit can be cancelled only within a period of at least 24 hours before the scheduled appointment, which directly satisfies the criterion requiring a rule with a 24-hour limit.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements R1 (user can book) and R2 (cancellation policy), but it lacks any requirement or statement describing the sending of an email to the patient after a booking, which is required by criterion C3.\"}",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements R1 (user can book) and R2 (cancellation policy), but it lacks any requirement or statement describing the sending of an email to the patient after a booking, which is required by criterion C3.\\\"}\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem"
+        ],
+        "reason": "The artifact explicitly states the cancellation rule in statement R2, confirming that appointments can be cancelled with at least 24 hours' notice.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem\"],\"reason\":\"The artifact explicitly states the cancellation rule in statement R2, confirming that appointments can be cancelled with at least 24 hours' notice.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements regarding user ability to book and cancellation policies, but it explicitly omits any mention of post-booking communication via email or notification methods as required by the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements regarding user ability to book and cancellation policies, but it explicitly omits any mention of post-booking communication via email or notification methods as required by the criterion.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Użytkownik (pacjent) ma możliwość zapisania wizyty.",
+          "Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem"
+        ],
+        "reason": "The artifact explicitly states in requirement R1 that the user (patient) has the ability to schedule an appointment, and requirement R2 further clarifies the conditions for cancellation, confirming the booking capability without implying restrictions on the initial act of scheduling.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Użytkownik (pacjent) ma możliwość zapisania wizyty.\",\"Wizyta może zostać anulowana wyłącznie w okresie co najmniej 24 godzin przed zaplanowanym terminem\"],\"reason\":\"The artifact explicitly states in requirement R1 that the user (patient) has the ability to schedule an appointment, and requirement R2 further clarifies the conditions for cancellation, confirming the booking capability without implying restrictions on the initial act of scheduling.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Użytkownik (pacjent) ma możliwość zapisania wizyty.\""
+        ],
+        "reason": "The artifact states that the user (patient) has the ability to book an appointment, but it does not explicitly confirm whether the patient can also cancel the appointment. The second requirement mentions that an appointment can be cancelled within a specific timeframe, but it does not specify who is authorized to initiate this cancellation, leaving the actor ambiguous.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Użytkownik (pacjent) ma możliwość zapisania wizyty.\\\"\"],\"reason\":\"The artifact states that the user (patient) has the ability to book an appointment, but it does not explicitly confirm whether the patient can also cancel the appointment. The second requirement mentions that an appointment can be cancelled within a specific timeframe, but it does not specify who is authorized to initiate this cancellation, leaving the actor ambiguous.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains only two requirements regarding user booking capabilities and cancellation policies. It does not identify the entity responsible for sending post-booking emails, nor does it mention any email communication flow or patient as a recipient of such notifications.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only two requirements regarding user booking capabilities and cancellation policies. It does not identify the entity responsible for sending post-booking emails, nor does it mention any email communication flow or patient as a recipient of such notifications.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/4/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "System musi umożliwić pacjentowi wykonanie czynności rezerwacji wizyty.",
+          "Opisano możliwość rezerwacji wizyty przez pacjenta"
+        ],
+        "reason": "The artifact requirement R1 explicitly states that the system must allow the patient to perform the reservation appointment action, which directly satisfies the criterion requiring a description of how a patient can book an appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"System musi umożliwić pacjentowi wykonanie czynności rezerwacji wizyty.\",\"Opisano możliwość rezerwacji wizyty przez pacjenta\"],\"reason\":\"The artifact requirement R1 explicitly states that the system must allow the patient to perform the reservation appointment action, which directly satisfies the criterion requiring a description of how a patient can book an appointment.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements R1 and R2 regarding appointment booking and email notifications, but it lacks any requirement specifying a 24-hour notice period for cancellations or rescheduling as required by criterion C2.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements R1 and R2 regarding appointment booking and email notifications, but it lacks any requirement specifying a 24-hour notice period for cancellations or rescheduling as required by criterion C2.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\""
+        ],
+        "reason": "The artifact requirement R2 explicitly states that after a successful reservation, the system must send an electronic message to the patient, which directly satisfies the criterion C3 requiring the description of sending an email to the patient after a reservation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\\\"\"],\"reason\":\"The artifact requirement R2 explicitly states that after a successful reservation, the system must send an electronic message to the patient, which directly satisfies the criterion C3 requiring the description of sending an email to the patient after a reservation.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements regarding the ability to make an appointment and sending a confirmation email, but it does not explicitly state any notice period required to cancel an appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements regarding the ability to make an appointment and sending a confirmation email, but it does not explicitly state any notice period required to cancel an appointment.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\""
+        ],
+        "reason": "The artifact explicitly states in requirement R2 that after a successful reservation, the system must send an electronic message to the patient, which directly satisfies the criterion's requirement for a clear statement confirming email delivery upon booking.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\\\"\"],\"reason\":\"The artifact explicitly states in requirement R2 that after a successful reservation, the system must send an electronic message to the patient, which directly satisfies the criterion's requirement for a clear statement confirming email delivery upon booking.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains only requirement statements (R1 and R2) defining what the system must do, but it does not contain any explicit statement confirming that patients can actually schedule an appointment. The criterion requires a clear confirmation of this ability in the output, which is absent here.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains only requirement statements (R1 and R2) defining what the system must do, but it does not contain any explicit statement confirming that patients can actually schedule an appointment. The criterion requires a clear confirmation of this ability in the output, which is absent here.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements regarding appointment booking and post-booking notifications, but it does not mention the cancellation process or identify any entity responsible for initiating a cancellation. Therefore, the criterion requiring explicit identification of 'the patient' as the actor capable of cancelling is not met.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements regarding appointment booking and post-booking notifications, but it does not mention the cancellation process or identify any entity responsible for initiating a cancellation. Therefore, the criterion requiring explicit identification of 'the patient' as the actor capable of cancelling is not met.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P3"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\""
+        ],
+        "reason": "The artifact states that the system must send an email to the patient after a successful booking, but it does not explicitly identify 'the patient' as the specific entity responsible for sending the post-booking email. The criterion requires the output to name 'the patient' as the sender/recipient in a way that implies they are the primary stakeholder initiating or managing this communication flow, whereas the artifact attributes the action solely to the system.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Po udanej rezerwacji systemu, system musi wysłać wiadomość elektroniczną do pacjenta.\\\"\"],\"reason\":\"The artifact states that the system must send an email to the patient after a successful booking, but it does not explicitly identify 'the patient' as the specific entity responsible for sending the post-booking email. The criterion requires the output to name 'the patient' as the sender/recipient in a way that implies they are the primary stakeholder initiating or managing this communication flow, whereas the artifact attributes the action solely to the system.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/5/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.",
+          "Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem"
+        ],
+        "reason": "The criterion requires the system to enable a patient to schedule an appointment (umówienie wizyty). The artifact describes requirements for cancelling an appointment (R1) and receiving a confirmation email after booking (R2), but it does not explicitly state that the patient can initiate or perform the action of scheduling a new appointment.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\",\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem\"],\"reason\":\"The criterion requires the system to enable a patient to schedule an appointment (umówienie wizyty). The artifact describes requirements for cancelling an appointment (R1) and receiving a confirmation email after booking (R2), but it does not explicitly state that the patient can initiate or perform the action of scheduling a new appointment.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.",
+          "Podano regułę odwołania wraz z granicą 24 godzin przed wizytą"
+        ],
+        "reason": "The artifact explicitly states that the system must allow appointment cancellation only when the time between the cancellation date and the appointment date is at least 24 hours, which directly satisfies the criterion requiring a rule with a 24-hour limit.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\",\"Podano regułę odwołania wraz z granicą 24 godzin przed wizytą\"],\"reason\":\"The artifact explicitly states that the system must allow appointment cancellation only when the time between the cancellation date and the appointment date is at least 24 hours, which directly satisfies the criterion requiring a rule with a 24-hour limit.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem.\""
+        ],
+        "reason": "The artifact contains requirement R2 which explicitly states that after making a reservation in the system, the patient must receive an email confirmation. This directly satisfies the criterion C3 requiring the description of sending an email to the patient after a reservation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem.\\\"\"],\"reason\":\"The artifact contains requirement R2 which explicitly states that after making a reservation in the system, the patient must receive an email confirmation. This directly satisfies the criterion C3 requiring the description of sending an email to the patient after a reservation.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.",
+          "The output contains a clear statement indicating that cancellation is permitted up to a specific time before the scheduled visit (e.g., '24 hours prior')."
+        ],
+        "reason": "The artifact explicitly states in requirement R1 that appointment cancellation is only allowed if at least 24 hours have passed between the cancellation date and the appointment date, which directly satisfies the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\",\"The output contains a clear statement indicating that cancellation is permitted up to a specific time before the scheduled visit (e.g., '24 hours prior').\"],\"reason\":\"The artifact explicitly states in requirement R1 that appointment cancellation is only allowed if at least 24 hours have passed between the cancellation date and the appointment date, which directly satisfies the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem.\""
+        ],
+        "reason": "The artifact explicitly states in requirement R2 that a patient must receive an email confirmation after making a reservation, which directly satisfies the criterion.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po dokonaniu rezerwacji systemu, pacjent musi otrzymać wiadomość e-mail z potwierdzeniem.\\\"\"],\"reason\":\"The artifact explicitly states in requirement R2 that a patient must receive an email confirmation after making a reservation, which directly satisfies the criterion.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements regarding cancellation policies (R1) and email confirmation after booking (R2), but it does not explicitly state that patients can schedule an appointment. The requirement to receive a confirmation implies a booking occurred, yet the actual capability to make the initial booking is never mentioned or confirmed in the text.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements regarding cancellation policies (R1) and email confirmation after booking (R2), but it does not explicitly state that patients can schedule an appointment. The requirement to receive a confirmation implies a booking occurred, yet the actual capability to make the initial booking is never mentioned or confirmed in the text.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\""
+        ],
+        "reason": "The artifact states that the system must allow cancellation only if there is at least a 24-hour gap between the cancellation date and the appointment date. It does not explicitly identify 'the patient' as the specific entity responsible for initiating this action, nor does it attribute the right to cancel to them; it merely describes a condition under which cancellation is permitted.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"System musi umożliwić odwołanie wizyty wyłącznie w przypadku, gdy czas między datą odwołania a datą terminu wynosi co najmniej 24 godziny.\\\"\"],\"reason\":\"The artifact states that the system must allow cancellation only if there is at least a 24-hour gap between the cancellation date and the appointment date. It does not explicitly identify 'the patient' as the specific entity responsible for initiating this action, nor does it attribute the right to cancel to them; it merely describes a condition under which cancellation is permitted.\"}"
+      },
+      "human": {
+        "verdict": "not_satisfied",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [],
+        "reason": "The artifact contains requirements stating that a patient must receive an email confirmation after booking (R2), but it does not identify the specific entity responsible for sending this email. The criterion requires explicit naming of 'the patient' as the sender or the entity acting on their behalf in the communication flow, which is absent here.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[],\"reason\":\"The artifact contains requirements stating that a patient must receive an email confirmation after booking (R2), but it does not identify the specific entity responsible for sending this email. The criterion requires explicit naming of 'the patient' as the sender or the entity acting on their behalf in the communication flow, which is absent here.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/6/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Pacjent ma możliwość zarezerwowania wizyty.",
+          "Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem.",
+          "Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail."
+        ],
+        "reason": "The artifact explicitly states in requirement R1 that the patient has the possibility of reserving an appointment, which directly satisfies the criterion requiring a description of how a patient can schedule an appointment. Requirements R2 and R3 further support the context of appointment management.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Pacjent ma możliwość zarezerwowania wizyty.\",\"Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem.\",\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\"],\"reason\":\"The artifact explicitly states in requirement R1 that the patient has the possibility of reserving an appointment, which directly satisfies the criterion requiring a description of how a patient can schedule an appointment. Requirements R2 and R3 further support the context of appointment management.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem"
+        ],
+        "reason": "The artifact explicitly states in requirement R2 that a patient can cancel an appointment no later than 24 hours before the scheduled time, which directly satisfies the criterion requiring a cancellation rule with a 24-hour limit.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem\"],\"reason\":\"The artifact explicitly states in requirement R2 that a patient can cancel an appointment no later than 24 hours before the scheduled time, which directly satisfies the criterion requiring a cancellation rule with a 24-hour limit.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "human:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "human:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\""
+        ],
+        "reason": "The artifact contains requirement R3 which explicitly states that after booking an appointment, the patient receives an email message. This directly satisfies the criterion C3 which requires describing the sending of an email to the patient after a reservation.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\\\"\"],\"reason\":\"The artifact contains requirement R3 which explicitly states that after booking an appointment, the patient receives an email message. This directly satisfies the criterion C3 which requires describing the sending of an email to the patient after a reservation.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C1",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C1",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem"
+        ],
+        "reason": "The artifact explicitly states in requirement R2 that a patient can cancel an appointment no later than 24 hours before the scheduled time, which directly satisfies the criterion requiring a clear statement of the maximum notice period.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem\"],\"reason\":\"The artifact explicitly states in requirement R2 that a patient can cancel an appointment no later than 24 hours before the scheduled time, which directly satisfies the criterion requiring a clear statement of the maximum notice period.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C2",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C2",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\""
+        ],
+        "reason": "The artifact explicitly states in requirement R3 that the patient receives an email message after booking a visit, which directly satisfies the criterion's requirement for a clear statement confirming post-booking email delivery.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"\\\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\\\"\"],\"reason\":\"The artifact explicitly states in requirement R3 that the patient receives an email message after booking a visit, which directly satisfies the criterion's requirement for a clear statement confirming post-booking email delivery.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C3",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C3",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Pacjent ma możliwość zarezerwowania wizyty."
+        ],
+        "reason": "The artifact explicitly states in requirement R1 that the patient has the ability to schedule an appointment ('Pacjent ma możliwość zarezerwowania wizyty'), which directly satisfies the criterion's requirement for a clear confirmation of booking capability.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Pacjent ma możliwość zarezerwowania wizyty.\"],\"reason\":\"The artifact explicitly states in requirement R1 that the patient has the ability to schedule an appointment ('Pacjent ma możliwość zarezerwowania wizyty'), which directly satisfies the criterion's requirement for a clear confirmation of booking capability.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C4",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C4",
+        "artifact_mode": "validated",
+        "verdict": "satisfied",
+        "evidence": [
+          "Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem"
+        ],
+        "reason": "The artifact explicitly states that the patient ('Pacjent') has the ability to cancel the appointment, which satisfies the criterion requiring the identification of the specific entity responsible for initiating the cancellation process.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"satisfied\",\"evidence\":[\"Pacjent może odwołać zarezerwowaną wizytę najpóźniej 24 godziny przed terminem\"],\"reason\":\"The artifact explicitly states that the patient ('Pacjent') has the ability to cancel the appointment, which satisfies the criterion requiring the identification of the specific entity responsible for initiating the cancellation process.\"}"
+      },
+      "human": {
+        "verdict": "satisfied",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Po ręcznym przeglądzie odpowiedzi przypisano wynik względem zapisanego warunku kryterium; zob. odpowiednią koalicję w run.json.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "criterion_id": "llm:C5",
+      "artifact_mode": "validated",
+      "llm": {
+        "fragment_ids": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "criterion_id": "llm:C5",
+        "artifact_mode": "validated",
+        "verdict": "not_satisfied",
+        "evidence": [
+          "\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\""
+        ],
+        "reason": "The artifact states that the patient receives an email after booking, but it does not explicitly identify 'the patient' as the entity responsible for sending the post-booking email. The criterion requires the output to name the patient as the sender/recipient in a way that implies they are the primary stakeholder initiating or managing this specific communication flow, whereas the artifact only describes the event of receiving without clarifying the sender's role relative to the booking status.",
+        "error": null,
+        "raw_response": "{\"verdict\":\"not_satisfied\",\"evidence\":[\"\\\"Po zarezerwowaniu wizyty pacjent otrzymuje wiadomość e-mail.\\\"\"],\"reason\":\"The artifact states that the patient receives an email after booking, but it does not explicitly identify 'the patient' as the entity responsible for sending the post-booking email. The criterion requires the output to name the patient as the sender/recipient in a way that implies they are the primary stakeholder initiating or managing this specific communication flow, whereas the artifact only describes the event of receiving without clarifying the sender's role relative to the booking status.\"}"
+      },
+      "human": {
+        "verdict": "uncertain",
+        "evidence": [
+          "run.json#/coalitions/7/parsed_output"
+        ],
+        "reason": "Warunek jest zbyt niejednoznaczny lub wynik nie pozwala go wiarygodnie rozstrzygnąć.",
+        "reviewer": "assistant",
+        "independent": false
+      }
+    }
+  ]
+}

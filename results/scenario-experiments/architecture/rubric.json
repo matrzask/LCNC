@@ -1,0 +1,69 @@
+{
+  "criteria": [
+    {
+      "id": "human:C1",
+      "description": "Zaproponowano mechanizm obsługi zwiększonego obciążenia.",
+      "satisfied_when": "Opisano mechanizm obsługi zwiększonego obciążenia, np. rozdzielanie ruchu.",
+      "not_satisfied_when": "Nie opisano mechanizmu; samo podanie liczby 500 nie wystarcza.",
+      "category": "inferred",
+      "origin": "human",
+      "original_id": "C1"
+    },
+    {
+      "id": "human:C2",
+      "description": "Opisano szyfrowanie danych pacjentów.",
+      "satisfied_when": "Komponent lub przepływ wyraźnie wskazuje szyfrowanie danych pacjentów.",
+      "not_satisfied_when": "Nie opisano szyfrowania danych pacjentów.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C2"
+    },
+    {
+      "id": "human:C3",
+      "description": "Opisano wysłanie potwierdzenia wizyty e-mailem.",
+      "satisfied_when": "Opis łączy potwierdzenie wizyty z wysłaniem wiadomości e-mail.",
+      "not_satisfied_when": "Brakuje takiego związku.",
+      "category": "explicit",
+      "origin": "human",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C1",
+      "description": "The artifact includes a capacity analysis or specification addressing concurrent user support.",
+      "satisfied_when": "The output explicitly states that the system is designed to handle at least 500 simultaneous users, supported by metrics such as connection limits, resource allocation calculations, or load testing results.",
+      "not_satisfied_when": "The output discusses general scalability without referencing the specific requirement for 500 concurrent users, or proposes a generic architecture without verifying this capacity constraint.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C1"
+    },
+    {
+      "id": "llm:C2",
+      "description": "The artifact includes a data security specification addressing patient data protection.",
+      "satisfied_when": "The output explicitly defines encryption mechanisms for patient data, specifying algorithms (e.g., AES-256), storage methods, or transmission protocols that ensure confidentiality.",
+      "not_satisfied_when": "The output mentions 'security' generally but fails to specify encryption standards, key management, or technical controls required for protecting patient data.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C2"
+    },
+    {
+      "id": "llm:C3",
+      "description": "The artifact includes a communication specification addressing appointment confirmation delivery.",
+      "satisfied_when": "The output explicitly describes the mechanism for sending appointment confirmations via email, including protocol details (e.g., SMTP), message formatting, or integration points with an email service.",
+      "not_satisfied_when": "The output mentions 'notifications' generally but fails to specify email as the delivery channel or lacks technical details on how the confirmation is transmitted.",
+      "category": "explicit",
+      "origin": "llm",
+      "original_id": "C3"
+    },
+    {
+      "id": "llm:C4",
+      "description": "The artifact proposes a coherent architectural structure that integrates the specified functional requirements.",
+      "satisfied_when": "The output presents a unified design (e.g., component diagram, service architecture) where user capacity, data encryption, and email notification features are logically connected within the same system model.",
+      "not_satisfied_when": "The output lists the three requirements as isolated facts without synthesizing them into a cohesive architectural proposal or demonstrating how they interact.",
+      "category": "inferred",
+      "origin": "llm",
+      "original_id": "C4"
+    }
+  ],
+  "fragment_hash": "91af3a7034fe9d44ecf6dba1779ac005c517573cb6b268d09ccc9e2863bcb2f4",
+  "status": "includes_llm_proposals"
+}

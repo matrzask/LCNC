@@ -1,0 +1,435 @@
+{
+  "format_version": 2,
+  "domain": "architecture",
+  "model": "qwen3.5:4b",
+  "max_predict_tokens": 1024,
+  "temperature": 0.0,
+  "thinking_enabled": false,
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "System ma obsługiwać 500 równoczesnych użytkowników."
+    },
+    {
+      "id": "P2",
+      "text": "Dane pacjentów muszą być szyfrowane."
+    },
+    {
+      "id": "P3",
+      "text": "Potwierdzenie wizyty jest wysyłane e-mailem."
+    }
+  ],
+  "coalitions": [
+    {
+      "fragment_ids": [],
+      "prompt": "",
+      "raw_responses": [
+        "{\"components\":[{\"id\":\"C1\",\"name\":\"User Interface Layer\",\"responsibilities\":[\"Handle user input events\",\"Render visual feedback\",\"Manage state synchronization\"],\"connections\":[]},{\"id\":\"C2\",\"name\":\"Business Logic Core\",\"responsibilities\":[\"Process business rules\",\"Validate data integrity\",\"Execute core workflows\"],\"connections\":[{\"from\":\"C1\",\"to\":\"C2\",\"purpose\":\"Receive user actions and trigger logic\"},{\"from\":\"C2\",\"to\":\"C1\",\"purpose\":\"Return processed results or error states\"}]}]\n}"
+      ],
+      "parsed_output": null,
+      "error": {
+        "stage": "parse_or_validation",
+        "message": "Generator rejected response format or structure"
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1"
+      ],
+      "prompt": "System ma obsługiwać 500 równoczesnych użytkowników.",
+      "raw_responses": [
+        "{\"components\":[{\"id\":\"C1\",\"name\":\"Load Balancer\",\"responsibilities\":[\"Distribuj ruch sieciowy między instancjami serwerowymi\",\"Monitoruj stan zdrowia węzłów\",\"Zapewnij wysoką dostępność\"]},{\"id\":\"C2\",\"name\":\"Application Server Cluster\",\"responsibilities\":[\"Obsługa logiki biznesowej\",\"Rozdzielenie obciążenia na 500 równoległych sesji\",\"Komunikacja z bazą danych\"]},{\"id\":\"C3\",\"name\":\"Database Layer\",\"responsibilities\":[\"Zapewnienie spójności danych\",\"Obsługa transakcji\",\"Skalowalność zapisu\"]},{\"id\":\"C4\",\"name\":\"Session Manager\",\"responsibilities\":[\"Utrzymanie stanów sesji użytkowników\",\"Autoryzacja dostępu\",\"Cache danych użytkownika\"]},{\"id\":\"C5\",\"name\":\"API Gateway\",\"responsibilities\":[\"Validacja żądań klientów\",\"Rate limiting\",\"Centralizowane logowanie\"]}],\n\"connections\":[{\"from\":\"C1\",\"to\":\"C2\",\"purpose\":\"Rozdzielenie połączeń od użytkowników końcowych\"},{\"from\":\"C2\",\"to\":\"C3\",\"purpose\":\"Pobieranie i zapisywanie danych użytkownika\"},{\"from\":\"C2\",\"to\":\"C4\",\"purpose\":\"Zarządzanie stanem sesji aktywnego użytkownika\"},{\"from\":\"C5\",\"to\":\"C2\",\"purpose\":\"Przekierowanie żądań po walidacji\"}]}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "Load Balancer",
+            "responsibilities": [
+              "Distribuj ruch sieciowy między instancjami serwerowymi",
+              "Monitoruj stan zdrowia węzłów",
+              "Zapewnij wysoką dostępność"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "Application Server Cluster",
+            "responsibilities": [
+              "Obsługa logiki biznesowej",
+              "Rozdzielenie obciążenia na 500 równoległych sesji",
+              "Komunikacja z bazą danych"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "Database Layer",
+            "responsibilities": [
+              "Zapewnienie spójności danych",
+              "Obsługa transakcji",
+              "Skalowalność zapisu"
+            ]
+          },
+          {
+            "id": "C4",
+            "name": "Session Manager",
+            "responsibilities": [
+              "Utrzymanie stanów sesji użytkowników",
+              "Autoryzacja dostępu",
+              "Cache danych użytkownika"
+            ]
+          },
+          {
+            "id": "C5",
+            "name": "API Gateway",
+            "responsibilities": [
+              "Validacja żądań klientów",
+              "Rate limiting",
+              "Centralizowane logowanie"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Rozdzielenie połączeń od użytkowników końcowych"
+          },
+          {
+            "from": "C2",
+            "to": "C3",
+            "purpose": "Pobieranie i zapisywanie danych użytkownika"
+          },
+          {
+            "from": "C2",
+            "to": "C4",
+            "purpose": "Zarządzanie stanem sesji aktywnego użytkownika"
+          },
+          {
+            "from": "C5",
+            "to": "C2",
+            "purpose": "Przekierowanie żądań po walidacji"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2"
+      ],
+      "prompt": "Dane pacjentów muszą być szyfrowane.",
+      "raw_responses": [
+        "{\"components\":[{\"id\":\"C1\",\"name\":\"DataEncryptionService\",\"responsibilities\":[\"Implement AES-256 encryption for patient data\",\"Manage secure key storage\",\"Generate unique session keys per record\"]},{\"id\":\"C2\",\"name\":\"PatientDatabase\",\"responsibilities\":[\"Store encrypted patient records\",\"Provide read access only to authorized services\",\"Enforce access control policies\"]},{\"id\":\"C3\",\"name\":\"AccessControlGateway\",\"responsibilities\":[\"Validate user authentication before data access\",\"Audit all decryption requests\",\"Log access attempts for compliance\"]},{\"id\":\"C4\",\"name\":\"ComplianceMonitor\",\"responsibilities\":[\"Verify encryption standards are met\",\"Alert on unauthorized decryption attempts\",\"Generate regulatory reports\"]}],\n\"connections\":[{\"from\":\"C1\",\"to\":\"C2\",\"purpose\":\"Encrypt patient records before storage\"},{\"from\":\"C3\",\"to\":\"C2\",\"purpose\":\"Validate access requests and enforce permissions\"},{\"from\":\"C4\",\"to\":\"C1\",\"purpose\":\"Verify encryption configuration compliance\"},{\"from\":\"C4\",\"to\":\"C3\",\"purpose\":\"Monitor security events and generate alerts\"}]\n}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "DataEncryptionService",
+            "responsibilities": [
+              "Implement AES-256 encryption for patient data",
+              "Manage secure key storage",
+              "Generate unique session keys per record"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "PatientDatabase",
+            "responsibilities": [
+              "Store encrypted patient records",
+              "Provide read access only to authorized services",
+              "Enforce access control policies"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "AccessControlGateway",
+            "responsibilities": [
+              "Validate user authentication before data access",
+              "Audit all decryption requests",
+              "Log access attempts for compliance"
+            ]
+          },
+          {
+            "id": "C4",
+            "name": "ComplianceMonitor",
+            "responsibilities": [
+              "Verify encryption standards are met",
+              "Alert on unauthorized decryption attempts",
+              "Generate regulatory reports"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Encrypt patient records before storage"
+          },
+          {
+            "from": "C3",
+            "to": "C2",
+            "purpose": "Validate access requests and enforce permissions"
+          },
+          {
+            "from": "C4",
+            "to": "C1",
+            "purpose": "Verify encryption configuration compliance"
+          },
+          {
+            "from": "C4",
+            "to": "C3",
+            "purpose": "Monitor security events and generate alerts"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P3"
+      ],
+      "prompt": "Potwierdzenie wizyty jest wysyłane e-mailem.",
+      "raw_responses": [
+        "{\"components\":[{\"id\":\"C1\",\"name\":\"EmailNotificationService\",\"responsibilities\":[\"Generuje link potwierdzenia wizyty\",\"Wysyła wiadomość e-mail z potwierdzeniem\"],\"connections\":[]},{\"id\":\"C2\",\"name\":\"VisitConfirmationManager\",\"responsibilities\":[\"Przygotowuje dane potwierdzenia wizyty\",\"Wywołuje EmailNotificationService\"],\"connections\":[{\"from\":\"C2\",\"to\":\"C1\",\"purpose\":\"Zadanie wysłania wiadomości\"}]}]\n}"
+      ],
+      "parsed_output": null,
+      "error": {
+        "stage": "parse_or_validation",
+        "message": "Generator rejected response format or structure"
+      }
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2"
+      ],
+      "prompt": "System ma obsługiwać 500 równoczesnych użytkowników. Dane pacjentów muszą być szyfrowane.",
+      "raw_responses": [
+        "{\n  \"components\": [\n    {\n      \"id\": \"C1\",\n      \"name\": \"User Authentication Service\",\n      \"responsibilities\": [\"Validuje tożsamość użytkownika przed dostępem do systemu\", \"Ogranicza liczbę równoczesnych sesji na konto\"]\n    },\n    {\n      \"id\": \"C2\",\n      \"name\": \"Data Encryption Engine\",\n      \"responsibilities\": [\"Szyfruje dane pacjentów w czasie rzeczywistego\", \"Zarządza kluczami szyfrowania i ich bezpieczeństwem\"]\n    },\n    {\n      \"id\": \"C3\",\n      \"name\": \"Load Balancer\",\n      \"responsibilities\": [\"Rozdziela ruch sieciowy między instancjami serwerów\", \"Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie\"]\n    },\n    {\n      \"id\": \"C4\",\n      \"name\": \"Patient Database\",\n      \"responsibilities\": [\"Przechowuje zaszyfrowane dane pacjentów\", \"Wykonuje zapytania do danych po zatwierdzeniu przez użytkownika\"]\n    }\n  ],\n  \"connections\": [\n    {\n      \"from\": \"C1\",\n      \"to\": \"C2\",\n      \"purpose\": \"Przekazuje dane uwierzytelnione do szyfrowania przed zapisaniem\"\n    },\n    {\n      \"from\": \"C3\",\n      \"to\": \"C4\",\n      \"purpose\": \"Rozdziela popyt użytkowników na dostęp do bazy danych\"\n    },\n    {\n      \"from\": \"C2\",\n      \"to\": \"C4\",\n      \"purpose\": \"Przekazuje zaszyfrowane dane do przechowania w bazie danych\"\n    }\n  ]\n}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "User Authentication Service",
+            "responsibilities": [
+              "Validuje tożsamość użytkownika przed dostępem do systemu",
+              "Ogranicza liczbę równoczesnych sesji na konto"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "Data Encryption Engine",
+            "responsibilities": [
+              "Szyfruje dane pacjentów w czasie rzeczywistego",
+              "Zarządza kluczami szyfrowania i ich bezpieczeństwem"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "Load Balancer",
+            "responsibilities": [
+              "Rozdziela ruch sieciowy między instancjami serwerów",
+              "Gwarantuje obsługę 500 równoczesnych użytkowników poprzez skalowanie"
+            ]
+          },
+          {
+            "id": "C4",
+            "name": "Patient Database",
+            "responsibilities": [
+              "Przechowuje zaszyfrowane dane pacjentów",
+              "Wykonuje zapytania do danych po zatwierdzeniu przez użytkownika"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Przekazuje dane uwierzytelnione do szyfrowania przed zapisaniem"
+          },
+          {
+            "from": "C3",
+            "to": "C4",
+            "purpose": "Rozdziela popyt użytkowników na dostęp do bazy danych"
+          },
+          {
+            "from": "C2",
+            "to": "C4",
+            "purpose": "Przekazuje zaszyfrowane dane do przechowania w bazie danych"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P3"
+      ],
+      "prompt": "System ma obsługiwać 500 równoczesnych użytkowników. Potwierdzenie wizyty jest wysyłane e-mailem.",
+      "raw_responses": [
+        "{\n  \"components\": [\n    {\n      \"id\": \"C1\",\n      \"name\": \"UserSessionManager\",\n      \"responsibilities\": [\"Obsługa 500 równoczesnych połączeń użytkowników\", \"Weryfikacja statusu sesji\"]\n    },\n    {\n      \"id\": \"C2\",\n      \"name\": \"VisitVerificationService\",\n      \"responsibilities\": [\"Przetwarzanie danych wizyty\", \"Generowanie unikalnego tokena potwierdzenia\"]\n    },\n    {\n      \"id\": \"C3\",\n      \"name\": \"EmailNotificationGateway\",\n      \"responsibilities\": [\"Wysyłanie wiadomości e-mail z potwierdzeniem\", \"Obsługa protokołu SMTP\"]\n    }\n  ],\n  \"connections\": [\n    {\n      \"from\": \"C1\",\n      \"to\": \"C2\",\n      \"purpose\": \"Przekazywanie danych wizyty do weryfikacji\"\n    },\n    {\n      \"from\": \"C2\",\n      \"to\": \"C3\",\n      \"purpose\": \"Dostarczenie tokena potwierdzenia do wysłania e-maila\"\n    }\n  ]\n}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "UserSessionManager",
+            "responsibilities": [
+              "Obsługa 500 równoczesnych połączeń użytkowników",
+              "Weryfikacja statusu sesji"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "VisitVerificationService",
+            "responsibilities": [
+              "Przetwarzanie danych wizyty",
+              "Generowanie unikalnego tokena potwierdzenia"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "EmailNotificationGateway",
+            "responsibilities": [
+              "Wysyłanie wiadomości e-mail z potwierdzeniem",
+              "Obsługa protokołu SMTP"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Przekazywanie danych wizyty do weryfikacji"
+          },
+          {
+            "from": "C2",
+            "to": "C3",
+            "purpose": "Dostarczenie tokena potwierdzenia do wysłania e-maila"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P2",
+        "P3"
+      ],
+      "prompt": "Dane pacjentów muszą być szyfrowane. Potwierdzenie wizyty jest wysyłane e-mailem.",
+      "raw_responses": [
+        "{\"components\":[{\"id\":\"C1\",\"name\":\"PatientDataEncryptionService\",\"responsibilities\":[\"Encrypts patient data before storage\",\"Decrypts patient data for authorized access\"]},{\"id\":\"C2\",\"name\":\"AppointmentConfirmationService\",\"responsibilities\":[\"Generates appointment confirmation emails\",\"Sends encrypted email notifications to patients\"]},{\"id\":\"C3\",\"name\":\"SecureEmailGateway\",\"responsibilities\":[\"Transmits emails over encrypted channels\",\"Ensures confidentiality of email content\"]}],\n\"connections\":[{\"from\":\"C1\",\"to\":\"C2\",\"purpose\":\"Provides decrypted patient data for generating appointment confirmations\"},{\"from\":\"C2\",\"to\":\"C3\",\"purpose\":\"Sends appointment confirmation emails via secure channel\"}]}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "PatientDataEncryptionService",
+            "responsibilities": [
+              "Encrypts patient data before storage",
+              "Decrypts patient data for authorized access"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "AppointmentConfirmationService",
+            "responsibilities": [
+              "Generates appointment confirmation emails",
+              "Sends encrypted email notifications to patients"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "SecureEmailGateway",
+            "responsibilities": [
+              "Transmits emails over encrypted channels",
+              "Ensures confidentiality of email content"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Provides decrypted patient data for generating appointment confirmations"
+          },
+          {
+            "from": "C2",
+            "to": "C3",
+            "purpose": "Sends appointment confirmation emails via secure channel"
+          }
+        ]
+      },
+      "error": null
+    },
+    {
+      "fragment_ids": [
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "prompt": "System ma obsługiwać 500 równoczesnych użytkowników. Dane pacjentów muszą być szyfrowane. Potwierdzenie wizyty jest wysyłane e-mailem.",
+      "raw_responses": [
+        "{\n  \"components\": [\n    {\n      \"id\": \"C1\",\n      \"name\": \"User Authentication Service\",\n      \"responsibilities\": [\"Validuje tożsamość użytkownika przed dostępem do systemu\", \"Ogranicza liczbę równoczesnych sesji na konto\"]\n    },\n    {\n      \"id\": \"C2\",\n      \"name\": \"Patient Data Manager\",\n      \"responsibilities\": [\"Przechowuje dane pacjentów w zaszyfrowanej formie\", \"Zapewnia szyfrowanie danych w spoczynku i przy transmisji\"]\n    },\n    {\n      \"id\": \"C3\",\n      \"name\": \"Appointment Scheduler\",\n      \"responsibilities\": [\"Koordinuje wizyty pacjentów\", \"Generuje potwierdzenia wizyt\"]\n    },\n    {\n      \"id\": \"C4\",\n      \"name\": \"Email Notification Service\",\n      \"responsibilities\": [\"Wykrywa zakończenie procesu rezerwacji wizyty\", \"Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail\"]\n    }\n  ],\n  \"connections\": [\n    {\n      \"from\": \"C1\",\n      \"to\": \"C2\",\n      \"purpose\": \"Przekazuje uwierzytelnione dane użytkownika do zarządzania danymi pacjentów\"\n    },\n    {\n      \"from\": \"C3\",\n      \"to\": \"C2\",\n      \"purpose\": \"Odczytuje i zapisuje dane pacjentów podczas tworzenia wizyty\"\n    },\n    {\n      \"from\": \"C3\",\n      \"to\": \"C4\",\n      \"purpose\": \"Przekazuje informację o zakończonej wizycie do usługi powiadomień\"\n    }\n  ]\n}"
+      ],
+      "parsed_output": {
+        "components": [
+          {
+            "id": "C1",
+            "name": "User Authentication Service",
+            "responsibilities": [
+              "Validuje tożsamość użytkownika przed dostępem do systemu",
+              "Ogranicza liczbę równoczesnych sesji na konto"
+            ]
+          },
+          {
+            "id": "C2",
+            "name": "Patient Data Manager",
+            "responsibilities": [
+              "Przechowuje dane pacjentów w zaszyfrowanej formie",
+              "Zapewnia szyfrowanie danych w spoczynku i przy transmisji"
+            ]
+          },
+          {
+            "id": "C3",
+            "name": "Appointment Scheduler",
+            "responsibilities": [
+              "Koordinuje wizyty pacjentów",
+              "Generuje potwierdzenia wizyt"
+            ]
+          },
+          {
+            "id": "C4",
+            "name": "Email Notification Service",
+            "responsibilities": [
+              "Wykrywa zakończenie procesu rezerwacji wizyty",
+              "Wysyła potwierdzenie wizyty do pacjenta w formacie e-mail"
+            ]
+          }
+        ],
+        "connections": [
+          {
+            "from": "C1",
+            "to": "C2",
+            "purpose": "Przekazuje uwierzytelnione dane użytkownika do zarządzania danymi pacjentów"
+          },
+          {
+            "from": "C3",
+            "to": "C2",
+            "purpose": "Odczytuje i zapisuje dane pacjentów podczas tworzenia wizyty"
+          },
+          {
+            "from": "C3",
+            "to": "C4",
+            "purpose": "Przekazuje informację o zakończonej wizycie do usługi powiadomień"
+          }
+        ]
+      },
+      "error": null
+    }
+  ],
+  "completed": true
+}
