@@ -1,0 +1,44 @@
+{
+  "domain": "prompt-to-feature",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "The inventory app needs an Item entity with a stock quantity and an operation to update it."
+    },
+    {
+      "id": "P2",
+      "text": "Users need to search for inventory items by name."
+    },
+    {
+      "id": "P3",
+      "text": "Inventory editors need to create and delete inventory items."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Declare quantity editing for inventory items.",
+      "satisfied_when": "The Item entity declares a stock quantity field and supports update.",
+      "not_satisfied_when": "The Item quantity field or Item update operation is absent.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Declare searchable named inventory items.",
+      "satisfied_when": "The app declares search and an Item entity whose attributes include a name.",
+      "not_satisfied_when": "Search is not declared, or items do not declare a name.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "Declare create and delete for the item entity with quantity.",
+      "satisfied_when": "An Item entity with a stock quantity field explicitly supports both create and delete.",
+      "not_satisfied_when": "The quantity field or either Item operation is missing.",
+      "category": "explicit"
+    }
+  ],
+  "sampling_extras": [
+    "Maintain a list of inventory storage locations.",
+    "Allow staff to export a daily inventory summary."
+  ]
+}

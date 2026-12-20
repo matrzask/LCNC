@@ -1,0 +1,44 @@
+{
+  "domain": "architecture",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Add a shortage notification component for inventory items."
+    },
+    {
+      "id": "P2",
+      "text": "Emit a low-stock event when an item crosses below five units."
+    },
+    {
+      "id": "P3",
+      "text": "Use email to deliver shortage notifications to the warehouse manager."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Describe a low-stock event feeding a shortage notification component.",
+      "satisfied_when": "An explicit component connection routes the below-five event to shortage notification.",
+      "not_satisfied_when": "The event or notification component is missing, or no connection links them.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Describe email delivery to the warehouse manager.",
+      "satisfied_when": "A shortage notification component or flow sends email to the warehouse manager.",
+      "not_satisfied_when": "No shortage notification flow explicitly sends email to the manager.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "Describe the threshold used by shortage notifications.",
+      "satisfied_when": "The notification flow explicitly uses a crossing below five units as its trigger.",
+      "not_satisfied_when": "The flow does not specify the crossing below five units as its trigger.",
+      "category": "explicit"
+    }
+  ],
+  "sampling_extras": [
+    "Maintain a list of inventory storage locations.",
+    "Allow staff to export a daily inventory summary."
+  ]
+}

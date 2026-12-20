@@ -1,0 +1,44 @@
+{
+  "domain": "requirements",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "When an item crosses below five units, create a shortage notification."
+    },
+    {
+      "id": "P2",
+      "text": "Suppress duplicate shortage notifications until the stock is replenished to at least five units."
+    },
+    {
+      "id": "P3",
+      "text": "Deliver shortage notifications by email to the warehouse manager."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Specify when a second shortage notification is allowed.",
+      "satisfied_when": "The specification ties a new notification to another crossing below five after replenishment to at least five.",
+      "not_satisfied_when": "It does not specify both the reset threshold and the subsequent crossing.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Specify the shortage email recipient.",
+      "satisfied_when": "The warehouse manager receives the shortage notification by email.",
+      "not_satisfied_when": "Email delivery to the warehouse manager is not specified.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "Specify creation when crossing below five units.",
+      "satisfied_when": "A shortage notification is created on crossing below five units.",
+      "not_satisfied_when": "No explicit notification creation rule for that crossing is given.",
+      "category": "explicit"
+    }
+  ],
+  "sampling_extras": [
+    "Maintain a list of inventory storage locations.",
+    "Allow staff to export a daily inventory summary."
+  ]
+}

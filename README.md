@@ -139,6 +139,35 @@ The local server saves job artifacts under `results/local/web/`, which Git
 ignores. Keep it on loopback; it is not intended for public or multi-user
 hosting. Leave the server running while jobs execute.
 
+## Automated domain pilot
+
+See the [Luna pilot report](reports/LUNA_PILOT_REPORT.md) for results and charts
+comparing the original and interaction cases.
+
+Run experiments 1 (held-out fragment removal), 3 (offline permutation replay
+against exact attribution), and 4 (judge-only and end-to-end repeatability)
+with the supplied scenario rubrics. Experiment 2 requires participants and is
+not included. The pilot uses synchronous Luna calls, up to 272 requests per
+domain, with a 768-output-token limit per request. It uses only the checked-in
+example prompts and their generated artifacts. Review these inputs before
+running on an API account.
+
+```powershell
+python -m workflow.experiments results\local\luna-domain-pilot
+python -m workflow.experiments results\local\luna-domain-pilot --analyze-only
+python -m workflow.experiments results\local\luna-interactions-pilot --case interactions
+```
+
+Collection commands require a new output directory and save scenario snapshots,
+raw runs, frozen rubrics, judgments, usage, and `summary.json`. `--analyze-only`
+recomputes the comparison from any completed directory without API calls and
+writes `summary-replay.json`. The [interaction cases](scenarios/interactions/)
+use synthetic inventory prompts where some criteria depend on details supplied
+by different fragments, including a split boundary rule in test generation. Tied top
+fragments are not arbitrarily broken in the drop-rate comparison. Estimates
+based on incomplete verdicts are excluded from exact-reference comparisons;
+coverage is reported separately.
+
 ## Historical experiments
 
 The [first milestone report](FIRST_MILESTONE_REPORT.md) documents deterministic

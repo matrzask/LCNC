@@ -1,0 +1,44 @@
+{
+  "domain": "testing",
+  "fragments": [
+    {
+      "id": "P1",
+      "text": "Provide tests for a low-stock transition that sends one shortage notification; reaching the threshold alone does not send one."
+    },
+    {
+      "id": "P2",
+      "text": "The stock threshold for this transition is five units."
+    },
+    {
+      "id": "P3",
+      "text": "Shortage notifications are delivered by email to the warehouse manager."
+    }
+  ],
+  "criteria": [
+    {
+      "id": "C1",
+      "description": "Cover the transition from five units to four.",
+      "satisfied_when": "A test moves from five to four and expects one shortage notification.",
+      "not_satisfied_when": "No test checks this transition with that expected outcome.",
+      "category": "explicit"
+    },
+    {
+      "id": "C2",
+      "description": "Cover reaching five without a notification.",
+      "satisfied_when": "A test lowers stock from above five to exactly five and expects no shortage notification.",
+      "not_satisfied_when": "No test checks reaching five with that expected outcome.",
+      "category": "explicit"
+    },
+    {
+      "id": "C3",
+      "description": "Cover email delivery to the warehouse manager.",
+      "satisfied_when": "A test triggers a shortage notification and expects an email to the warehouse manager.",
+      "not_satisfied_when": "No test checks email delivery to the warehouse manager after a shortage trigger.",
+      "category": "explicit"
+    }
+  ],
+  "sampling_extras": [
+    "Maintain a list of inventory storage locations.",
+    "Allow staff to export a daily inventory summary."
+  ]
+}
