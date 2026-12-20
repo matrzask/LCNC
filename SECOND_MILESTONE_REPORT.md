@@ -65,6 +65,6 @@ Oceny należy czytać razem z artefaktami: generowane odpowiedzi same zawierały
 | Testy | [JSON](./scenarios/testing.json) | [JSON](./results/scenario-experiments/testing/evaluation.json) | [JSON](./results/scenario-experiments/testing/assistant-comparison.json) |
 | Prompt-to-feature | [JSON](./scenarios/prompt-to-feature.json) | [JSON](./results/scenario-experiments/prompt-to-feature/evaluation.json) | [JSON](./results/scenario-experiments/prompt-to-feature/assistant-comparison.json) |
 
-Każdy katalog eksperymentu zawiera również `run.json`, zamrożony `rubric.json` i propozycje kryteriów. Skrypt [review_second_milestone.py](./review_second_milestone.py) zapisuje decyzje przeglądu w kolejności koalicji, zachowuje identyfikację asystenta i nie nadpisuje istniejących ocen.
+Każdy katalog eksperymentu zawiera również `run.json`, zamrożony `rubric.json` i propozycje kryteriów. Użyty wówczas skrypt `review_second_milestone.py` jest dostępny w historii Git; zapisane decyzje przeglądu pozostają w wynikach eksperymentów.
 
 Najpierw warto przeprowadzić zaślepiony przegląd części odpowiedzi przez człowieka, a następnie poprawić i zatwierdzić kryteria przed kolejnym eksperymentem. Dalsze prace to ponawianie błędnych odpowiedzi sędziego, walidacja zgodności werdyktu z uzasadnieniem, ocena dowodów i pomiar stabilności na powtórzeniach. Ponieważ w obecnych danych pozostały błędy i oceny niejednoznaczne, nie przedstawiono kompletnych wartości Shapleya dla całego zestawu.

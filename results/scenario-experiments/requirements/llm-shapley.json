@@ -1,0 +1,197 @@
+{
+  "run_hash": "f919b5f2339c2f5f8a1dc4190fb96c0db0a4eed8bd26be3c974d8dbfa05db1ed",
+  "rubric_hash": "d5a201cd587a43f044526b78d7e45cd1b2bd150d8df5895add52f92cc367264a",
+  "source": "llm",
+  "judge_model": "qwen3.5:4b",
+  "results": [
+    {
+      "criterion": {
+        "id": "human:C1",
+        "description": "Wymaganie umożliwia pacjentowi umówienie wizyty.",
+        "satisfied_when": "Opisano możliwość rezerwacji wizyty przez pacjenta.",
+        "not_satisfied_when": "Brakuje wymagania umożliwiającego umówienie wizyty.",
+        "category": "explicit",
+        "origin": "human",
+        "original_id": "C1"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "human:C1": 1.0
+        },
+        "P2": {
+          "human:C1": 0.0
+        },
+        "P3": {
+          "human:C1": 0.0
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "human:C2",
+        "description": "Wymaganie ogranicza odwołanie do najpóźniej 24 godzin przed wizytą.",
+        "satisfied_when": "Podano regułę odwołania wraz z granicą 24 godzin przed wizytą.",
+        "not_satisfied_when": "Brak reguły lub granica jest inna.",
+        "category": "explicit",
+        "origin": "human",
+        "original_id": "C2"
+      },
+      "complete": false,
+      "missing_or_uncertain": [
+        {
+          "fragment_ids": [
+            "P2"
+          ],
+          "criterion_id": "human:C2"
+        }
+      ],
+      "attribution": null
+    },
+    {
+      "criterion": {
+        "id": "human:C3",
+        "description": "Po rezerwacji pacjent dostaje e-mail.",
+        "satisfied_when": "Opisano wysłanie e-maila pacjentowi po rezerwacji.",
+        "not_satisfied_when": "Brakuje takiej zależności.",
+        "category": "explicit",
+        "origin": "human",
+        "original_id": "C3"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "human:C3": 0.16666666666666666
+        },
+        "P2": {
+          "human:C3": 0.16666666666666666
+        },
+        "P3": {
+          "human:C3": 0.6666666666666666
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "llm:C1",
+        "description": "The artifact explicitly states the maximum notice period required to cancel an appointment.",
+        "satisfied_when": "The output contains a clear statement indicating that cancellation is permitted up to a specific time before the scheduled visit (e.g., '24 hours prior').",
+        "not_satisfied_when": "The output omits any mention of the 24-hour notice rule or implies different conditions for cancellation.",
+        "category": "explicit",
+        "origin": "llm",
+        "original_id": "C1"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "llm:C1": 0.16666666666666666
+        },
+        "P2": {
+          "llm:C1": 0.6666666666666666
+        },
+        "P3": {
+          "llm:C1": 0.16666666666666666
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "llm:C2",
+        "description": "The artifact explicitly states that an email is sent to the patient upon booking.",
+        "satisfied_when": "The output contains a clear statement confirming the delivery of an electronic mail notification after a reservation is made.",
+        "not_satisfied_when": "The output omits any mention of post-booking communication via email or suggests alternative notification methods without mentioning email.",
+        "category": "explicit",
+        "origin": "llm",
+        "original_id": "C2"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "llm:C2": 0.0
+        },
+        "P2": {
+          "llm:C2": 0.0
+        },
+        "P3": {
+          "llm:C2": 1.0
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "llm:C3",
+        "description": "The artifact explicitly states that patients can schedule an appointment.",
+        "satisfied_when": "The output contains a clear statement confirming the ability of patients to book visits.",
+        "not_satisfied_when": "The output omits any mention of the booking capability or implies restrictions on scheduling.",
+        "category": "explicit",
+        "origin": "llm",
+        "original_id": "C3"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "llm:C3": 0.5
+        },
+        "P2": {
+          "llm:C3": 0.5
+        },
+        "P3": {
+          "llm:C3": 0.0
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "llm:C4",
+        "description": "The artifact identifies the specific entity responsible for initiating the cancellation process.",
+        "satisfied_when": "The output explicitly names 'the patient' as the actor capable of cancelling the appointment.",
+        "not_satisfied_when": "The output attributes the right to cancel to a third party (e.g., clinic staff) or does not specify who initiates the action.",
+        "category": "inferred",
+        "origin": "llm",
+        "original_id": "C4"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "llm:C4": 0.3333333333333333
+        },
+        "P2": {
+          "llm:C4": 0.3333333333333333
+        },
+        "P3": {
+          "llm:C4": 0.3333333333333333
+        }
+      }
+    },
+    {
+      "criterion": {
+        "id": "llm:C5",
+        "description": "The artifact identifies the specific entity responsible for sending the post-booking email.",
+        "satisfied_when": "The output explicitly names 'the patient' as the recipient of the email, implying they are the primary stakeholder in this communication flow.",
+        "not_satisfied_when": "The output attributes the email to a generic system or third party without linking it to the patient's booking status.",
+        "category": "inferred",
+        "origin": "llm",
+        "original_id": "C5"
+      },
+      "complete": true,
+      "missing_or_uncertain": [],
+      "attribution": {
+        "P1": {
+          "llm:C5": 0.0
+        },
+        "P2": {
+          "llm:C5": 0.0
+        },
+        "P3": {
+          "llm:C5": 0.0
+        }
+      }
+    }
+  ]
+}

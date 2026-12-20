@@ -2,7 +2,7 @@
 
 import json
 
-from core.lcnc import call_ollama, parse_first_json
+from core.lcnc import call_model, parse_first_json
 
 FRAGMENTS = [
     "Users can create and manage tasks.",
@@ -31,7 +31,7 @@ Return only valid JSON matching this schema, with no unsupported features:
 USER PROMPT:
 {prompt}
 """
-    raw = call_ollama(instruction, response_format="json")
+    raw = call_model(instruction, response_format="json")
     try:
         result = json.loads(raw)
     except json.JSONDecodeError:

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LCNC · Attribution Lab</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='workbench.css') }}">
+  <script defer src="{{ url_for('static', filename='workbench.js') }}"></script>
+</head>
+<body>
+<main class="wrap" data-max-criteria="{{ max_criteria }}" data-max-fragments="{{ max_fragments }}">
+  <div class="hero"><h1>What shaped the output?</h1><button id="example" class="secondary" type="button">View saved architecture run →</button></div>
+  <div class="layout">
+    <div class="setup">
+      <section class="panel"><p class="eyebrow">01 / CONFIGURE</p><h2>Experiment setup</h2>
+        <div class="fields"><label>Domain<select id="domain">{% for key, label in domains.items() %}<option value="{{ key }}">{{ label }}</option>{% endfor %}</select></label>
+        <label>Provider<select id="provider"><option value="ollama">Ollama · local</option><option value="openai">OpenAI · GPT-6 Luna</option></select></label></div>
+        <label id="model-field">Ollama model<input id="model" value="{{ model }}" maxlength="200"></label>
+        <p id="cloud-note" class="hint" hidden>This run uses your OpenAI API account and may incur charges.</p>
+        <label for="prompt">Prompt fragments</label><textarea id="prompt" rows="6" placeholder="Support 500 concurrent users.&#10;Encrypt patient data.&#10;Send an email after booking." aria-describedby="prompt-help"></textarea>
+        <p id="prompt-help" class="hint">One fragment per line. Blank lines are ignored. Maximum {{ max_fragments }} fragments.</p>
+      </section>
+      <section class="panel"><p class="eyebrow">02 / DEFINE</p><h2>Evaluation criteria</h2><p class="hint">Describe what the judge should look for. Review model suggestions before running.</p>
+        <div id="criteria"></div><div class="actions"><button id="add" class="secondary" type="button">+ Add criterion</button><button id="suggest" class="secondary" type="button">Generate suggestions</button><label class="import secondary" for="import">Import JSON</label><input id="import" type="file" accept=".json,application/json" class="file-input"></div>
+      </section>
+    </div>
+    <div class="results-column">
+      <section class="panel submit"><div id="estimate" class="hint"></div><button id="run" type="button">Run attribution →</button></section>
+      <section class="panel results"><div class="result-heading"><div><p class="eyebrow">03 / EXPLORE</p><h2>Attribution results</h2></div><button id="export" class="secondary" type="button" hidden>Export JSON</button></div>
+        <p id="status" role="status" aria-live="polite"></p><progress id="progress" hidden></progress>
+        <div id="output"><div class="empty"><span aria-hidden="true">▥</span><h3>No results yet</h3><p>Run an experiment or open the saved architecture example.</p></div></div>
+        <div id="detail" hidden></div>
+      </section>
+    </div>
+  </div>
+</main>
+</body></html>

@@ -17,6 +17,20 @@ OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "qwen3.5:4b"
 MAX_PREDICT_TOKENS = 2048
 _response_log = ContextVar("response_log", default=None)
+_openai_session = ContextVar("openai_session", default=None)
+
+
+def call_model(prompt, temperature=0.0, response_format=None, think=False) -> str:
+    session = _openai_session.get()
+    if session is None:
+        return call_ollama(prompt, temperature, response_format, think)
+    from core import openai_api
+    api_key, calls = session
+    raw = openai_api.respond(prompt, response_format, think, MAX_PREDICT_TOKENS, api_key, calls)
+    log = _response_log.get()
+    if log is not None:
+        log.append(raw)
+    return raw.strip()
 
 
 class PromptFragment(str):

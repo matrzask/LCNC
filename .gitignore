@@ -1,3 +1,6 @@
+# Local API credentials
+/.env
+
 # Local Python environments and caches
 .venv/
 __pycache__/
@@ -26,6 +29,7 @@ Thumbs.db
 /plots/*.png
 
 # Local runs are scratch by default; keep the referenced architecture pilot.
+/results/local/
 /results/runs/*
 !/results/runs/architecture-20261206T203034Z-5f12b2fc.json
 

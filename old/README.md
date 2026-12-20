@@ -1,9 +1,17 @@
-# First-semester archive
+# Experiment archive
+
+The [milestones/](milestones/) directory holds the later
+[pilot runner](milestones/run_domain_experiment.py) and
+[plotting helpers](milestones/visualize.py). Run the pilot from the repository
+root with `python -m old.milestones.run_domain_experiment --help`. Its scores
+come from the original deterministic evaluators, not the current LLM judge.
+
+## First-semester archive
 
 These files record the LC/NC prompt-to-feature project. Its original code is
 preserved in [lcnc.py](lcnc.py) and [visualize.py](visualize.py); archived
 scripts import them as `old.lcnc` and `old.visualize`, so they remain isolated
-from the current root implementations. The current assignment is
+from the active workflow and the later pilot tools. The current assignment is
 [../TODO-Shapley-IO.md](../TODO-Shapley-IO.md).
 
 ## Contents

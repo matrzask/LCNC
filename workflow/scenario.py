@@ -1,4 +1,4 @@
-"""Scenario-driven pipeline with side-by-side human and model judgments."""
+"""Scenario-driven pipeline with LLM judgments."""
 from pathlib import Path
 from core import lcnc
 from workflow import cli
@@ -42,49 +42,38 @@ def run_flow(args):
     cli.generate_criteria(run, args.judge_model, proposal_path, args.include_exploratory)
     proposal = cli.read(proposal_path)
     criteria = []
-    for source, items in [('human', scenario['criteria']), ('llm', proposal['criteria'])]:
+    for origin, items in [('human', scenario['criteria']), ('llm', proposal['criteria'])]:
         for item in items:
-            criteria.append({**item, 'id': source + ':' + item['id'], 'origin': source,
-                             'original_id': item['id'], 'human_review': {'verdict': None, 'reason': ''}})
-    # Freeze the rubric before assessment; human_review lives outside this snapshot.
-    frozen = {'criteria': [{k: v for k, v in c.items() if k != 'human_review'} for c in criteria],
-              'fragment_hash': cli.digest(run['fragments']), 'status': 'includes_llm_proposals'}
+            criteria.append({**item, 'id': origin + ':' + item['id'], 'origin': origin,
+                             'original_id': item['id']})
+    frozen = {'criteria': criteria, 'fragment_hash': cli.digest(run['fragments']),
+              'status': 'includes_llm_proposals'}
     cli.write(directory / 'rubric.json', frozen)
-    temp = directory / 'llm-judgments.json'
-    cli.evaluate(run, frozen, temp, 'llm', args.judge_model, args.allow_raw)
-    llm = cli.read(temp)
-    combined = {'format_version': 1, 'run_hash': cli.digest(run), 'rubric_hash': cli.digest(frozen),
-                'judge_model': args.judge_model, 'criteria': criteria, 'judgments': []}
-    for entry in llm['judgments']:
-        combined['judgments'].append({'fragment_ids': entry['fragment_ids'], 'criterion_id': entry['criterion_id'],
-                                      'artifact_mode': entry['artifact_mode'], 'llm': entry,
-                                      'human': {'verdict': None, 'evidence': [], 'reason': ''}})
-    cli.write(directory / 'evaluation.json', combined)
-    print(f'Completed {directory}; review criteria and fill human judgments in evaluation.json.')
+    cli.evaluate(run, frozen, directory / 'evaluation.json', args.judge_model, args.allow_raw)
+    print(f'Completed {directory}')
 
 
-def compare_combined(evaluation):
-    rows = []
-    for entry in evaluation['judgments']:
-        h, l = entry['human'].get('verdict'), entry['llm'].get('verdict')
-        if h not in cli.VERDICTS | {None} or l not in cli.VERDICTS | {None}:
-            raise ValueError('Invalid verdict')
-        if h not in ('satisfied', 'not_satisfied') or l not in ('satisfied', 'not_satisfied'):
-            status = 'unresolved'
-        elif h == l:
-            status = 'agreement'
-        else:
-            status = 'false_positive' if l == 'satisfied' else 'false_negative'
-        rows.append({'fragment_ids': entry['fragment_ids'], 'criterion_id': entry['criterion_id'],
-                     'status': status, 'human': entry['human'], 'llm': entry['llm']})
-    return {'run_hash': evaluation['run_hash'], 'rubric_hash': evaluation['rubric_hash'], 'rows': rows,
-            'counts': {s: sum(x['status'] == s for x in rows) for s in ('agreement', 'false_positive', 'false_negative', 'unresolved')}}
-
-
-def combined_attribution(run, rubric, evaluation, source):
+def llm_evaluation(run, rubric, evaluation):
+    """Read the LLM portion of archived combined evaluations without changing them."""
+    if 'rubric_hash' not in evaluation:
+        return evaluation
     if evaluation['run_hash'] != cli.digest(run) or evaluation['rubric_hash'] != cli.digest(rubric):
         raise ValueError('Evaluation refers to a different run or rubric')
-    flat = cli.evaluation_base(run, rubric, source)
-    flat['judgments'] = [{**entry[source], 'fragment_ids': entry['fragment_ids'],
+    flat = cli.evaluation_base(run, rubric, evaluation.get('judge_model'))
+    flat['judgments'] = [{**entry['llm'], 'fragment_ids': entry['fragment_ids'],
                           'criterion_id': entry['criterion_id']} for entry in evaluation['judgments']]
-    return cli.attribution(run, rubric, flat)
+    return flat
+
+
+def per_criterion_attribution(run, rubric, evaluation):
+    """Compute exact or observed-pair attribution independently for each criterion."""
+    cli.index_evaluation(evaluation, run, rubric)
+    results = []
+    for criterion in rubric['criteria']:
+        single = {**rubric, 'criteria': [criterion]}
+        flat = cli.evaluation_base(run, single, evaluation.get('model'))
+        flat['judgments'] = [j for j in evaluation['judgments'] if j['criterion_id'] == criterion['id']]
+        result = cli.attribution(run, single, flat, allow_partial=True)
+        results.append({'criterion': criterion, **result})
+    return {'run_hash': evaluation['run_hash'], 'rubric_hash': evaluation['criteria_hash'],
+            'source': 'llm', 'judge_model': evaluation.get('model'), 'results': results}

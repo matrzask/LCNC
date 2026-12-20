@@ -2,7 +2,7 @@
 
 import re
 
-from core.lcnc import call_ollama, parse_first_json
+from core.lcnc import call_model, parse_first_json
 
 FRAGMENTS = [
     "System ma obsługiwać 500 równoczesnych użytkowników.",
@@ -23,7 +23,7 @@ PROMPT:
 {prompt}
 """
     try:
-        result = parse_first_json(call_ollama(instruction, response_format="json"))
+        result = parse_first_json(call_model(instruction, response_format="json"))
         if isinstance(result, dict) and isinstance(result.get("components"), list) and isinstance(result.get("connections"), list):
             return result
         return None

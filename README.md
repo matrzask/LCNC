@@ -15,8 +15,8 @@ eight subsets of three prompt fragments from the same initial repository state.
 | [domains/requirements_engineering.py](domains/requirements_engineering.py) | Requirement generation and outcome evaluator. |
 | [domains/architecture_design.py](domains/architecture_design.py) | Component architecture generation and outcome evaluator. |
 | [domains/test_generation.py](domains/test_generation.py) | Test-case generation and outcome evaluator. |
-| [run_domain_experiment.py](run_domain_experiment.py) | CLI pilot runner for all four domains. |
-| [visualize.py](visualize.py) | Attribution heatmaps, dependency graphs, importance and stability plots. |
+| [workflow/](workflow/) | Scenario and staged CLI commands for generation, LLM judging, and attribution. |
+| [old/milestones/](old/milestones/) | Archived pilot runner and plotting helpers. |
 | [projects/](projects/) | Professor-provided example projects, documentation, presentations and original submission archives. |
 | [articles/](articles/) | Professor-provided article and presentation. |
 | [old/](old/) | First-semester experiments, refinement UI, report source, original TODO and result snapshots. See its [archive notes](old/README.md). |
@@ -32,121 +32,117 @@ description, positive and negative conditions, and `explicit`, `inferred` or
 `exploratory` category. Criteria in examples are starting points for review.
 
 ```powershell
-python -m workflow scenario-flow scenarios/architecture.json --directory results/scenario-experiments/example --generator-model qwen3.5:4b --judge-model qwen3.5:4b --allow-raw
+python -m workflow scenario-flow scenarios\architecture.json --directory results\local\example --generator-model qwen3.5:4b --judge-model qwen3.5:4b
+python -m workflow scenario-attribution results\local\example\evaluation.json --run results\local\example\run.json --rubric results\local\example\rubric.json --per-criterion --output results\local\example\attribution.json
 ```
 
-The directory must not already exist. It contains the scenario snapshot,
-generated coalition responses (`run.json`), proposed criteria, a frozen rubric,
-and `evaluation.json`. The latter presents LLM and human judgments together:
-fill each `human.verdict` with `satisfied`, `not_satisfied`, or `uncertain`,
-and add evidence and a reason. `criteria[].human_review` is for reviewing each
-criterion; use a clear verdict such as `accept`, `revise`, or `reject` and a
-reason. Reviews do not modify the frozen rubric or automatically exclude a
-criterion. If a criterion needs revision, edit a scenario and run a new flow.
-The LLM assessment is visible during human review and can bias it; use an
-independent blinded assessment for measuring unbiased agreement.
+The directory must not already exist. It contains a scenario snapshot,
+coalition responses (`run.json`), proposed criteria, the frozen rubric, and
+LLM judgments (`evaluation.json`). The rubric combines scenario criteria and
+model proposals. IDs prefixed with `human:` indicate who authored a criterion,
+not who judged it. To judge a rubric without adding proposals, use the staged
+`judge` command below. `--allow-raw` lets the judge assess unvalidated artifacts
+and records that status.
+
 If the flow stops after completing `run.json` but before writing proposed
 criteria, `--resume` reuses that run after checking the scenario matches. It
 does not overwrite later-stage files or resume partial model judgments.
 
-```powershell
-python -m workflow scenario-compare results/scenario-experiments/example/evaluation.json --output results/scenario-experiments/example/comparison.json
-python -m workflow scenario-attribution results/scenario-experiments/example/evaluation.json --run results/scenario-experiments/example/run.json --rubric results/scenario-experiments/example/rubric.json --source human --output results/scenario-experiments/example/human-attribution.json
-```
+`--per-criterion` calculates exact Shapley values when all verdicts are binary.
+For an incomplete criterion, it averages the available marginal contributions
+using their original Shapley weights, normalized over pairs with two conclusive
+verdicts. Missing and `uncertain` judgments are not scored as zero. Fragments
+may use different pairs, so these estimates are not exact or necessarily
+additive. Without this flag, any incomplete criterion blocks the entire attribution. The attribution command also reads archived combined
+evaluations, using only their LLM judgments. See
+[LLM_SHAPLEY_REPORT.md](LLM_SHAPLEY_REPORT.md) for the pilot results.
 
-Judgment and criterion review fields stay empty for the human. The `llm` and
-`human` entries are judgments of output against a criterion, not automatic
-comparisons of the wording of human and proposed criteria. For that purpose
-review the two sets side by side or use `compare-criteria` with a mapping.
-`--allow-raw` evaluates available invalid-format artifacts and records their
-unvalidated status. Exact attribution requires all binary judgments; errors
-and uncertain cases are reported as missing.
+### Staged workflow
 
-### Earlier independent workflow
-
-Run commands from the repository root using the project Python environment.
-The new workflow uses separate JSON files for generation, criteria and each
-evaluator. It accepts both new runs and the version 1 records in `results/runs`.
-It does not overwrite existing output files. The legacy runner described below
-remains available as the original combined pilot.
+Run from the repository root using the project Python environment. The
+workflow uses `requests` and Ollama at `http://localhost:11434`; the default
+model is configured in [core/lcnc.py](core/lcnc.py).
 
 ```powershell
-python -m workflow generate architecture --output results/runs/new.json --model qwen3.5:4b
-python -m workflow criteria --run results/runs/new.json --output results/criteria/proposed.json --model qwen3.5:4b
+python -m workflow generate architecture --output results\local\run.json --model qwen3.5:4b
+python -m workflow criteria --run results\local\run.json --output results\local\criteria.json --model qwen3.5:4b
 ```
 
-Criteria generated by a model are proposals. Review and edit the file before
-evaluation; `--include-exploratory` also asks for possible output features that
-are not necessarily requirements. `explicit`, `inferred` and `exploratory`
-are distinct categories. A manually authored example for the architecture
-pilot is in [scenarios/architecture.json](scenarios/architecture.json).
-Review its definitions and copy/edit it for your experiment.
+Review or edit the proposed criteria before judging. You can also skip
+`criteria` and pass your own rubric, for example an edited copy of
+[scenarios/architecture.json](scenarios/architecture.json).
+`--include-exploratory` asks for possible output features that are not necessarily
+requirements.
 
 ```powershell
-python -m workflow human-template --run results/runs/new.json --criteria scenarios/architecture.json --output results/evaluations/human.json
-python -m workflow judge --run results/runs/new.json --criteria scenarios/architecture.json --output results/evaluations/llm.json --model qwen3.5:4b
+python -m workflow judge --run results\local\run.json --criteria results\local\criteria.json --output results\local\evaluation.json --model qwen3.5:4b
+python -m workflow attribution --run results\local\run.json --criteria results\local\criteria.json --evaluation results\local\evaluation.json --output results\local\attribution.json
 ```
 
-Edit `human.json`: set each `verdict` to `satisfied`, `not_satisfied`, or
-`uncertain`, and fill `evidence` and `reason`. A null verdict is unanswered.
-Keep the run and criteria files unchanged after creating evaluations: their
-hashes bind each evaluation to the exact data used. To evaluate old responses
-that fail the original schema, explicitly add `--allow-raw` to `judge`. The
-record identifies such assessments as unvalidated; unavailable responses and
-judge errors remain unanswered rather than becoming negative scores.
+Keep the run and criteria files unchanged after judging: their hashes bind the
+evaluation to its inputs. To compare criterion definitions by ID (not semantic
+equivalence), use `compare-criteria`, optionally with an explicit `--mapping`.
+`python -m workflow flow architecture --directory results\local\auto` runs
+all four stages without pausing for edits. Outputs are not overwritten.
+
+## GPT-6 Luna benchmark
+
+Ollama remains the default. To run the same workflow synchronously on the
+OpenAI Responses API, put your key in the Git-ignored `.env` file at the
+repository root as `OPENAI_API_KEY=your-key` on its own line. A non-empty
+`OPENAI_API_KEY` environment variable takes precedence. Do not commit the key.
+Put the provider and metrics flags before the subcommand:
 
 ```powershell
-python -m workflow compare --run results/runs/new.json --criteria scenarios/architecture.json --human results/evaluations/human.json --llm results/evaluations/llm.json --output results/comparisons/comparison.json
-python -m workflow attribution --run results/runs/new.json --criteria scenarios/architecture.json --evaluation results/evaluations/human.json --output results/comparisons/human-shapley.json
-python -m workflow compare-criteria --human scenarios/architecture.json --llm results/criteria/proposed.json --output results/comparisons/criteria.json
+python -m workflow --provider openai --metrics results\local\luna-metrics.json scenario-flow scenarios\architecture.json --directory results\local\luna-architecture
 ```
 
-Exact Shapley values require binary judgments for every criterion and every
-coalition; incomplete, uncertain and sampled runs are reported as incomplete.
-Comparison of criteria pairs equal IDs by default, not semantic meaning; pass
-`--mapping` with a JSON object mapping human IDs to LLM IDs and review each
-pair. For a single automated run, use `python -m workflow flow architecture
---directory results/flow/example`; it produces a run, proposed criteria, LLM
-judgments, attribution and a blank human template. The directory must be new.
+Only use prompts and artifacts you are authorized to send to OpenAI.
+The OpenAI provider uses `gpt-6-luna` with reasoning effort `none`, no batching,
+and `store: false`. The CLI prints total elapsed time, summed HTTP request
+latency, usage and estimated USD; `--metrics` also saves per-request details.
+Use fresh output paths for each run. The estimate uses
+[standard Luna token rates](https://developers.openai.com/api/docs/models/gpt-6-luna)
+with cached-input discounts and long-context adjustments. It is not an invoice:
+requests without reported usage, cache-write surcharges and regional premiums
+are not included. Inspect `evaluation.json` for missing or failed judgments.
 
-The shared engine takes a generator and an evaluator that returns numeric
-outcome scores. It evaluates every coalition by default and supports sampling
-for larger prompts. Run a pilot with `python run_domain_experiment.py
-requirements`; choose `architecture`, `testing`, or `prompt-to-feature` for the
-other domains. `--samples N` enables sampled estimation; omitting it enumerates
-all coalitions. The first-semester implementation remains in
-[old/lcnc.py](old/lcnc.py), and scripts under `old/` explicitly import both
-`old.lcnc` and `old.visualize`.
+## Local web workbench
 
-Each run saves a JSON record under `results/runs/` (or at the path passed with
-`--output`). The record is updated after each unique coalition and includes its
-fragment IDs, prompt, raw Ollama responses, parsed output, scores and errors,
-along with model settings and the final attribution. A null parsed output or
-score indicates a failed generation or evaluation, not a zero score. Existing
-output files are not overwritten. The independent workflow above can evaluate
-saved responses without generating them again.
+From the repository root, using the project Python environment:
 
-The three new evaluators use deterministic keyword checks over generated
-structured outputs. Treat their scores as pilot measures: they are easy to
-inspect, but do not replace human validation of semantic correctness. The
-agent-system domain in the TODO is not part of this milestone; it needs a runner
-that restores the same repository state for every prompt coalition.
+```powershell
+python -m pip install -r requirements-web.txt
+python -m workflow.web
+```
 
-The generators use Python, `requests`, and Ollama at
-`http://localhost:11434`; the default model is configured in [core/lcnc.py](core/lcnc.py).
-Progress bars are optional (`tqdm`). Visualization uses `numpy`, `pandas`,
-`matplotlib` and `networkx`. The local virtual environment is ignored by Git.
+Open <http://127.0.0.1:5000>. Choose **Ollama** and enter an installed model
+name, or choose **OpenAI · GPT-6 Luna** with the key already configured on the
+server. The browser never receives the key. Use **View saved architecture run**
+to inspect the results without making model calls.
 
-## Cleanup and version control
+Enter one prompt fragment per line, then write, import, or generate criteria.
+Generated suggestions are editable before submission. The workbench caps exact
+runs at five fragments and twelve criteria and shows the request count before
+submission. Runs execute one at a time in the background. The results show
+signed attribution, verdicts, evidence, and the empty-prompt baseline, and can
+be exported as JSON. A `?` marks a partial estimate; click the cell to see
+which comparisons were usable. A dash means no usable comparison. Luna runs
+show measured time and estimated API cost.
 
-The cleanup preserves historical results because model calls and manual
-refinement sessions cannot be reproduced exactly by simply rerunning a script.
-Archived JSON, text and figures are eligible for version control, including
-results previously hidden by broad ignore rules. Root-level demo outputs,
-Python caches, the virtual environment and Windows metadata are ignored.
+Rubric proposals and judging share domain-specific guidance. For test
+generation, a criterion should ask what the test scenario exercises and
+what its expected result checks, not whether the application implements the
+behavior or whether the tests pass.
 
-Commit the reorganization, both READMEs, the new TODO, professor-provided
-materials, report source and archived experiment snapshots together. Git will
-recognize unchanged tracked scripts and the HTML template as moves once both
-their old and new paths are staged. No commit or staging is performed by the
-cleanup itself.
+The local server saves job artifacts under `results/local/web/`, which Git
+ignores. Keep it on loopback; it is not intended for public or multi-user
+hosting. Leave the server running while jobs execute.
+
+## Historical experiments
+
+The [first milestone report](FIRST_MILESTONE_REPORT.md) documents deterministic
+pilot scores. The [second milestone report](SECOND_MILESTONE_REPORT.md) documents
+the earlier assistant review. Their saved results and historical reports remain
+available, but new runs use only the LLM judge. Put disposable outputs under
+`results/local/`, which Git ignores.
